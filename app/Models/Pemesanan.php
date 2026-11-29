@@ -37,6 +37,7 @@ class Pemesanan extends Model
         'catatan_tolak',
         'checklist_keluar',
         'checklist_kembali',
+        'nomor_invoice',
     ];
 
     protected function casts(): array

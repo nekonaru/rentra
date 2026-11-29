@@ -1,5 +1,17 @@
 # Catatan Rilis
 
+## v2.5.0 - Invoice DP dan favorit tersinkron
+
+### Fitur baru
+
+- **Invoice DP bernomor.** Nomor invoice tahunan INV/YYYY/NNNN terbit otomatis saat bukti DP diterima, dengan halaman cetak yang rapi.
+- **Favorit tersinkron.** Favorit yang disimpan di browser ikut tersinkron ke akun saat pemilik login.
+- **Checklist serah terima multi-item.** Lima item checklist saat unit keluar dan kembali.
+
+### Peningkatan
+
+- **106 test lulus**, security gate bersih (composer audit dan npm audit).
+
 ## v2.4.1 - Keamanan dependensi
 
 ### Perbaikan bug
@@ -149,4 +161,5 @@ Rentra adalah SaaS multi-tenant untuk pemilik rental kecil: satu link publik ber
 
 - **Keamanan dependensi.** Tidak ada `npm audit` / `composer audit` advisories; CSV injection di ekspor ditutup.
 - **Trust proxy.** Hanya rentang privat yang dipercaya untuk `X-Forwarded-For`.
+
 

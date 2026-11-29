@@ -75,11 +75,34 @@ document.addEventListener('click', (event) => {
     window.favorit = baca(kunciFavorit);
     window.banding = baca(kunciBanding);
 
+    const sudahLogin = document.querySelector('meta[name="rentra-auth"]')?.content === '1';
+    const token = document.querySelector('meta[name="csrf-token"]')?.content;
+    window.sudahLogin = sudahLogin;
+
+    if (sudahLogin) {
+        fetch('/favorit', { headers: { Accept: 'application/json' } })
+            .then((r) => r.json())
+            .then((data) => {
+                if (Array.isArray(data.ids)) {
+                    window.favorit = data.ids;
+                    tulis(kunciFavorit, data.ids);
+                }
+            })
+            .catch(() => {});
+    }
+
     window.toogleFavorit = function (id) {
         const i = window.favorit.indexOf(id);
         if (i >= 0) { window.favorit.splice(i, 1); window.toast('Dihapus dari favorit', 'info'); }
         else { window.favorit.push(id); window.toast('Disimpan ke favorit', 'sukses'); }
         tulis(kunciFavorit, window.favorit);
+        if (window.sudahLogin) {
+            fetch('/favorit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': token, Accept: 'application/json' },
+                body: JSON.stringify({ unit_id: id, aktif: window.favorit.includes(id) }),
+            }).catch(() => {});
+        }
         document.querySelectorAll(`[data-favorit="${id}"]`).forEach((el) => {
             el.setAttribute('aria-pressed', window.favorit.includes(id) ? 'true' : 'false');
             el.classList.toggle('text-amber-500', window.favorit.includes(id));

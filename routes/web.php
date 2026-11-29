@@ -4,6 +4,8 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AktivitasController;
 use App\Http\Controllers\BlokUnitController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\FavoritController;
+use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\KalenderController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\OnboardingController;
@@ -25,6 +27,12 @@ Route::get('/', function () {
 });
 
 // Pintasan: dari beranda langsung ke halaman status pemesanan berdasarkan kode 10 karakter.
+Route::middleware(['auth', 'throttle:30,1'])->group(function () {
+    Route::get('/favorit', [FavoritController::class, 'daftar'])->name('favorit.daftar');
+    Route::post('/favorit', [FavoritController::class, 'simpan'])->name('favorit.simpan');
+    Route::post('/favorit/sinkron', [FavoritController::class, 'sinkron'])->name('favorit.sinkron');
+});
+
 Route::get('/cek-status', function (Request $request) {
     $kode = strtoupper((string) $request->query('kode'));
     if (preg_match('/^[A-Z0-9]{10}$/', $kode) !== 1) {
@@ -68,6 +76,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/pemesanan/tambah', [PemesananController::class, 'tambah'])->name('pemesanan.simpan-tambah');
         Route::get('/pemesanan/ekspor', [PemesananController::class, 'ekspor'])->name('pemesanan.ekspor');
         Route::get('/pemesanan/{pemesanan}/cetak', [PemesananController::class, 'cetak'])->name('pemesanan.cetak');
+        Route::get('/invoice/{pemesanan}', [InvoiceController::class, 'tampil'])->name('invoice.tampil');
         Route::post('/pemesanan/{pemesanan}/serah-terima', [PemesananController::class, 'serahTerima'])->name('pemesanan.serah-terima');
         Route::post('/pemesanan/{pemesanan}/selesai', [PemesananController::class, 'selesai'])->name('pemesanan.selesai');
         Route::post('/pemesanan/{pemesanan}/batal', [PemesananController::class, 'batal'])->name('pemesanan.batal');

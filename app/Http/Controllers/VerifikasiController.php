@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\StatusPemesanan;
 use App\Http\Requests\TolakBuktiRequest;
 use App\Models\Pemesanan;
+use App\Services\LayananInvoice;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -75,7 +76,10 @@ class VerifikasiController extends Controller
             'catatan_tolak' => null,
         ]);
 
-        return back()->with('status', 'Pemesanan '.$pemesanan->kode.' dikonfirmasi.');
+        $invoice = app(LayananInvoice::class)->hasilkan($pemesanan);
+        $this->catatAktivitas($pemesanan->rental_id, 'Menerima DP', $invoice);
+
+        return back()->with('status', 'Pemesanan '.$pemesanan->kode.' dikonfirmasi. Invoice '.$invoice.' terbit.');
     }
 
     public function tolak(TolakBuktiRequest $request, Pemesanan $pemesanan): RedirectResponse
