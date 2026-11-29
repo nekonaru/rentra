@@ -2,7 +2,10 @@
     <x-slot name="header">
         <div class="flex items-center justify-between gap-4">
             <h2 class="font-semibold text-xl text-rentra-ink leading-tight">Unit kamu</h2>
-            <a href="{{ route('unit.create') }}" class="inline-flex items-center rounded-xl bg-rentra-accent px-4 py-2 text-xs font-semibold uppercase tracking-widest text-rentra-ink hover:bg-amber-400 transition">Tambah unit</a>
+            <div class="flex items-center gap-2">
+                <a href="{{ route('unit.tarif-massal') }}" class="inline-flex items-center rounded-xl border border-rentra/30 text-rentra px-4 py-2 text-xs font-semibold hover:bg-teal-50 transition">Tarif massal</a>
+                <a href="{{ route('unit.create') }}" class="inline-flex items-center rounded-xl bg-rentra-accent px-4 py-2 text-xs font-semibold uppercase tracking-widest text-rentra-ink hover:bg-amber-400 transition">Tambah unit</a>
+            </div>
         </div>
     </x-slot>
 

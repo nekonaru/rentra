@@ -46,6 +46,25 @@
     </section>
 
     <section class="mt-6 rounded-xl bg-white/5 border border-white/10 p-5">
+        <h2 class="font-semibold text-white">Perlu perhatian (skor kesehatan terendah)</h2>
+        @if ($tenantSehat->isEmpty())
+            <p class="mt-2 text-sm text-white/50">Belum ada tenant.</p>
+        @else
+            <ul class="mt-3 divide-y divide-white/10">
+                @foreach ($tenantSehat as $item)
+                    <li class="py-3 flex items-center justify-between gap-3 text-sm">
+                        <div class="min-w-0">
+                            <a href="{{ route('admin.tenant.show', $item['rental']) }}" class="font-semibold text-teal-300 hover:underline">{{ $item['rental']->nama }}</a>
+                            <div class="text-xs text-white/50">{{ $item['p30'] }} pemesanan 30 hari &middot; terakhir aktif {{ $item['terakhirAktif']?->diffForHumans() ?? 'belum pernah' }}</div>
+                        </div>
+                        <span class="shrink-0 rounded-full px-2 py-1 text-xs font-bold {{ $item['skor'] < 50 ? 'bg-red-500/20 text-red-300' : 'bg-green-500/20 text-green-300' }}">{{ $item['skor'] }}</span>
+                    </li>
+                @endforeach
+            </ul>
+        @endif
+    </section>
+
+    <section class="mt-6 rounded-xl bg-white/5 border border-white/10 p-5">
         <h2 class="font-semibold text-white">Tenant terbaru</h2>
         @if ($terbaru->isEmpty())
             <p class="mt-2 text-sm text-white/50">Belum ada tenant.</p>

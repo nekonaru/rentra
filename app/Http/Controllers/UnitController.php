@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\UnitRequest;
+use App\Models\AturanTarif;
+use App\Models\FotoUnit;
 use App\Models\Unit;
 use App\Services\PengelolaUnit;
 use Illuminate\Contracts\View\View;
@@ -107,6 +109,60 @@ class UnitController extends Controller
         $this->catatAktivitas($rental->id, 'Aksi massal unit', count($unit).' unit '.($status ? 'diaktifkan' : 'dinonaktifkan'));
 
         return back()->with('status', count($unit).' unit berhasil '.($status ? 'diaktifkan' : 'dinonaktifkan').'.');
+    }
+
+    public function tarifMassal(Request $request): View
+    {
+        $rental = $request->user()->rental()->firstOrFail();
+
+        return view('unit.tarif-massal', ['unit' => $rental->unit()->with('aturanTarif')->orderBy('nama')->get()]);
+    }
+
+    public function simpanTarifMassal(Request $request): RedirectResponse
+    {
+        $rental = $request->user()->rental()->firstOrFail();
+        $tervalidasi = $request->validate([
+            'ids' => ['required', 'array', 'min:1'],
+            'ids.*' => ['integer'],
+            'tarif_per_hari' => ['required', 'numeric', 'min:0', 'max:100000000'],
+            'tarif_per_jam' => ['required', 'numeric', 'min:0', 'max:100000000'],
+        ]);
+
+        $unit = $rental->unit()->whereIn('id', $tervalidasi['ids'])->get();
+        abort_if($unit->isEmpty(), 404);
+
+        foreach ($unit as $item) {
+            AturanTarif::updateOrCreate(['unit_id' => $item->id], [
+                'tarif_per_hari' => $tervalidasi['tarif_per_hari'],
+                'tarif_per_jam' => $tervalidasi['tarif_per_jam'],
+            ]);
+        }
+
+        $this->catatAktivitas($rental->id, 'Tarif massal', count($unit).' unit diperbarui');
+
+        return back()->with('status', 'Tarif '.count($unit).' unit berhasil diperbarui.');
+    }
+
+    public function urutanFoto(Request $request, FotoUnit $foto): RedirectResponse
+    {
+        $this->authorize('update', $foto->unit);
+
+        $tervalidasi = $request->validate([
+            'arah' => ['required', 'in:naik,turun'],
+        ]);
+
+        $tetangga = $foto->unit->foto()
+            ->when($tervalidasi['arah'] === 'naik', fn ($q) => $q->where('urutan', '<', $foto->urutan)->orderByDesc('urutan'))
+            ->when($tervalidasi['arah'] === 'turun', fn ($q) => $q->where('urutan', '>', $foto->urutan)->orderBy('urutan'))
+            ->first();
+
+        if ($tetangga !== null) {
+            $sementara = $foto->urutan;
+            $foto->update(['urutan' => $tetangga->urutan]);
+            $tetangga->update(['urutan' => $sementara]);
+        }
+
+        return back()->with('status', 'Urutan foto diperbarui.');
     }
 
     public function gantiAktif(Request $request, Unit $unit): RedirectResponse

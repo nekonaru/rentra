@@ -49,7 +49,21 @@
         @if ($unit?->foto?->isNotEmpty())
             <div class="mt-3 flex flex-wrap gap-2">
                 @foreach ($unit->foto as $foto)
-                    <img src="{{ Storage::disk('public')->url($foto->jalur) }}" alt="Foto galeri" class="h-16 w-16 rounded-lg object-cover" loading="lazy">
+                    <div class="relative">
+                        <img src="{{ Storage::disk('public')->url($foto->jalur) }}" alt="Foto galeri" class="h-16 w-16 rounded-lg object-cover" loading="lazy">
+                        <div class="absolute bottom-0 inset-x-0 flex justify-center gap-1">
+                            <form method="POST" action="{{ route('unit.urutan-foto', $foto) }}">
+                                @csrf @method('PATCH')
+                                <input type="hidden" name="arah" value="naik">
+                                <button type="submit" class="bg-black/60 text-white rounded px-1 text-xs" aria-label="Naikkan urutan">&uarr;</button>
+                            </form>
+                            <form method="POST" action="{{ route('unit.urutan-foto', $foto) }}">
+                                @csrf @method('PATCH')
+                                <input type="hidden" name="arah" value="turun">
+                                <button type="submit" class="bg-black/60 text-white rounded px-1 text-xs" aria-label="Turunkan urutan">&darr;</button>
+                            </form>
+                        </div>
+                    </div>
                 @endforeach
             </div>
         @endif

@@ -17,6 +17,7 @@ use App\Http\Controllers\PengumumanController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PromoController;
 use App\Http\Controllers\PublikController;
+use App\Http\Controllers\TarifMusimController;
 use App\Http\Controllers\UlasanController;
 use App\Http\Controllers\UnitController;
 use App\Http\Controllers\VerifikasiController;
@@ -60,8 +61,11 @@ Route::middleware('auth')->group(function () {
             'update' => 'unit.update',
             'destroy' => 'unit.destroy',
         ]);
+        Route::patch('/unit/foto/{foto}/urutan', [UnitController::class, 'urutanFoto'])->name('unit.urutan-foto');
         Route::patch('/unit/{unit}/ganti-aktif', [UnitController::class, 'gantiAktif'])->name('unit.ganti-aktif');
         Route::post('/unit/aksi-massal', [UnitController::class, 'aksiMassal'])->name('unit.aksi-massal');
+        Route::get('/unit/tarif-massal', [UnitController::class, 'tarifMassal'])->name('unit.tarif-massal');
+        Route::post('/unit/tarif-massal', [UnitController::class, 'simpanTarifMassal'])->name('unit.simpan-tarif-massal');
 
         Route::get('/pengaturan', [PengaturanController::class, 'edit'])->name('pengaturan.edit');
         Route::put('/pengaturan', [PengaturanController::class, 'perbarui'])->name('pengaturan.perbarui');
@@ -87,6 +91,10 @@ Route::middleware('auth')->group(function () {
         Route::post('/pemesanan/{pemesanan}/perpanjang-hold', [PemesananController::class, 'perpanjangHold'])->name('pemesanan.perpanjang-hold');
 
         Route::get('/aktivitas', [AktivitasController::class, 'index'])->name('aktivitas.index');
+        Route::get('/tarif-musim', [TarifMusimController::class, 'index'])->name('tarif-musim.index');
+        Route::post('/tarif-musim', [TarifMusimController::class, 'store'])->name('tarif-musim.store');
+        Route::delete('/tarif-musim/{tarifMusim}', [TarifMusimController::class, 'destroy'])->name('tarif-musim.destroy');
+
         Route::get('/promo', [PromoController::class, 'index'])->name('promo.index');
         Route::post('/promo', [PromoController::class, 'buat'])->name('promo.buat');
         Route::delete('/promo/{promo}', [PromoController::class, 'hapus'])->name('promo.hapus');
@@ -110,6 +118,7 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/admin', [AdminController::class, 'index'])->name('admin.index');
     Route::get('/admin/pengumuman', [PengumumanController::class, 'index'])->name('admin.pengumuman.index');
+    Route::get('/admin/log', [AdminController::class, 'logAdmin'])->name('admin.log');
     Route::post('/admin/pengumuman', [PengumumanController::class, 'store'])->name('admin.pengumuman.store');
     Route::delete('/admin/pengumuman/{pengumuman}', [PengumumanController::class, 'destroy'])->name('admin.pengumuman.destroy');
     Route::get('/admin/tenant/buat', [AdminController::class, 'tenantCreate'])->name('admin.tenant.buat');
@@ -131,6 +140,11 @@ Route::get('/{slug}/{unit}', [PublikController::class, 'unit'])
     ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')
     ->whereNumber('unit')
     ->name('publik.unit');
+Route::get('/{slug}/{unit}/slot-jam', [PublikController::class, 'slotJam'])
+    ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')
+    ->whereNumber('unit')
+    ->middleware('throttle:60,1')
+    ->name('publik.slot-jam');
 Route::post('/{slug}/{unit}/pratinjau-harga', [PublikController::class, 'pratinjauHarga'])
     ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')
     ->whereNumber('unit')

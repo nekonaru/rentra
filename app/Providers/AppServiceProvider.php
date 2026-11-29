@@ -31,5 +31,9 @@ class AppServiceProvider extends ServiceProvider
         Event::listen(Logout::class, [$listener, 'handleLogout']);
         Event::listen(Failed::class, [$listener, 'handleGagal']);
         Event::listen(PasswordReset::class, [$listener, 'handlePasswordReset']);
+
+        Event::listen(Login::class, function (Login $event) {
+            $event->user->updateQuietly(['terakhir_aktif_at' => now()]);
+        });
     }
 }

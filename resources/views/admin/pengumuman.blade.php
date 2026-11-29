@@ -18,6 +18,10 @@
                 <textarea name="isi" rows="4" required maxlength="2000" class="mt-1 block w-full rounded-xl bg-white/5 border-white/10 text-white text-sm"></textarea>
             </div>
             <div>
+                <label class="block text-xs font-semibold text-white/70">Tampil mulai (opsional)</label>
+                <input type="datetime-local" name="ditampilkan_dari" class="mt-1 block w-full rounded-xl bg-white/5 border-white/10 text-white text-sm">
+            </div>
+            <div>
                 <label class="block text-xs font-semibold text-white/70">Tampil sampai (opsional)</label>
                 <input type="datetime-local" name="ditampilkan_sampai" class="mt-1 block w-full rounded-xl bg-white/5 border-white/10 text-white text-sm">
             </div>

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Enums\StatusPemesanan;
+use App\Models\LogAdmin;
 use App\Models\Pemesanan;
 use App\Models\Rental;
 use App\Models\Unit;
@@ -47,6 +48,21 @@ class AdminController extends Controller
             ->whereDoesntHave('pemesanan', fn ($q) => $q->where('created_at', '>=', now()->subDays(30)))
             ->count();
 
+        $tenantSehat = Rental::with('user')->get()->map(function ($r) {
+            $p30 = $r->pemesanan()->where('created_at', '>=', now()->subDays(30))->count();
+            $menunggu = $r->pemesanan()->where('status', StatusPemesanan::MenungguVerifikasi)->count();
+            $terlambat = $r->pemesanan()->where('status', StatusPemesanan::Terlambat)->count();
+            $lengkap = collect([$r->deskripsi, $r->alamat, $r->logo_path])->filter()->count();
+            $skor = min(100, 30 + min(30, $p30 * 5) + $lengkap * 10 - min(25, $menunggu * 5) - min(25, $terlambat * 5));
+
+            return [
+                'rental' => $r,
+                'skor' => max(0, $skor),
+                'p30' => $p30,
+                'terakhirAktif' => $r->user->terakhir_aktif_at,
+            ];
+        })->sortBy('skor')->take(5)->values();
+
         $statistik = [
             'pemilik' => User::where('role', 'pemilik')->count(),
             'rentalAktif' => Rental::where('aktif', true)->count(),
@@ -70,7 +86,13 @@ class AdminController extends Controller
             'bulanData' => $bulanData,
             'maxBulan' => $maxBulan,
             'tenantPasif' => $tenantPasif,
+            'tenantSehat' => $tenantSehat,
         ]);
+    }
+
+    public function logAdmin(): View
+    {
+        return view('admin.log', ['log' => LogAdmin::with('admin')->latest()->paginate(20)]);
     }
 
     public function tenant(Request $request): View
@@ -147,6 +169,7 @@ class AdminController extends Controller
             'email_pemilik' => $pemilik->email,
             'ip' => $request->ip(),
         ]);
+        $this->catatAdmin('Membuat tenant', $tervalidasi['slug']);
 
         return redirect()->route('admin.tenant.index')
             ->with('status', 'Tenant "'.$tervalidasi['nama'].'" berhasil dibuat. Bagikan kredensial ini ke pemilik SEKARANG (tidak bisa dilihat lagi):')
@@ -224,6 +247,8 @@ class AdminController extends Controller
             'ip' => $request->ip(),
         ]);
 
+        $this->catatAdmin('Menangguhkan tenant', $rental->slug);
+
         return back()->with('status', 'Rental "'.$rental->nama.'" ditangguhkan. Halaman publiknya tidak tampil.');
     }
 
@@ -237,6 +262,8 @@ class AdminController extends Controller
             'slug' => $rental->slug,
             'ip' => $request->ip(),
         ]);
+
+        $this->catatAdmin('Mengaktifkan tenant', $rental->slug);
 
         return back()->with('status', 'Rental "'.$rental->nama.'" diaktifkan kembali.');
     }

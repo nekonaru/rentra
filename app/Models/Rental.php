@@ -76,6 +76,11 @@ class Rental extends Model
         return $this->hasMany(Promo::class);
     }
 
+    public function tarifMusim(): HasMany
+    {
+        return $this->hasMany(TarifMusim::class);
+    }
+
     public function aktivitas(): HasMany
     {
         return $this->hasMany(LogAktivitas::class);

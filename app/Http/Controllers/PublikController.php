@@ -61,6 +61,37 @@ class PublikController extends Controller
         ]);
     }
 
+    public function slotJam(Request $request, string $slug, int $unit): JsonResponse
+    {
+        $rental = Rental::aktif()->where('slug', $slug)->firstOrFail();
+        $unitModel = $rental->unit()->where('aktif', true)->findOrFail($unit);
+
+        $validated = $request->validate([
+            'tanggal' => ['required', 'date'],
+        ]);
+        $tanggal = Carbon::parse($validated['tanggal']);
+        $awal = $tanggal->copy()->startOfDay();
+        $akhir = $tanggal->copy()->endOfDay();
+
+        $sibuk = [];
+        foreach ($unitModel->pemesanan()->menahanSlot()->where('mulai', '<', $akhir)->where('selesai', '>', $awal)->get(['mulai', 'selesai']) as $p) {
+            for ($jam = $p->mulai->copy()->startOfHour(); $jam->lt($p->selesai); $jam->addHour()) {
+                if ($jam->gte($awal) && $jam->lt($akhir)) {
+                    $sibuk[] = $jam->format('H:i');
+                }
+            }
+        }
+        foreach ($unitModel->blok()->where('mulai', '<', $akhir)->where('selesai', '>', $awal)->get(['mulai', 'selesai']) as $b) {
+            for ($jam = $b->mulai->copy()->startOfHour(); $jam->lt($b->selesai); $jam->addHour()) {
+                if ($jam->gte($awal) && $jam->lt($akhir)) {
+                    $sibuk[] = $jam->format('H:i');
+                }
+            }
+        }
+
+        return response()->json(['sibuk' => array_values(array_unique($sibuk))]);
+    }
+
     public function pratinjauHarga(Request $request, string $slug, int $unit): JsonResponse
     {
         $rental = Rental::aktif()->where('slug', $slug)->firstOrFail();
@@ -79,14 +110,25 @@ class PublikController extends Controller
         $mulai = Carbon::parse($tervalidasi['mulai']);
         $selesai = Carbon::parse($tervalidasi['selesai']);
 
+        $tarifHarian = (float) $aturanTarif->tarif_per_hari;
+        $musim = $rental->tarifMusim()
+            ->where('aktif', true)
+            ->whereDate('mulai', '<=', $mulai)
+            ->whereDate('selesai', '>=', $mulai)
+            ->first();
+        if ($musim !== null) {
+            $tarifHarian = (float) $musim->tarif_per_hari;
+        }
+
         $rincian = $this->kalkulatorHarga->hitung(
-            (float) $aturanTarif->tarif_per_hari,
+            $tarifHarian,
             (float) $aturanTarif->tarif_per_jam,
             $aturanTarif->minimal_sewa_jam,
             $aturanTarif->toleransi_menit,
             $mulai,
             $selesai,
             $rental->persen_dp,
+            $aturanTarif->tarif_weekend !== null ? (float) $aturanTarif->tarif_weekend : null,
         );
 
         return response()->json([

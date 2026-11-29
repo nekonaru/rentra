@@ -20,6 +20,7 @@ class PengumumanController extends Controller
             'judul' => ['required', 'string', 'max:160'],
             'isi' => ['required', 'string', 'max:2000'],
             'ditampilkan_sampai' => ['nullable', 'date'],
+            'ditampilkan_dari' => ['nullable', 'date'],
         ]);
 
         Pengumuman::create($tervalidasi);

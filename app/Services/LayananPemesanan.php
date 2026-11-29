@@ -47,8 +47,18 @@ class LayananPemesanan
                 throw new SlotTumpangTindihException('Tarif unit belum diatur.');
             }
 
+            $tarifHarian = (float) $aturanTarif->tarif_per_hari;
+            $musim = $rental->tarifMusim()
+                ->where('aktif', true)
+                ->whereDate('mulai', '<=', $mulai)
+                ->whereDate('selesai', '>=', $mulai)
+                ->first();
+            if ($musim !== null) {
+                $tarifHarian = (float) $musim->tarif_per_hari;
+            }
+
             $rincian = $this->kalkulatorHarga->hitung(
-                (float) $aturanTarif->tarif_per_hari,
+                $tarifHarian,
                 (float) $aturanTarif->tarif_per_jam,
                 $aturanTarif->minimal_sewa_jam,
                 $aturanTarif->toleransi_menit,

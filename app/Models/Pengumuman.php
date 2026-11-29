@@ -11,16 +11,20 @@ class Pengumuman extends Model
 
     protected $table = 'pengumuman';
 
-    protected $fillable = ['judul', 'isi', 'ditampilkan_sampai'];
+    protected $fillable = ['judul', 'isi', 'ditampilkan_sampai', 'ditampilkan_dari'];
 
     protected function casts(): array
     {
-        return ['ditampilkan_sampai' => 'datetime'];
+        return [
+            'ditampilkan_sampai' => 'datetime',
+            'ditampilkan_dari' => 'datetime',
+        ];
     }
 
     public function scopeAktif($query)
     {
         return $query->where(fn ($q) => $q->whereNull('ditampilkan_sampai')->orWhere('ditampilkan_sampai', '>=', now()))
+            ->where(fn ($q) => $q->whereNull('ditampilkan_dari')->orWhere('ditampilkan_dari', '<=', now()))
             ->latest();
     }
 }

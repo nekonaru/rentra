@@ -184,6 +184,28 @@
                     <li class="inline-flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-status-ditahan"></span>Sebagian terisi</li>
                     <li class="inline-flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-status-diblok"></span>Penuh</li>
                 </ul>
+
+                <div class="mt-4 pt-4 border-t border-[var(--warna-tepi)]" x-data="{
+                    tanggal: '',
+                    sibuk: [],
+                    async cek() {
+                        if (! this.tanggal) { this.sibuk = []; return; }
+                        try {
+                            const res = await fetch(@js(route('publik.slot-jam', [$rental->slug, $unit->id])) + '?tanggal=' + encodeURIComponent(this.tanggal), { headers: { Accept: 'application/json' } });
+                            const data = await res.json();
+                            this.sibuk = data.sibuk || [];
+                        } catch (e) { this.sibuk = []; }
+                    },
+                }">
+                    <label class="block text-xs font-semibold">Cek jam terisi per hari</label>
+                    <input type="date" x-model="tanggal" @change="cek()" class="input mt-1 text-sm">
+                    <div class="mt-2 flex flex-wrap gap-1" x-show="sibuk.length > 0" x-cloak aria-live="polite">
+                        <template x-for="jam in sibuk" :key="jam">
+                            <span class="badge bg-red-50 text-status-terlambat" x-text="jam"></span>
+                        </template>
+                    </div>
+                    <p class="mt-2 text-[11px] text-[var(--warna-teks-redup)]" x-show="tanggal && sibuk.length === 0" x-cloak>Semua jam tersedia pada tanggal ini.</p>
+                </div>
             </section>
 
             <!-- Kalkulator harga -->
