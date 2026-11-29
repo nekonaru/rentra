@@ -12,7 +12,10 @@ use App\Support\SlugTerlarang;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Schema;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class AdminController extends Controller
@@ -93,6 +96,21 @@ class AdminController extends Controller
     public function logAdmin(): View
     {
         return view('admin.log', ['log' => LogAdmin::with('admin')->latest()->paginate(20)]);
+    }
+
+    public function kesehatan(): View
+    {
+        $tertanunda = DB::table('jobs')->count();
+        $gagal = Schema::hasTable('failed_jobs')
+            ? DB::table('failed_jobs')->count()
+            : 0;
+        $sweepTerakhir = Cache::get('pemesanan:sapu:terakhir');
+
+        return view('admin.kesehatan', [
+            'tertanunda' => $tertanunda,
+            'gagal' => $gagal,
+            'sweepTerakhir' => $sweepTerakhir,
+        ]);
     }
 
     public function tenant(Request $request): View

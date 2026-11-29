@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Services\LayananPemesanan;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Cache;
 
 class SapuPemesanan extends Command
 {
@@ -20,6 +21,8 @@ class SapuPemesanan extends Command
     public function handle(LayananPemesanan $layananPemesanan): int
     {
         $diperbarui = $layananPemesanan->sapuKedaluwarsa();
+
+        Cache::put('pemesanan:sapu:terakhir', now()->translatedFormat('d M Y H:i').' WIB', 1440);
 
         $this->info("pemesanan:sapu selesai. {$diperbarui} pemesanan diperbarui.");
 

@@ -9,6 +9,7 @@ use App\Models\Unit;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -121,5 +122,22 @@ class KeamananTest extends TestCase
         foreach (['/.env', '/.git/config', '/.git/HEAD', '/backup.zip', '/db.sql', '/phpinfo.php'] as $url) {
             $this->get($url)->assertNotFound();
         }
+    }
+
+    public function test_tautan_reset_password_tidak_bisa_dipakai_ulang(): void
+    {
+        $pemilik = User::factory()->create();
+        $token = Password::broker()->createToken($pemilik);
+        $data = [
+            'token' => $token,
+            'email' => $pemilik->email,
+            'password' => 'kata-sandi-baru-123',
+            'password_confirmation' => 'kata-sandi-baru-123',
+        ];
+
+        $pertama = $this->post(route('password.store'), $data);
+        $pertama->assertRedirect(route('login'));
+        $this->assertFalse(Password::broker()->tokenExists($pemilik, $token));
+        $this->post(route('password.store'), $data)->assertSessionHasErrors('email');
     }
 }

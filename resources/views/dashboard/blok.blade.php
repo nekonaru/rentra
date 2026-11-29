@@ -81,11 +81,7 @@
                                             <p class="text-xs text-gray-400 mt-0.5">{{ $blok->alasan }}</p>
                                         @endif
                                     </div>
-                                    <form method="POST" action="{{ route('blok.hapus', $blok) }}" onsubmit="return confirm('Hapus blok ini?')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="inline-flex items-center rounded-lg border border-red-200 text-status-terlambat px-3 py-1.5 text-xs font-semibold hover:bg-red-50">Hapus</button>
-                                    </form>
+                                    <x-konfirmasi :action="route('blok.hapus', $blok)" method="DELETE" label="Hapus" pesan="Hapus blok ini?" kelas="inline-flex items-center rounded-lg border border-red-200 text-status-terlambat px-3 py-1.5 text-xs font-semibold hover:bg-red-50" />
                                 </li>
                             @endforeach
                         </ul>

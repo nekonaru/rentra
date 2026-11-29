@@ -67,10 +67,7 @@
                                         </form>
                                     @endif
                                     @if ($pemesanan->status === \App\Enums\StatusPemesanan::Terkonfirmasi)
-                                        <form method="POST" action="{{ route('pemesanan.batal', $pemesanan) }}" onsubmit="return confirm('Batalkan pemesanan ini??')">
-                                            @csrf
-                                            <button type="submit" class="inline-flex items-center rounded-xl border border-red-200 text-status-terlambat px-4 py-2 text-xs font-bold uppercase tracking-widest hover:bg-red-50 transition">Batalkan</button>
-                                        </form>
+                                        <x-konfirmasi :action="route('pemesanan.batal', $pemesanan)" label="Batalkan" pesan="Batalkan pemesanan ini?" kelas="inline-flex items-center rounded-xl border border-red-200 text-status-terlambat px-4 py-2 text-xs font-bold uppercase tracking-widest hover:bg-red-50 transition" />
                                     @endif
                                 </div>
 

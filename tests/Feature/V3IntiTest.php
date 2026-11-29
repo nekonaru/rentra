@@ -86,6 +86,19 @@ class V3IntiTest extends TestCase
         $this->assertSame('diterima', $bukti->fresh()->status);
     }
 
+    public function test_verifikasi_bukti_tenant_lain_ditolak(): void
+    {
+        $p = $this->buat();
+        $bukti = $p->buktiDp()->create(['jalur' => 'bukti/x.png', 'nominal' => 100000]);
+        $lain = $this->buat(User::factory()->create())->rental;
+
+        $this->actingAs($lain->user)->post(route('verifikasi.bukti', $bukti), [
+            'status' => 'diterima',
+        ])->assertForbidden();
+
+        $this->assertSame('menunggu', $bukti->fresh()->status);
+    }
+
     public function test_blok_berulang(): void
     {
         $p = $this->buat();

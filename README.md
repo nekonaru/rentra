@@ -61,6 +61,9 @@
 | **Kalkulator harga langsung** | Rincian harga dengan hari penuh, sisa jam mentok di tarif harian, toleransi menit, dan minimal sewa |
 | **Tahan dengan hitung mundur** | Unit ditahan selama durasi yang bisa diatur (default 60 menit) setelah pemesanan |
 | **Upload bukti DP** | Penyewa upload bukti JPG, PNG, atau PDF (maks 5 MB), disimpan secara privat |
+| **Cek jam terisi** | Kalender publik bisa menampilkan jam yang sudah dipesan pada tanggal tertentu |
+| **Tarif musim** | Tarif harian khusus untuk rentang tanggal, dipakai konsisten oleh preview dan server |
+| **Riwayat pemesanan** | Timeline status tampil di halaman status publik, lengkap dengan waktu dan keterangan |
 
 ### Dashboard pemilik
 
@@ -79,6 +82,16 @@
 | **Email bukti DP** | Pemilik menerima email otomatis saat penyewa mengupload bukti (default tercatat di log dev) |
 | **Panel admin** | Operator platform mengelola tenant: lihat statistik, tangguhkan/aktifkan rental, buat tenant baru, tanpa data pribadi penyewa |
 | **Anti bentrok** | Pemesanan berjalan dalam transaksi dengan row lock, dua penyewa tidak bisa mengambil slot yang sama |
+| **Reschedule booking** | Pemilik memindahkan jadwal dengan cek bentrok otomatis terhadap booking dan blok lain |
+| **Perpanjang hold** | Masa tahan booking bisa diperpanjang hingga tiga kali sebelum kedaluwarsa |
+| **Progres dan verifikasi DP** | Bar progres DP masuk, penanda SLA, serta terima atau tolak setiap bukti secara terpisah |
+| **Status denda** | Denda keterlambatan bisa ditandai lunas dan muncul di invoice |
+| **Blok berulang** | Blok unit bisa diulang tiap minggu sampai tanggal tertentu |
+| **Tarif massal** | Ubah tarif banyak unit sekaligus dalam satu form |
+| **Urutan galeri** | Atur foto utama dan urutan foto unit dengan tombol naik atau turun |
+| **Filter kalender** | Klik tanggal di kalender pemilik untuk melihat pemesanan hari itu |
+| **Batas verifikasi** | Pemilik mengatur batas jam verifikasi DP di Pengaturan rental |
+| **Konfirmasi aman** | Dialog konfirmasi native memakai keyboard dan fokus yang rapi, menggantikan dialog browser |
 
 ### Platform
 
@@ -87,6 +100,9 @@
 | **Multi-tenant** | Satu database; setiap pemilik hanya melihat datanya sendiri, dijaga policy dan test |
 | **UI Bahasa Indonesia** | Dibangun untuk usaha kecil Indonesia, mobile first, nyaman di layar 360px |
 | **Setup ramah offline** | Tanpa layanan eksternal; jalan di XAMPP (Apache, MySQL/MariaDB) |
+| **Kesehatan tenant dan sistem** | Operator melihat skor kesehatan tenant, waktu terakhir aktif, log aksi admin, dan jumlah job antrean |
+| **Pengumuman terjadwal** | Atur kapan pengumuman mulai tampil dan kapan berhenti |
+| **Backup otomatis** | Perintah `rentra:backup` menyimpan database dan bukti DP, dijadwalkan harian pukul 02.00 |
 
 ---
 
@@ -184,6 +200,8 @@ Untuk demo lokal atau setup mirip produksi di Windows, pakai Task Scheduler:
 
 1. Buka **Task Scheduler** dan buat task yang berjalan tiap 1 menit.
 2. Isi action dengan `C:\xampp\php\php.exe` dan argument `C:\path\to\rentra\artisan schedule:run`.
+
+Scheduler harian juga menjalankan `rentra:backup` pukul 02.00. Backup disimpan di `storage/app/backups` berupa SQL dan ZIP bukti DP. Untuk membackup manual, jalankan `php artisan rentra:backup`. Jika `mysqldump` tidak ada di PATH, atur `DB_DUMP_PATH` di `.env` ke lokasi lengkap `mysqldump.exe` XAMPP.
 
 Tanpa scheduler aplikasi tetap jalan: pengecekan ketersediaan juga mengabaikan hold yang waktunya sudah habis.
 
@@ -310,8 +328,8 @@ rentra/
 ## Pengujian
 
 ```bash
-php artisan test                  # seluruh 106 test (feature dan unit, SQLite in-memory)
-php artisan test --filter=KeamananTest   # 9 test keamanan khusus
+php artisan test                  # seluruh 122 test (feature dan unit, SQLite in-memory)
+php artisan test --filter=KeamananTest   # 10 test keamanan khusus
 vendor/bin/pint --test            # cek gaya kode
 npm run build                     # build frontend tanpa error
 ```

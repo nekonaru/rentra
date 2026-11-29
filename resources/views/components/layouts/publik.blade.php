@@ -65,7 +65,7 @@
                     <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.7 4.8-1.25A10 10 0 1 0 12 2Z"/></svg>
                     <span class="text-[10px] font-semibold">Chat</span>
                 </a>
-                <button type="button" onclick="window.toast('Pilih unit dulu untuk booking', 'info')" class="flex flex-col items-center gap-1 text-[var(--warna-teks-redup)] px-3 py-2">
+                <button type="button" x-data="{}" @click="window.toast('Pilih unit dulu untuk booking', 'info')" class="flex flex-col items-center gap-1 text-[var(--warna-teks-redup)] px-3 py-2">
                     <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12l2 6H4l2-6ZM4 8v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M9 12h6"/></svg>
                     <span class="text-[10px] font-semibold">Pesan</span>
                 </button>

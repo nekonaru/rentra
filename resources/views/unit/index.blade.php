@@ -80,11 +80,7 @@
                                         @method('PATCH')
                                         <button type="submit" class="inline-flex items-center rounded-lg border border-gray-200 text-gray-600 px-3 py-1.5 font-semibold hover:bg-gray-50">{{ $unit->aktif ? 'Nonaktifkan' : 'Aktifkan' }}</button>
                                     </form>
-                                    <form method="POST" action="{{ route('unit.destroy', $unit) }}" onsubmit="return confirm('Hapus unit ini? Tindakan ini tidak bisa dibatalkan.')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="inline-flex items-center rounded-lg border border-red-200 text-status-terlambat px-3 py-1.5 font-semibold hover:bg-red-50">Hapus</button>
-                                    </form>
+                                    <x-konfirmasi :action="route('unit.destroy', $unit)" method="DELETE" label="Hapus" pesan="Hapus unit ini? Tindakan ini tidak bisa dibatalkan." kelas="inline-flex items-center rounded-lg border border-red-200 text-status-terlambat px-3 py-1.5 text-xs font-semibold hover:bg-red-50" />
                                 </div>
                             </div>
                         </div>

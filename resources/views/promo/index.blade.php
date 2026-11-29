@@ -60,11 +60,7 @@
                                             &middot; min {{ $item->minimal_sewa_jam }} jam &middot; {{ $item->terpakai }}/{{ $item->kuota }} terpakai
                                         </div>
                                     </div>
-                                    <form method="POST" action="{{ route('promo.hapus', $item) }}" onsubmit="return confirm('Hapus promo ini?')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="text-xs text-status-terlambat font-semibold hover:underline">Hapus</button>
-                                    </form>
+                                    <x-konfirmasi :action="route('promo.hapus', $item)" method="DELETE" label="Hapus" pesan="Hapus promo ini?" kelas="text-xs text-status-terlambat" />
                                 </div>
                             @endforeach
                         </div>

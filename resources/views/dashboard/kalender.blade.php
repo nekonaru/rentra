@@ -28,7 +28,39 @@
                         <div class="py-1">{{ $day }}</div>
                     @endforeach
                 </div>
-                <div class="grid grid-cols-7 gap-1">
+                <div class="grid grid-cols-7 gap-1" x-data="{
+                    pindahFokus(event) {
+                        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented) { return; }
+                        const arah = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
+                        if (! arah) { return; }
+                        const aktif = document.activeElement;
+                        if (! aktif?.matches('a[data-hari]')) { return; }
+                        const masa = aktif.getBoundingClientRect();
+                        let terbaik = null;
+                        let skorTerbaik = Infinity;
+                        for (const calon of $el.querySelectorAll('a[data-hari]')) {
+                            if (calon === aktif || calon.checkVisibility?.() === false) { continue; }
+                            const kotak = calon.getBoundingClientRect();
+                            const sumbuX = arah[0] !== 0;
+                            const searah = sumbuX
+                                ? (arah[0] < 0 ? kotak.right <= masa.left + 1 : kotak.left >= masa.right - 1)
+                                : (arah[1] < 0 ? kotak.bottom <= masa.top + 1 : kotak.top >= masa.bottom - 1);
+                            if (! searah) { continue; }
+                            const jarak = sumbuX
+                                ? (arah[0] < 0 ? masa.left - kotak.right : kotak.left - masa.right)
+                                : (arah[1] < 0 ? masa.top - kotak.bottom : kotak.top - masa.bottom);
+                            const tegakLurus = sumbuX
+                                ? Math.abs((kotak.top + kotak.bottom) / 2 - (masa.top + masa.bottom) / 2)
+                                : Math.abs((kotak.left + kotak.right) / 2 - (masa.left + masa.right) / 2);
+                            const skor = jarak + 2 * tegakLurus;
+                            if (skor < skorTerbaik) { skorTerbaik = skor; terbaik = calon; }
+                        }
+                        if (! terbaik) { return; }
+                        event.preventDefault();
+                        terbaik.focus();
+                        terbaik.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+                    },
+                }" @keydown="pindahFokus($event)">
                     @for ($date = $gridStart->copy(); $date->lte($gridEnd); $date->addDay())
                         @php
                             $key = $date->toDateString();
@@ -38,7 +70,7 @@
                             $isToday = $key === $today;
                             $cellClasses = $isSelected ? 'ring-2 ring-rentra bg-teal-50' : ($isToday ? 'border border-rentra/40 bg-white' : 'hover:bg-gray-50 bg-white');
                         @endphp
-                        <a href="{{ route('pemesanan.index', ['hari' => $key]) }}" class="rounded-lg p-1 text-left min-h-[64px] flex flex-col {{ $cellClasses }} {{ $inMonth ? '' : 'opacity-30' }} border border-gray-100" aria-label="Lihat pemesanan {{ $date->translatedFormat('d F Y') }}">
+                        <a href="{{ route('pemesanan.index', ['hari' => $key]) }}" data-hari class="rounded-lg p-1 text-left min-h-[64px] flex flex-col {{ $cellClasses }} {{ $inMonth ? '' : 'opacity-30' }} border border-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-rentra" aria-label="Lihat pemesanan {{ $date->translatedFormat('d F Y') }}">
                             <span class="text-[10px] font-semibold text-gray-500">{{ $date->day }}</span>
                             <div class="mt-0.5 flex flex-col gap-0.5">
                                 @foreach (array_slice($daftar, 0, 2) as $item)

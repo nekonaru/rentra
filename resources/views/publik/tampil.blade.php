@@ -35,10 +35,10 @@
                         @endif
                     </a>
                     <div class="absolute top-2 right-2 flex gap-1">
-                        <button type="button" data-favorit="{{ $unit->id }}" onclick="toogleFavorit({{ $unit->id }})" class="rounded-full bg-white/90 p-2 text-gray-500 hover:text-amber-500 transition" aria-label="Simpan favorit" aria-pressed="false">
+                        <button type="button" x-data="{}" @click="toogleFavorit({{ $unit->id }})" data-favorit="{{ $unit->id }}" class="rounded-full bg-white/90 p-2 text-gray-500 hover:text-amber-500 transition" aria-label="Simpan favorit" aria-pressed="false">
                             <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2Z"/></svg>
                         </button>
-                        <button type="button" onclick="toogleBanding({{ $unit->id }}, @js($unit->nama))" class="rounded-full bg-white/90 p-2 text-gray-500 hover:text-rentra transition" aria-label="Bandingkan unit">
+                        <button type="button" x-data="{}" @click="toogleBanding({{ $unit->id }}, @js($unit->nama))" class="rounded-full bg-white/90 p-2 text-gray-500 hover:text-rentra transition" aria-label="Bandingkan unit">
                             <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
                         </button>
                     </div>

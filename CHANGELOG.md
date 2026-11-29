@@ -1,5 +1,51 @@
 # Catatan Rilis
 
+## v3.2.0 - Antarmuka dan keandalan
+
+### Fitur baru
+
+- **Konfirmasi native.** Dialog browser diganti dialog native dengan fokus aman, tombol Batal sebagai fokus awal, dan tutup dengan Escape.
+- **Navigasi bawah pemilik.** Lima menu penting kini bisa diakses cepat dari layar HP.
+- **Navigasi keyboard kalender.** Panah kiri, kanan, atas, dan bawah memindahkan fokus antar tanggal mengikuti tata letak yang terlihat.
+- **Skeleton konsisten.** Kalkulator harga dan cek jam memakai placeholder loading yang sama saat data diambil.
+- **Kesehatan sistem.** Admin melihat jumlah job tertunda, job gagal, dan waktu sweep terakhir.
+- **Backup otomatis.** Perintah `rentra:backup` menyimpan database dan bukti DP, dijadwalkan harian pukul 02.00.
+
+### Peningkatan
+
+- **Inline handler dihapus.** Semua tombol kini memakai event Alpine sehingga sesuai dengan Content Security Policy.
+- **Aksesibilitas.** Kalkulator harga memakai `aria-live`, kalender punya label fokus, dan dialog memakai `aria-labelledby`.
+- **Test dan keamanan.** 122 test lulus, 344 assertion, Pint bersih, audit dependensi bersih, security gate ulang selesai.
+
+## v3.1.0 - Tarif, kalender, dan admin
+
+### Fitur baru
+
+- **Tarif musim.** Tarif harian khusus untuk rentang tanggal, dipakai konsisten oleh preview publik dan server.
+- **Tarif massal.** Ubah tarif banyak unit dalam satu form.
+- **Urutan galeri.** Atur foto utama dan urutan foto unit.
+- **Cek jam terisi.** Kalender publik menampilkan jam yang sudah dipesan pada tanggal tertentu.
+- **Kesehatan tenant.** Admin melihat skor kesehatan, aktivitas 30 hari, dan waktu terakhir aktif pemilik.
+- **Log aksi admin.** Tindakan operator tercatat dan bisa dilihat di panel admin.
+- **Pengumuman terjadwal.** Atur kapan pengumuman mulai tampil dan kapan berhenti.
+
+## v3.0.0 - Inti booking dan verifikasi
+
+### Fitur baru
+
+- **Reschedule booking.** Pemilik memindahkan jadwal dengan cek bentrok terhadap pemesanan dan blok lain.
+- **Perpanjang hold.** Masa tahan bisa diperpanjang hingga tiga kali.
+- **Riwayat status.** Setiap perubahan status tercatat dengan waktu dan keterangan, tampil sebagai timeline publik.
+- **Progres DP.** Bar progres DP masuk dari bukti yang diterima, lengkap dengan penanda SLA.
+- **Verifikasi per bukti.** Setiap bukti DP bisa diterima atau ditolak sendiri.
+- **Blok berulang.** Blok unit bisa diulang tiap minggu sampai tanggal tertentu.
+- **Filter kalender.** Klik tanggal di kalender pemilik untuk melihat pemesanan hari itu.
+
+### Peningkatan
+
+- **Batas verifikasi.** Pemilik bisa mengatur batas jam verifikasi DP di Pengaturan rental.
+- **Status denda.** Denda lunas atau belum lunas tercatat dan muncul di invoice.
+
 ## v2.5.0 - Invoice DP dan favorit tersinkron
 
 ### Fitur baru

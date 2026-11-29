@@ -188,23 +188,27 @@
                 <div class="mt-4 pt-4 border-t border-[var(--warna-tepi)]" x-data="{
                     tanggal: '',
                     sibuk: [],
+                    memuatJam: false,
                     async cek() {
                         if (! this.tanggal) { this.sibuk = []; return; }
+                        this.memuatJam = true;
                         try {
                             const res = await fetch(@js(route('publik.slot-jam', [$rental->slug, $unit->id])) + '?tanggal=' + encodeURIComponent(this.tanggal), { headers: { Accept: 'application/json' } });
                             const data = await res.json();
                             this.sibuk = data.sibuk || [];
                         } catch (e) { this.sibuk = []; }
+                        finally { this.memuatJam = false; }
                     },
                 }">
                     <label class="block text-xs font-semibold">Cek jam terisi per hari</label>
                     <input type="date" x-model="tanggal" @change="cek()" class="input mt-1 text-sm">
-                    <div class="mt-2 flex flex-wrap gap-1" x-show="sibuk.length > 0" x-cloak aria-live="polite">
+                    <div x-show="memuatJam" class="mt-2"><x-skeleton :baris="1" /></div>
+                    <div class="mt-2 flex flex-wrap gap-1" x-show="! memuatJam && sibuk.length > 0" x-cloak aria-live="polite">
                         <template x-for="jam in sibuk" :key="jam">
                             <span class="badge bg-red-50 text-status-terlambat" x-text="jam"></span>
                         </template>
                     </div>
-                    <p class="mt-2 text-[11px] text-[var(--warna-teks-redup)]" x-show="tanggal && sibuk.length === 0" x-cloak>Semua jam tersedia pada tanggal ini.</p>
+                    <p class="mt-2 text-[11px] text-[var(--warna-teks-redup)]" x-show="tanggal && ! memuatJam && sibuk.length === 0" x-cloak>Semua jam tersedia pada tanggal ini.</p>
                 </div>
             </section>
 
@@ -222,10 +226,10 @@
                     </label>
                 </div>
 
-                <div x-show="loading" class="mt-3 text-xs text-gray-500">Menghitung...</div>
+                <div x-show="loading" class="mt-3"><x-skeleton :baris="4" /></div>
                 <div x-show="error" x-cloak class="mt-3 rounded-xl bg-red-50 border border-red-100 px-3 py-2 text-xs font-medium text-status-terlambat" x-text="error"></div>
 
-                <div x-show="hasil" x-cloak class="mt-4 rounded-xl bg-teal-50/60 border border-teal-100 p-4">
+                <div x-show="hasil" x-cloak aria-live="polite" aria-atomic="true" class="mt-4 rounded-xl bg-teal-50/60 border border-teal-100 p-4">
                     <dl class="text-sm space-y-1">
                         <div class="flex justify-between" x-show="hasil && hasil.hari > 0"><dt class="text-gray-600"><span x-text="hasil?.hari"></span> hari</dt><dd class="font-medium" x-text="hasil ? rp(hasil.hari * {{ (float) ($aturanTarif->tarif_per_hari ?? 0) }}) : ''"></dd></div>
                         <div class="flex justify-between"><dt class="text-gray-600">Sisa <span x-text="hasil ? hasil.sisa_jam.toFixed(2).replace('.', ',') : 0"></span> jam</dt><dd class="font-medium" x-text="hasil ? rp(hasil.jam_part) : ''"></dd></div>
