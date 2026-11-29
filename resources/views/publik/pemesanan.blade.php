@@ -27,6 +27,21 @@
             </span>
         </div>
 
+        <!-- Riwayat status -->
+        @if ($pemesanan->riwayatStatus->isNotEmpty())
+            <div class="mt-5 kartu p-5">
+                <h3 class="font-semibold text-rentra-ink">Riwayat pemesanan</h3>
+                <div class="mt-3">
+                    <x-garis-waktu :item="$pemesanan->riwayatStatus->map(fn ($r) => [
+                        'judul' => \App\Enums\StatusPemesanan::tryFrom($r->status)?->label() ?? $r->status,
+                        'keterangan' => $r->keterangan,
+                        'waktu' => $r->created_at->translatedFormat('d M Y H:i').' WIB',
+                        'warna' => \App\Enums\StatusPemesanan::tryFrom($r->status)?->warna() ?? '#6B7280',
+                    ])->all()" />
+                </div>
+            </div>
+        @endif
+
         <!-- Garis waktu status -->
         @php
             $urutan = [

@@ -12,7 +12,7 @@ class BuktiDp extends Model
 
     protected $table = 'bukti_dp';
 
-    protected $fillable = ['pemesanan_id', 'jalur', 'nominal'];
+    protected $fillable = ['pemesanan_id', 'jalur', 'nominal', 'status', 'catatan'];
 
     protected function casts(): array
     {

@@ -19,6 +19,8 @@ class BlokUnit extends Model
         'mulai',
         'selesai',
         'alasan',
+        'pengulangan',
+        'sampai_tanggal',
     ];
 
     protected function casts(): array
@@ -26,6 +28,7 @@ class BlokUnit extends Model
         return [
             'mulai' => 'datetime',
             'selesai' => 'datetime',
+            'sampai_tanggal' => 'date',
         ];
     }
 

@@ -7,6 +7,8 @@ use App\Exceptions\SlotTumpangTindihException;
 use App\Models\Pemesanan;
 use App\Services\KalkulatorHarga;
 use App\Services\LayananPemesanan;
+use App\Services\PencatatStatus;
+use Carbon\Carbon;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -29,6 +31,7 @@ class PemesananController extends Controller
                 StatusPemesanan::SedangDisewa->value,
                 StatusPemesanan::Terlambat->value,
             ])
+            ->when($request->query('hari'), fn ($q, $hari) => $q->whereDate('mulai', '<=', $hari)->whereDate('selesai', '>=', $hari))
             ->orderBy('mulai')
             ->get();
 
@@ -166,6 +169,7 @@ class PemesananController extends Controller
         ]);
 
         $this->catatAktivitas($pemesanan->rental_id, 'Serah terima unit', $pemesanan->kode);
+        app(PencatatStatus::class)->catat($pemesanan->id, StatusPemesanan::SedangDisewa->value, 'Unit diserahkan');
 
         return back()->with('status', 'Pemesanan '.$pemesanan->kode.' ditandai sedang disewa.');
     }
@@ -195,10 +199,63 @@ class PemesananController extends Controller
             'denda_nominal' => $denda,
             'checklist_kembali' => $checklist['checklist'] ?? [],
         ]);
+        app(PencatatStatus::class)->catat($pemesanan->id, StatusPemesanan::Selesai->value, 'Unit kembali'.$this->teksDenda($denda));
 
         return back()->with('status', $denda > 0
             ? 'Pemesanan selesai. Denda Rp '.number_format($denda, 0, ',', '.').' tercatat.'
             : 'Pemesanan '.$pemesanan->kode.' ditandai selesai.');
+    }
+
+    public function reschedule(Request $request, Pemesanan $pemesanan): RedirectResponse
+    {
+        $this->authorize('kelola', $pemesanan);
+        abort_unless(in_array($pemesanan->status, [StatusPemesanan::Ditahan, StatusPemesanan::MenungguVerifikasi, StatusPemesanan::Terkonfirmasi], true), 422);
+
+        $tervalidasi = $request->validate([
+            'mulai' => ['required', 'date', 'after:now'],
+            'selesai' => ['required', 'date', 'after:mulai'],
+        ]);
+
+        $unit = $pemesanan->unit()->firstOrFail();
+        $mulai = Carbon::parse($tervalidasi['mulai']);
+        $selesai = Carbon::parse($tervalidasi['selesai']);
+
+        $bentrok = $unit->pemesanan()
+            ->menahanSlot()
+            ->tumpangTindih($mulai, $selesai)
+            ->where('id', '!=', $pemesanan->id)
+            ->exists();
+
+        $blok = $unit->blok()
+            ->where('mulai', '<', $selesai)
+            ->where('selesai', '>', $mulai)
+            ->exists();
+
+        if ($bentrok || $blok) {
+            return back()->withInput()->withErrors(['mulai' => 'Jadwal baru bentrok dengan pemesanan atau blok lain.']);
+        }
+
+        $lama = $pemesanan->mulai->translatedFormat('d M H:i').' - '.$pemesanan->selesai->translatedFormat('d M H:i');
+        $pemesanan->update(['mulai' => $mulai, 'selesai' => $selesai]);
+        app(PencatatStatus::class)->catat($pemesanan->id, $pemesanan->status->value, 'Reschedule dari '.$lama);
+
+        return back()->with('status', 'Jadwal pemesanan berhasil diubah.');
+    }
+
+    public function perpanjangHold(Request $request, Pemesanan $pemesanan): RedirectResponse
+    {
+        $this->authorize('kelola', $pemesanan);
+        abort_unless($pemesanan->status === StatusPemesanan::Ditahan, 422);
+        abort_if($pemesanan->perpanjangan_hold >= 3, 422);
+
+        $rental = $request->user()->rental;
+        $pemesanan->increment('perpanjangan_hold');
+        $pemesanan->update([
+            'tahan_sampai' => now()->addMinutes($rental->durasi_tahan_menit),
+        ]);
+        app(PencatatStatus::class)->catat($pemesanan->id, StatusPemesanan::Ditahan->value, 'Hold diperpanjang ke-'.$pemesanan->perpanjangan_hold);
+
+        return back()->with('status', 'Hold diperpanjang '.$rental->durasi_tahan_menit.' menit.');
     }
 
     public function batal(Request $request, Pemesanan $pemesanan): RedirectResponse
@@ -208,7 +265,23 @@ class PemesananController extends Controller
         abort_unless(in_array($pemesanan->status, [StatusPemesanan::Ditahan, StatusPemesanan::MenungguVerifikasi, StatusPemesanan::Terkonfirmasi], true), 422);
 
         $pemesanan->update(['status' => StatusPemesanan::Dibatalkan, 'tahan_sampai' => null]);
+        app(PencatatStatus::class)->catat($pemesanan->id, StatusPemesanan::Dibatalkan->value, 'Dibatalkan oleh pemilik');
 
         return back()->with('status', 'Pemesanan '.$pemesanan->kode.' dibatalkan.');
+    }
+
+    private function teksDenda(float $denda): string
+    {
+        return $denda > 0 ? ', denda Rp '.number_format($denda, 0, ',', '.') : '';
+    }
+
+    public function dendaLunas(Request $request, Pemesanan $pemesanan): RedirectResponse
+    {
+        $this->authorize('kelola', $pemesanan);
+        abort_if((float) $pemesanan->denda_nominal <= 0, 422);
+
+        $pemesanan->update(['denda_lunas' => ! $pemesanan->denda_lunas]);
+
+        return back()->with('status', $pemesanan->denda_lunas ? 'Denda ditandai lunas.' : 'Denda ditandai belum lunas.');
     }
 }

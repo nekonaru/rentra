@@ -23,6 +23,7 @@ class Rental extends Model
         'no_wa',
         'info_rekening',
         'durasi_tahan_menit',
+        'batas_verifikasi_jam',
         'persen_dp',
         'aktif',
         'logo_path',

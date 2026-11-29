@@ -31,6 +31,7 @@ class Pemesanan extends Model
         'diskon_nominal',
         'dp_nominal',
         'denda_nominal',
+        'denda_lunas',
         'status',
         'tahan_sampai',
         'jalur_bukti',
@@ -50,6 +51,7 @@ class Pemesanan extends Model
             'diskon_nominal' => 'decimal:2',
             'dp_nominal' => 'decimal:2',
             'denda_nominal' => 'decimal:2',
+            'denda_lunas' => 'boolean',
             'status' => StatusPemesanan::class,
             'checklist_keluar' => 'array',
             'checklist_kembali' => 'array',
@@ -69,6 +71,11 @@ class Pemesanan extends Model
     public function buktiDp(): HasMany
     {
         return $this->hasMany(BuktiDp::class);
+    }
+
+    public function riwayatStatus(): HasMany
+    {
+        return $this->hasMany(RiwayatStatus::class)->latest();
     }
 
     /**

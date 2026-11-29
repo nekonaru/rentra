@@ -26,6 +26,7 @@ class PengaturanTest extends TestCase
             'no_wa' => '628777111222',
             'info_rekening' => 'BRI 998877 a.n. Pemilik',
             'durasi_tahan_menit' => 90,
+            'batas_verifikasi_jam' => 24,
             'persen_dp' => 30,
         ])->assertRedirect(route('pengaturan.edit'));
 

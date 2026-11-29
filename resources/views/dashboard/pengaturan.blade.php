@@ -32,6 +32,10 @@
                         <x-text-input id="durasi_tahan_menit" name="durasi_tahan_menit" type="number" min="5" max="1440" class="input mt-1" :value="old('durasi_tahan_menit', $rental->durasi_tahan_menit)" required />
                     </div>
                     <div>
+                        <x-input-label for="batas_verifikasi_jam" value="Batas verifikasi DP (jam)" />
+                        <x-text-input id="batas_verifikasi_jam" name="batas_verifikasi_jam" type="number" min="1" max="168" class="input mt-1" :value="old('batas_verifikasi_jam', $rental->batas_verifikasi_jam)" required />
+                    </div>
+                    <div>
                         <x-input-label for="persen_dp" value="DP (persen)" />
                         <x-text-input id="persen_dp" name="persen_dp" type="number" min="0" max="100" class="input mt-1" :value="old('persen_dp', $rental->persen_dp)" required />
                     </div>

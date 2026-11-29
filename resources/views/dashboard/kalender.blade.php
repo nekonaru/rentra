@@ -38,7 +38,7 @@
                             $isToday = $key === $today;
                             $cellClasses = $isSelected ? 'ring-2 ring-rentra bg-teal-50' : ($isToday ? 'border border-rentra/40 bg-white' : 'hover:bg-gray-50 bg-white');
                         @endphp
-                        <a href="{{ route('kalender.index', ['bulan' => $bulan->format('Y-m'), 'hari' => $key]) }}" class="rounded-lg p-1 text-left min-h-[64px] flex flex-col {{ $cellClasses }} {{ $inMonth ? '' : 'opacity-30' }} border border-gray-100">
+                        <a href="{{ route('pemesanan.index', ['hari' => $key]) }}" class="rounded-lg p-1 text-left min-h-[64px] flex flex-col {{ $cellClasses }} {{ $inMonth ? '' : 'opacity-30' }} border border-gray-100" aria-label="Lihat pemesanan {{ $date->translatedFormat('d F Y') }}">
                             <span class="text-[10px] font-semibold text-gray-500">{{ $date->day }}</span>
                             <div class="mt-0.5 flex flex-col gap-0.5">
                                 @foreach (array_slice($daftar, 0, 2) as $item)

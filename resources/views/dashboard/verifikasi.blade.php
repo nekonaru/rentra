@@ -30,6 +30,21 @@
                                     <p class="text-sm text-gray-600">{{ $pemesanan->nama_penyewa }} &middot; {{ $pemesanan->wa }}</p>
                                     <p class="text-xs text-gray-500 mt-0.5">{{ $pemesanan->mulai->translatedFormat('d M Y H:i') }} - {{ $pemesanan->selesai->translatedFormat('d M Y H:i') }} WIB</p>
                                     <p class="text-xs font-semibold text-rentra-ink mt-1">DP Rp {{ number_format((float) $pemesanan->dp_nominal, 0, ',', '.') }} &middot; Total Rp {{ number_format((float) $pemesanan->total, 0, ',', '.') }}</p>
+                                    @php
+                                        $dpTerkumpul = (float) $pemesanan->buktiDp->where('status', 'diterima')->sum('nominal');
+                                        $persen = (float) $pemesanan->dp_nominal > 0 ? min(100, round($dpTerkumpul / (float) $pemesanan->dp_nominal * 100)) : 0;
+                                        $jamMenunggu = (int) $pemesanan->created_at->diffInHours(now());
+                                        $batas = (int) (auth()->user()->rental->batas_verifikasi_jam ?? 24);
+                                    @endphp
+                                    <div class="mt-2">
+                                        <div class="h-1.5 w-full rounded-full bg-gray-100 overflow-hidden">
+                                            <div class="h-full bg-rentra" style="width: {{ $persen }}%"></div>
+                                        </div>
+                                        <p class="text-[10px] text-gray-500 mt-0.5">DP masuk Rp {{ number_format($dpTerkumpul, 0, ',', '.') }} ({{ $persen }}%)</p>
+                                    </div>
+                                    <span class="mt-1 inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold uppercase {{ $jamMenunggu > $batas ? 'bg-red-100 text-status-terlambat' : 'bg-blue-50 text-status-verifikasi' }}">
+                                        Menunggu {{ $jamMenunggu }} jam{{ $jamMenunggu > $batas ? ' (lewat SLA)' : '' }}
+                                    </span>
                                 </div>
                                 <div class="lg:col-span-3">
                                     @if ($pemesanan->jalur_bukti && in_array(strtolower(pathinfo($pemesanan->jalur_bukti, PATHINFO_EXTENSION)), ['jpg', 'jpeg', 'png']))
@@ -41,6 +56,31 @@
                                             <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
                                             Buka bukti (PDF)
                                         </a>
+                                    @endif
+                                    @if ($pemesanan->buktiDp->isNotEmpty())
+                                        <div class="mt-2 space-y-1">
+                                            @foreach ($pemesanan->buktiDp as $bukti)
+                                                <div class="flex items-center justify-between gap-1 text-[10px]">
+                                                    <span class="{{ $bukti->status === 'diterima' ? 'text-status-tersedia' : ($bukti->status === 'ditolak' ? 'text-status-terlambat' : 'text-gray-500') }}">
+                                                        Rp {{ number_format((float) ($bukti->nominal ?? 0), 0, ',', '.') }} &middot; {{ $bukti->status }}
+                                                    </span>
+                                                    @if ($bukti->status === 'menunggu')
+                                                        <span class="flex gap-1">
+                                                            <form method="POST" action="{{ route('verifikasi.bukti', $bukti) }}">
+                                                                @csrf
+                                                                <input type="hidden" name="status" value="diterima">
+                                                                <button type="submit" class="text-status-tersedia font-bold">Terima</button>
+                                                            </form>
+                                                            <form method="POST" action="{{ route('verifikasi.bukti', $bukti) }}">
+                                                                @csrf
+                                                                <input type="hidden" name="status" value="ditolak">
+                                                                <button type="submit" class="text-status-terlambat font-bold">Tolak</button>
+                                                            </form>
+                                                        </span>
+                                                    @endif
+                                                </div>
+                                            @endforeach
+                                        </div>
                                     @endif
                                 </div>
                                 <div class="lg:col-span-5 flex flex-col sm:flex-row gap-2">

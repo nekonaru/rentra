@@ -3,6 +3,7 @@
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AktivitasController;
 use App\Http\Controllers\BlokUnitController;
+use App\Http\Controllers\BuktiDpController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FavoritController;
 use App\Http\Controllers\InvoiceController;
@@ -65,6 +66,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/pengaturan', [PengaturanController::class, 'edit'])->name('pengaturan.edit');
         Route::put('/pengaturan', [PengaturanController::class, 'perbarui'])->name('pengaturan.perbarui');
 
+        Route::post('/verifikasi/{buktiDp}/bukti', [BuktiDpController::class, 'verifikasi'])->name('verifikasi.bukti');
         Route::get('/verifikasi', [VerifikasiController::class, 'index'])->name('verifikasi.index');
         Route::get('/verifikasi/bukti/ekspor', [VerifikasiController::class, 'eksporBukti'])->name('verifikasi.bukti.ekspor');
         Route::post('/verifikasi/{pemesanan}/terima', [VerifikasiController::class, 'terima'])->name('verifikasi.terima');
@@ -80,6 +82,9 @@ Route::middleware('auth')->group(function () {
         Route::post('/pemesanan/{pemesanan}/serah-terima', [PemesananController::class, 'serahTerima'])->name('pemesanan.serah-terima');
         Route::post('/pemesanan/{pemesanan}/selesai', [PemesananController::class, 'selesai'])->name('pemesanan.selesai');
         Route::post('/pemesanan/{pemesanan}/batal', [PemesananController::class, 'batal'])->name('pemesanan.batal');
+        Route::patch('/pemesanan/{pemesanan}/reschedule', [PemesananController::class, 'reschedule'])->name('pemesanan.reschedule');
+        Route::post('/pemesanan/{pemesanan}/denda-lunas', [PemesananController::class, 'dendaLunas'])->name('pemesanan.denda-lunas');
+        Route::post('/pemesanan/{pemesanan}/perpanjang-hold', [PemesananController::class, 'perpanjangHold'])->name('pemesanan.perpanjang-hold');
 
         Route::get('/aktivitas', [AktivitasController::class, 'index'])->name('aktivitas.index');
         Route::get('/promo', [PromoController::class, 'index'])->name('promo.index');

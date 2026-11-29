@@ -70,7 +70,7 @@ class LayananPemesanan
             }
             $totalAkhir = round($rincian['total'] - $diskon, 2);
 
-            return Pemesanan::create([
+            $pemesanan = Pemesanan::create([
                 'kode' => $this->kodeUnik(),
                 'unit_id' => $terkunci->id,
                 'rental_id' => $rental->id,
@@ -87,6 +87,10 @@ class LayananPemesanan
                     ? now()->addMinutes($rental->durasi_tahan_menit)
                     : null,
             ]);
+
+            app(PencatatStatus::class)->catat($pemesanan->id, $statusAwal->value, 'Pemesanan dibuat');
+
+            return $pemesanan;
         });
     }
 

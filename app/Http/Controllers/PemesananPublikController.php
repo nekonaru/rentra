@@ -48,7 +48,7 @@ class PemesananPublikController extends Controller
 
     public function tampil(string $kode): View
     {
-        $pemesanan = Pemesanan::where('kode', $kode)->with(['unit.rental'])->firstOrFail();
+        $pemesanan = Pemesanan::where('kode', $kode)->with(['unit.rental', 'riwayatStatus', 'buktiDp'])->firstOrFail();
 
         // Pengaman: hold yang sudah lewat dianggap kedaluwarsa walau scheduler belum jalan.
         if ($pemesanan->status === StatusPemesanan::Ditahan

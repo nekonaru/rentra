@@ -60,6 +60,12 @@
                             <td class="py-2 text-right text-status-tersedia">- Rp {{ number_format((float) $pemesanan->diskon_nominal, 0, ',', '.') }}</td>
                         </tr>
                     @endif
+                    @if ((float) $pemesanan->denda_nominal > 0)
+                        <tr>
+                            <td class="py-2 text-status-terlambat">Denda keterlambatan {{ $pemesanan->denda_lunas ? '(lunas)' : '(belum lunas)' }}</td>
+                            <td class="py-2 text-right text-status-terlambat">Rp {{ number_format((float) $pemesanan->denda_nominal, 0, ',', '.') }}</td>
+                        </tr>
+                    @endif
                 </tbody>
                 <tfoot>
                     <tr><td class="pt-3 font-bold">Total</td><td class="pt-3 text-right font-bold">Rp {{ number_format((float) $pemesanan->total, 0, ',', '.') }}</td></tr>

@@ -49,14 +49,34 @@ class BlokUnitController extends Controller
                 ->with('konflik', 'Blok ini bentrok dengan pemesanan aktif: '.$daftar.'. Centang "Tetap blokir" kalau yakin.');
         }
 
-        BlokUnit::create([
-            'unit_id' => $unit->id,
-            'mulai' => $mulai,
-            'selesai' => $selesai,
-            'alasan' => $request->validated('alasan'),
-        ]);
+        $pengulangan = $request->validated('pengulangan', 'sekali');
+        $sampai = $request->validated('sampai_tanggal') !== null
+            ? Carbon::parse($request->validated('sampai_tanggal'))->endOfDay()
+            : $mulai->copy()->addWeeks(8);
 
-        return redirect()->route('blok.index')->with('status', 'Blok jadwal tersimpan.');
+        $dibuat = 0;
+        $cursor = $mulai->copy();
+        while ($cursor->lte($sampai) && $dibuat < 60) {
+            $geser = $cursor->diffInDays($mulai);
+            $m = $mulai->copy()->addDays($geser);
+            $s = $selesai->copy()->addDays($geser);
+            BlokUnit::create([
+                'unit_id' => $unit->id,
+                'mulai' => $m,
+                'selesai' => $s,
+                'alasan' => $request->validated('alasan'),
+                'pengulangan' => $pengulangan,
+                'sampai_tanggal' => $request->validated('sampai_tanggal'),
+            ]);
+            $dibuat++;
+            if ($pengulangan !== 'mingguan') {
+                break;
+            }
+            $cursor->addWeek();
+        }
+
+        return redirect()->route('blok.index')
+            ->with('status', $dibuat.' blok jadwal tersimpan'.($pengulangan === 'mingguan' ? ' (berulang mingguan).' : '.'));
     }
 
     public function hapus(Request $request, BlokUnit $blok): RedirectResponse

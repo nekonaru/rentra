@@ -14,6 +14,13 @@
 
     <div class="py-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            @if (request('hari'))
+                <div class="mb-4 rounded-xl bg-teal-50 border border-teal-100 px-4 py-3 text-sm text-rentra flex items-center justify-between">
+                    <span>Menampilkan pemesanan untuk {{ \Carbon\Carbon::parse(request('hari'))->translatedFormat('d F Y') }}</span>
+                    <a href="{{ route('pemesanan.index') }}" class="font-semibold underline">Hapus filter</a>
+                </div>
+            @endif
+
             @if (session('status'))
                 <div class="rounded-xl bg-teal-50 border border-teal-100 text-rentra text-sm font-medium px-4 py-3">{{ session('status') }}</div>
             @endif
@@ -65,6 +72,31 @@
                                             <button type="submit" class="inline-flex items-center rounded-xl border border-red-200 text-status-terlambat px-4 py-2 text-xs font-bold uppercase tracking-widest hover:bg-red-50 transition">Batalkan</button>
                                         </form>
                                     @endif
+                                </div>
+
+                                <div class="mt-3 pt-3 border-t border-[var(--warna-tepi)] flex flex-wrap items-end gap-2" x-data="{ buka: false }">
+                                    <button type="button" @click="buka = !buka" class="text-xs font-semibold text-rentra hover:underline" x-text="buka ? 'Tutup' : 'Ubah jadwal'">Ubah jadwal</button>
+                                    @if ((float) $pemesanan->denda_nominal > 0)
+                                        <form method="POST" action="{{ route('pemesanan.denda-lunas', $pemesanan) }}">
+                                            @csrf
+                                            <button type="submit" class="text-xs font-semibold {{ $pemesanan->denda_lunas ? 'text-status-tersedia' : 'text-status-terlambat' }} hover:underline">Denda {{ $pemesanan->denda_lunas ? 'lunas' : 'belum lunas' }}</button>
+                                        </form>
+                                    @endif
+                                    @if ($pemesanan->status === \App\Enums\StatusPemesanan::Ditahan && $pemesanan->perpanjangan_hold < 3)
+                                        <form method="POST" action="{{ route('pemesanan.perpanjang-hold', $pemesanan) }}">
+                                            @csrf
+                                            <button type="submit" class="text-xs font-semibold text-status-ditahan hover:underline">Perpanjang hold ({{ $pemesanan->perpanjangan_hold }}/3)</button>
+                                        </form>
+                                    @endif
+                                    <div x-show="buka" class="w-full flex flex-wrap items-end gap-2 mt-2">
+                                        <form method="POST" action="{{ route('pemesanan.reschedule', $pemesanan) }}" class="flex flex-wrap items-end gap-2">
+                                            @csrf
+                                            @method('PATCH')
+                                            <label class="text-[11px] text-[var(--warna-teks-redup)]">Mulai<input type="datetime-local" name="mulai" value="{{ $pemesanan->mulai->format('Y-m-d\TH:i') }}" class="input mt-1 text-xs" required></label>
+                                            <label class="text-[11px] text-[var(--warna-teks-redup)]">Selesai<input type="datetime-local" name="selesai" value="{{ $pemesanan->selesai->format('Y-m-d\TH:i') }}" class="input mt-1 text-xs" required></label>
+                                            <button type="submit" class="tombol tombol-sekunder text-xs">Simpan jadwal</button>
+                                        </form>
+                                    </div>
                                 </div>
                             </li>
                         @endforeach

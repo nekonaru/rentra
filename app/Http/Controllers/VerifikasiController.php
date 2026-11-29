@@ -6,6 +6,7 @@ use App\Enums\StatusPemesanan;
 use App\Http\Requests\TolakBuktiRequest;
 use App\Models\Pemesanan;
 use App\Services\LayananInvoice;
+use App\Services\PencatatStatus;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -19,13 +20,13 @@ class VerifikasiController extends Controller
         $rental = $request->user()->rental()->firstOrFail();
 
         $menunggu = $rental->pemesanan()
-            ->with('unit')
+            ->with(['unit', 'buktiDp'])
             ->where('status', StatusPemesanan::MenungguVerifikasi)
             ->orderBy('created_at')
             ->get();
 
         $ditahan = $rental->pemesanan()
-            ->with('unit')
+            ->with(['unit', 'buktiDp'])
             ->where('status', StatusPemesanan::Ditahan)
             ->where('tahan_sampai', '>', now())
             ->orderBy('tahan_sampai')
@@ -78,6 +79,7 @@ class VerifikasiController extends Controller
 
         $invoice = app(LayananInvoice::class)->hasilkan($pemesanan);
         $this->catatAktivitas($pemesanan->rental_id, 'Menerima DP', $invoice);
+        app(PencatatStatus::class)->catat($pemesanan->id, StatusPemesanan::Terkonfirmasi->value, 'DP diterima, invoice '.$invoice);
 
         return back()->with('status', 'Pemesanan '.$pemesanan->kode.' dikonfirmasi. Invoice '.$invoice.' terbit.');
     }
@@ -93,6 +95,7 @@ class VerifikasiController extends Controller
             'tahan_sampai' => now()->addMinutes($rental->durasi_tahan_menit),
             'catatan_tolak' => $request->validated('catatan_tolak'),
         ]);
+        app(PencatatStatus::class)->catat($pemesanan->id, StatusPemesanan::Ditahan->value, 'Bukti ditolak: '.$request->validated('catatan_tolak'));
 
         return back()->with('status', 'Bukti ditolak. Penyewa bisa upload ulang dalam '.$rental->durasi_tahan_menit.' menit.');
     }

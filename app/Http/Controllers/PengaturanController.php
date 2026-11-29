@@ -25,6 +25,7 @@ class PengaturanController extends Controller
             'no_wa' => ['required', 'regex:/^62[0-9]{8,14}$/'],
             'info_rekening' => ['nullable', 'string', 'max:500'],
             'durasi_tahan_menit' => ['required', 'integer', 'min:5', 'max:1440'],
+            'batas_verifikasi_jam' => ['required', 'integer', 'min:1', 'max:168'],
             'persen_dp' => ['required', 'integer', 'min:0', 'max:100'],
             'jam_buka' => ['nullable', 'date_format:H:i'],
             'jam_tutup' => ['nullable', 'date_format:H:i'],

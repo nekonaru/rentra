@@ -25,6 +25,8 @@ class BlokRequest extends FormRequest
             'selesai' => ['required', 'date', 'after:mulai'],
             'alasan' => ['nullable', 'string', 'max:120'],
             'paksa' => ['sometimes', 'boolean'],
+            'pengulangan' => ['nullable', 'in:sekali,mingguan'],
+            'sampai_tanggal' => ['nullable', 'date', 'after:mulai'],
         ];
     }
 
