@@ -200,8 +200,8 @@
                         finally { this.memuatJam = false; }
                     },
                 }">
-                    <label class="block text-xs font-semibold">Cek jam terisi per hari</label>
-                    <input type="date" x-model="tanggal" @change="cek()" class="input mt-1 text-sm">
+                    <label for="cek-jam-tanggal" class="block text-xs font-semibold">Cek jam terisi per hari</label>
+                    <input type="date" id="cek-jam-tanggal" x-model="tanggal" @change="cek()" class="input mt-1 text-sm">
                     <div x-show="memuatJam" class="mt-2"><x-skeleton :baris="1" /></div>
                     <div class="mt-2 flex flex-wrap gap-1" x-show="! memuatJam && sibuk.length > 0" x-cloak aria-live="polite">
                         <template x-for="jam in sibuk" :key="jam">

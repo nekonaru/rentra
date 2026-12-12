@@ -51,20 +51,27 @@ class AdminController extends Controller
             ->whereDoesntHave('pemesanan', fn ($q) => $q->where('created_at', '>=', now()->subDays(30)))
             ->count();
 
-        $tenantSehat = Rental::with('user')->get()->map(function ($r) {
-            $p30 = $r->pemesanan()->where('created_at', '>=', now()->subDays(30))->count();
-            $menunggu = $r->pemesanan()->where('status', StatusPemesanan::MenungguVerifikasi)->count();
-            $terlambat = $r->pemesanan()->where('status', StatusPemesanan::Terlambat)->count();
-            $lengkap = collect([$r->deskripsi, $r->alamat, $r->logo_path])->filter()->count();
-            $skor = min(100, 30 + min(30, $p30 * 5) + $lengkap * 10 - min(25, $menunggu * 5) - min(25, $terlambat * 5));
+        $tenantSehat = Rental::with('user')
+            ->withCount([
+                'pemesanan as jumlah_p30' => fn ($q) => $q->where('created_at', '>=', now()->subDays(30)),
+                'pemesanan as jumlah_menunggu' => fn ($q) => $q->where('status', StatusPemesanan::MenungguVerifikasi->value),
+                'pemesanan as jumlah_terlambat' => fn ($q) => $q->where('status', StatusPemesanan::Terlambat->value),
+            ])
+            ->get()
+            ->map(function ($r) {
+                $p30 = (int) $r->jumlah_p30;
+                $menunggu = (int) $r->jumlah_menunggu;
+                $terlambat = (int) $r->jumlah_terlambat;
+                $lengkap = collect([$r->deskripsi, $r->alamat, $r->logo_path])->filter()->count();
+                $skor = min(100, 30 + min(30, $p30 * 5) + $lengkap * 10 - min(25, $menunggu * 5) - min(25, $terlambat * 5));
 
-            return [
-                'rental' => $r,
-                'skor' => max(0, $skor),
-                'p30' => $p30,
-                'terakhirAktif' => $r->user->terakhir_aktif_at,
-            ];
-        })->sortBy('skor')->take(5)->values();
+                return [
+                    'rental' => $r,
+                    'skor' => max(0, $skor),
+                    'p30' => $p30,
+                    'terakhirAktif' => $r->user->terakhir_aktif_at,
+                ];
+            })->sortBy('skor')->take(5)->values();
 
         $statistik = [
             'pemilik' => User::where('role', 'pemilik')->count(),

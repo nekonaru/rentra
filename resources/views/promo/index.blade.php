@@ -15,30 +15,30 @@
                     <form method="POST" action="{{ route('promo.buat') }}" class="space-y-3">
                         @csrf
                         <div>
-                            <label class="block text-xs font-semibold">Kode</label>
-                            <x-text-input name="kode" type="text" class="input mt-1 uppercase" :value="old('kode')" placeholder="HEMAT10" required maxlength="32" />
+                            <label for="promo-kode" class="block text-xs font-semibold">Kode</label>
+                            <x-text-input id="promo-kode" name="kode" type="text" class="input mt-1 uppercase" :value="old('kode')" placeholder="HEMAT10" required maxlength="32" />
                             @error('kode') <p class="text-xs text-status-terlambat mt-1">{{ $message }}</p> @enderror
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold">Jenis diskon</label>
-                            <select name="jenis" class="input mt-1" required>
+                            <label for="promo-jenis" class="block text-xs font-semibold">Jenis diskon</label>
+                            <select id="promo-jenis" name="jenis" class="input mt-1" required>
                                 <option value="persen" @selected(old('jenis') === 'persen')">Persen (%)</option>
                                 <option value="nominal" @selected(old('jenis') === 'nominal')">Nominal (Rp)</option>
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold">Nilai</label>
-                            <x-text-input name="nilai" type="number" min="0" step="1" class="input mt-1" :value="old('nilai')" required />
+                            <label for="promo-nilai" class="block text-xs font-semibold">Nilai</label>
+                            <x-text-input id="promo-nilai" name="nilai" type="number" min="0" step="1" class="input mt-1" :value="old('nilai')" required />
                             @error('nilai') <p class="text-xs text-status-terlambat mt-1">{{ $message }}</p> @enderror
                         </div>
                         <div class="grid grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-xs font-semibold">Min. sewa (jam)</label>
-                                <x-text-input name="minimal_sewa_jam" type="number" min="1" class="input mt-1" :value="old('minimal_sewa_jam', 3)" required />
+                                <label for="promo-minimal" class="block text-xs font-semibold">Min. sewa (jam)</label>
+                                <x-text-input id="promo-minimal" name="minimal_sewa_jam" type="number" min="1" class="input mt-1" :value="old('minimal_sewa_jam', 3)" required />
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold">Kuota</label>
-                                <x-text-input name="kuota" type="number" min="1" class="input mt-1" :value="old('kuota', 100)" required />
+                                <label for="promo-kuota" class="block text-xs font-semibold">Kuota</label>
+                                <x-text-input id="promo-kuota" name="kuota" type="number" min="1" class="input mt-1" :value="old('kuota', 100)" required />
                             </div>
                         </div>
                         <x-tombol>Buat promo</x-tombol>

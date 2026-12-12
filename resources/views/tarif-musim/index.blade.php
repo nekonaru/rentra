@@ -15,20 +15,20 @@
                 <form method="POST" action="{{ route('tarif-musim.store') }}" class="mt-4 grid sm:grid-cols-2 gap-3">
                     @csrf
                     <div class="sm:col-span-2">
-                        <label class="block text-xs font-semibold">Nama musim</label>
-                        <x-text-input name="nama" type="text" class="input mt-1" :value="old('nama')" placeholder="Natal & Tahun Baru" required maxlength="80" />
+                        <label for="musim-nama" class="block text-xs font-semibold">Nama musim</label>
+                        <x-text-input id="musim-nama" name="nama" type="text" class="input mt-1" :value="old('nama')" placeholder="Natal & Tahun Baru" required maxlength="80" />
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold">Mulai</label>
-                        <x-text-input name="mulai" type="date" class="input mt-1" :value="old('mulai')" required />
+                        <label for="musim-mulai" class="block text-xs font-semibold">Mulai</label>
+                        <x-text-input id="musim-mulai" name="mulai" type="date" class="input mt-1" :value="old('mulai')" required />
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold">Selesai</label>
-                        <x-text-input name="selesai" type="date" class="input mt-1" :value="old('selesai')" required />
+                        <label for="musim-selesai" class="block text-xs font-semibold">Selesai</label>
+                        <x-text-input id="musim-selesai" name="selesai" type="date" class="input mt-1" :value="old('selesai')" required />
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold">Tarif per hari (Rp)</label>
-                        <x-text-input name="tarif_per_hari" type="number" min="0" step="1000" class="input mt-1" :value="old('tarif_per_hari')" required />
+                        <label for="musim-tarif" class="block text-xs font-semibold">Tarif per hari (Rp)</label>
+                        <x-text-input id="musim-tarif" name="tarif_per_hari" type="number" min="0" step="1000" class="input mt-1" :value="old('tarif_per_hari')" required />
                     </div>
                     <div class="flex items-end">
                         <x-tombol>Simpan</x-tombol>

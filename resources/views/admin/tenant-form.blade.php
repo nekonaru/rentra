@@ -17,34 +17,34 @@
         @csrf
 
         <div>
-            <label class="block text-xs font-semibold text-white/70">Nama rental</label>
-            <input type="text" name="nama" required maxlength="120" value="{{ old('nama') }}" required x-model="nama"
+            <label for="tenant-nama" class="block text-xs font-semibold text-white/70">Nama rental</label>
+            <input type="text" id="tenant-nama" name="nama" required maxlength="120" value="{{ old('nama') }}" required x-model="nama"
                    @input="if (! slugManual) slug = nama.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9\s-]/g, '').trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-')"
                    class="mt-1 block w-full rounded-xl border-white/10 bg-white/5 text-white placeholder-white/30 focus:border-teal-400 focus:ring-teal-400 text-sm"
                    placeholder="Contoh: Kamera Kita">
         </div>
         <div>
-            <label class="block text-xs font-semibold text-white/70">Link publik (slug)</label>
-            <input type="text" name="slug" required maxlength="60" pattern="[a-z0-9\-]+" x-model="slug" x-on:input="slugManual = true"
+            <label for="tenant-slug" class="block text-xs font-semibold text-white/70">Link publik (slug)</label>
+            <input type="text" id="tenant-slug" name="slug" required maxlength="60" pattern="[a-z0-9\-]+" x-model="slug" x-on:input="slugManual = true"
                    class="mt-1 block w-full rounded-xl border-white/10 bg-white/5 text-white placeholder-white/30 focus:border-teal-400 focus:ring-teal-400 text-sm"
                    placeholder="kamera-kita" autocomplete="off">
             <p class="mt-1 text-[11px] text-white/40">Slug ini jadi link publik: rentra.test/<span x-text="slug || 'slug'"></span></p>
         </div>
         <div>
-            <label class="block text-xs font-semibold text-white/70">Nomor WhatsApp pemilik (format 62)</label>
-            <input type="text" name="no_wa" required inputmode="numeric" value="{{ old('no_wa') }}"
+            <label for="tenant-wa" class="block text-xs font-semibold text-white/70">Nomor WhatsApp pemilik (format 62)</label>
+            <input type="text" id="tenant-wa" name="no_wa" required inputmode="numeric" value="{{ old('no_wa') }}"
                    class="mt-1 block w-full rounded-xl border-white/10 bg-white/5 text-white placeholder-white/30 focus:border-teal-400 focus:ring-teal-400 text-sm"
                    placeholder="6281234567890">
         </div>
         <div>
-            <label class="block text-xs font-semibold text-white/70">Nama pemilik</label>
-            <input type="text" name="nama_pemilik" required maxlength="120" value="{{ old('nama_pemilik') }}"
+            <label for="tenant-pemilik" class="block text-xs font-semibold text-white/70">Nama pemilik</label>
+            <input type="text" id="tenant-pemilik" name="nama_pemilik" required maxlength="120" value="{{ old('nama_pemilik') }}"
                    class="mt-1 block w-full rounded-xl border-white/10 bg-white/5 text-white placeholder-white/30 focus:border-teal-400 focus:ring-teal-400 text-sm"
                    placeholder="Nama lengkap pemilik">
         </div>
         <div>
-            <label class="block text-xs font-semibold text-white/70">Email pemilik</label>
-            <input type="email" name="email_pemilik" required maxlength="191" value="{{ old('email_pemilik') }}"
+            <label for="tenant-email" class="block text-xs font-semibold text-white/70">Email pemilik</label>
+            <input type="email" id="tenant-email" name="email_pemilik" required maxlength="191" value="{{ old('email_pemilik') }}"
                    class="mt-1 block w-full rounded-xl border-white/10 bg-white/5 text-white placeholder-white/30 focus:border-teal-400 focus:ring-teal-400 text-sm"
                    placeholder="pemilik@email.com">
         </div>

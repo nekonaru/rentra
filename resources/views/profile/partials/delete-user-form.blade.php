@@ -1,4 +1,7 @@
-<section class="space-y-6">
+<section class="space-y-6" x-data="{
+    bukaDialog() { this.$refs.dialogHapus.showModal(); },
+    tutupDialog() { this.$refs.dialogHapus.close(); },
+}" @if ($errors->userDeletion->isNotEmpty()) x-init="bukaDialog()" @endif>
     <header>
         <h2 class="text-lg font-medium text-gray-900">
             {{ 'Hapus Akun' }}
@@ -9,17 +12,14 @@
         </p>
     </header>
 
-    <x-danger-button
-        x-data=""
-        x-on:click.prevent="$dispatch('open-modal', 'confirm-user-deletion')"
-    >{{ 'Hapus Akun' }}</x-danger-button>
+    <x-danger-button @click="bukaDialog()">{{ 'Hapus Akun' }}</x-danger-button>
 
-    <x-modal name="confirm-user-deletion" :show="$errors->userDeletion->isNotEmpty()" focusable>
-        <form method="post" action="{{ route('profile.destroy') }}" class="p-6">
+    <dialog x-ref="dialogHapus" aria-labelledby="judul-hapus-akun" closedby="any" class="kartu p-6 w-full max-w-md">
+        <form method="post" action="{{ route('profile.destroy') }}">
             @csrf
             @method('delete')
 
-            <h2 class="text-lg font-medium text-gray-900">
+            <h2 id="judul-hapus-akun" class="text-lg font-medium text-gray-900">
                 {{ 'Yakin ingin menghapus akun kamu?' }}
             </h2>
 
@@ -36,13 +36,14 @@
                     type="password"
                     class="mt-1 block w-3/4"
                     placeholder="{{ 'Password' }}"
+                    autofocus
                 />
 
                 <x-input-error :messages="$errors->userDeletion->get('password')" class="mt-2" />
             </div>
 
             <div class="mt-6 flex justify-end">
-                <x-secondary-button x-on:click="$dispatch('close')">
+                <x-secondary-button @click="tutupDialog()">
                     {{ 'Batal' }}
                 </x-secondary-button>
 
@@ -51,8 +52,5 @@
                 </x-danger-button>
             </div>
         </form>
-    </x-modal>
+    </dialog>
 </section>
-
-
-

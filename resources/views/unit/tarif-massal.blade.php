@@ -25,12 +25,12 @@
                 </div>
                 <div class="grid sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold">Tarif per hari baru (Rp)</label>
-                        <x-text-input name="tarif_per_hari" type="number" min="0" step="1000" class="input mt-1" required />
+                        <label for="tarif-hari" class="block text-xs font-semibold">Tarif per hari baru (Rp)</label>
+                        <x-text-input id="tarif-hari" name="tarif_per_hari" type="number" min="0" step="1000" class="input mt-1" required />
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold">Tarif per jam baru (Rp)</label>
-                        <x-text-input name="tarif_per_jam" type="number" min="0" step="1000" class="input mt-1" required />
+                        <label for="tarif-jam" class="block text-xs font-semibold">Tarif per jam baru (Rp)</label>
+                        <x-text-input id="tarif-jam" name="tarif_per_jam" type="number" min="0" step="1000" class="input mt-1" required />
                     </div>
                 </div>
                 <x-tombol>Terapkan ke unit terpilih</x-tombol>

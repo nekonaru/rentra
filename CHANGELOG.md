@@ -1,5 +1,23 @@
 # Catatan Rilis
 
+## v3.2.1 - Penyempurnaan
+
+### Perbaikan bug
+
+- **Dashboard admin kembali tampil.** Halaman admin sempat gagal dimuat (500) setelah pemilik pernah login, karena waktu terakhir aktif tidak di-cast sebagai tanggal. Sudah diperbaiki dan ditambah test regresi.
+- **Atribut kelas yang rusak.** Enam elemen di halaman depan dan sidebar admin kehilangan warna latar karena atribut `class` dan `style` menyatu. Warna kartu dan footer kembali normal.
+- **Arsip backup bukti.** ZIP backup bukti kini selalu tercipta, memakai jalur relatif, dan tidak lagi mengklaim sukses saat gagal. Kata sandi database dilewatkan lewat environment, bukan argumen proses.
+- **Dependensi keamanan.** Laravel diperbarui ke 12.77 beserta Guzzle, PSR-7, dan CommonMark untuk menutup 34 advisory yang terbit sejak November 2026.
+
+### Peningkatan
+
+- **Label form lengkap.** Semua input di promo, tarif musim, tarif massal, form tenant admin, dan pengumuman kini terhubung ke labelnya; kolom cari dan kode pemesanan memakai `aria-label`.
+- **Dialog hapus akun native.** Modal Alpine lama diganti dialog `<dialog>` native yang konsisten dengan komponen konfirmasi lain.
+- **Klik backdrop.** Dialog konfirmasi bisa ditutup dengan klik di luar kartu di semua browser, termasuk yang belum mendukung `closedby`.
+- **Status navigasi bawah.** Menu aktif di navigasi bawah pemilik ditandai dengan warna dan `aria-current`.
+- **Dashboard admin lebih cepat.** Skor kesehatan tenant dihitung dengan `withCount` dalam satu query agregat, bukan tiga query per tenant.
+- **Jaminan kualitas.** 125 test lulus, 353 assertion, crawl browser 26 halaman tanpa error konsol, audit dependensi bersih.
+
 ## v3.2.0 - Antarmuka dan keandalan
 
 ### Fitur baru

@@ -19,13 +19,13 @@
             @endif
 
             <form method="GET" action="{{ route('unit.index') }}" class="mb-5 flex gap-2">
-                <input type="search" name="q" value="{{ $q }}" placeholder="Cari unit, kategori, merek..." class="input flex-1">
+                <input type="search" name="q" value="{{ $q }}" placeholder="Cari unit, kategori, merek..." aria-label="Cari unit" class="input flex-1">
                 <button type="submit" class="tombol tombol-sekunder">Cari</button>
             </form>
 
             <form method="POST" action="{{ route('unit.aksi-massal') }}" id="form-massal" class="mb-4 flex flex-wrap items-center gap-2 kartu p-3">
                 @csrf
-                <select name="aksi" class="input w-auto text-sm" required>
+                <select name="aksi" aria-label="Aksi massal untuk unit terpilih" class="input w-auto text-sm" required>
                     <option value="aktifkan">Aktifkan yang dipilih</option>
                     <option value="nonaktifkan">Nonaktifkan yang dipilih</option>
                 </select>

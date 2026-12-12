@@ -10,20 +10,20 @@
         <form method="POST" action="{{ route('admin.pengumuman.store') }}" class="bg-white/5 border border-white/10 rounded-xl p-5 space-y-3">
             @csrf
             <div>
-                <label class="block text-xs font-semibold text-white/70">Judul</label>
-                <input type="text" name="judul" required maxlength="160" class="mt-1 block w-full rounded-xl bg-white/5 border-white/10 text-white text-sm">
+                <label for="pengumuman-judul" class="block text-xs font-semibold text-white/70">Judul</label>
+                <input type="text" id="pengumuman-judul" name="judul" required maxlength="160" class="mt-1 block w-full rounded-xl bg-white/5 border-white/10 text-white text-sm">
             </div>
             <div>
-                <label class="block text-xs font-semibold text-white/70">Isi</label>
-                <textarea name="isi" rows="4" required maxlength="2000" class="mt-1 block w-full rounded-xl bg-white/5 border-white/10 text-white text-sm"></textarea>
+                <label for="pengumuman-isi" class="block text-xs font-semibold text-white/70">Isi</label>
+                <textarea id="pengumuman-isi" name="isi" rows="4" required maxlength="2000" class="mt-1 block w-full rounded-xl bg-white/5 border-white/10 text-white text-sm"></textarea>
             </div>
             <div>
-                <label class="block text-xs font-semibold text-white/70">Tampil mulai (opsional)</label>
-                <input type="datetime-local" name="ditampilkan_dari" class="mt-1 block w-full rounded-xl bg-white/5 border-white/10 text-white text-sm">
+                <label for="pengumuman-dari" class="block text-xs font-semibold text-white/70">Tampil mulai (opsional)</label>
+                <input type="datetime-local" id="pengumuman-dari" name="ditampilkan_dari" class="mt-1 block w-full rounded-xl bg-white/5 border-white/10 text-white text-sm">
             </div>
             <div>
-                <label class="block text-xs font-semibold text-white/70">Tampil sampai (opsional)</label>
-                <input type="datetime-local" name="ditampilkan_sampai" class="mt-1 block w-full rounded-xl bg-white/5 border-white/10 text-white text-sm">
+                <label for="pengumuman-sampai" class="block text-xs font-semibold text-white/70">Tampil sampai (opsional)</label>
+                <input type="datetime-local" id="pengumuman-sampai" name="ditampilkan_sampai" class="mt-1 block w-full rounded-xl bg-white/5 border-white/10 text-white text-sm">
             </div>
             <button type="submit" class="rounded-xl bg-teal-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-600">Terbitkan</button>
         </form>
