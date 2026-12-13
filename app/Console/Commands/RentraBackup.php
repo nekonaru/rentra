@@ -75,6 +75,30 @@ class RentraBackup extends Command
 
         $this->info("Backup selesai: backups/{$nama}.sql dan backups/{$nama}-bukti.zip ({$jumlahBukti} file bukti).");
 
+        $dibuang = $this->pangkasBackupLama();
+        if ($dibuang > 0) {
+            $this->info("{$dibuang} file backup lebih dari 30 hari dihapus.");
+        }
+
         return self::SUCCESS;
+    }
+
+    private function pangkasBackupLama(): int
+    {
+        $batas = now()->subDays(30)->timestamp;
+        $dibuang = 0;
+
+        foreach (Storage::disk('local')->files('backups') as $file) {
+            $namaFile = basename($file);
+            if (! str_starts_with($namaFile, 'rentra-')) {
+                continue;
+            }
+            if (Storage::disk('local')->lastModified($file) < $batas) {
+                Storage::disk('local')->delete($file);
+                $dibuang++;
+            }
+        }
+
+        return $dibuang;
     }
 }

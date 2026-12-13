@@ -2,7 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Enums\StatusPemesanan;
 use App\Models\AturanTarif;
+use App\Models\Pemesanan;
 use App\Models\Rental;
 use App\Models\Unit;
 use App\Models\User;
@@ -10,6 +12,8 @@ use App\Services\PengelolaUnit;
 use App\Support\NomorWa;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use Tests\TestCase;
@@ -133,5 +137,91 @@ class V3PenyempurnaanTest extends TestCase
         $rental = $pemilik->rental->fresh();
         $this->assertNotNull($rental->logo_path);
         Storage::disk('public')->assertExists($rental->logo_path);
+    }
+
+    public function test_pencarian_pemesanan_berdasarkan_nama(): void
+    {
+        $pemilik = User::factory()->create();
+        $rental = Rental::factory()->for($pemilik)->create(['slug' => 'cari-pemesanan']);
+        $unit = Unit::factory()->for($rental)->create();
+        Pemesanan::factory()->for($unit)->terkonfirmasi()->create([
+            'rental_id' => $rental->id, 'nama_penyewa' => 'Budi Santoso',
+        ]);
+        Pemesanan::factory()->for($unit)->terkonfirmasi()->create([
+            'rental_id' => $rental->id, 'nama_penyewa' => 'Siti Rahayu',
+        ]);
+
+        $response = $this->actingAs($pemilik)->get(route('pemesanan.index', ['q' => 'Budi']))
+            ->assertOk()
+            ->assertSee('Budi Santoso')
+            ->assertDontSee('Siti Rahayu');
+
+        $this->assertCount(1, $response->viewData('berjalan'));
+    }
+
+    public function test_terima_dp_kedua_ditolak_dan_invoice_tetap(): void
+    {
+        $pemilik = User::factory()->create();
+        $rental = Rental::factory()->for($pemilik)->create(['slug' => 'terima-dobel']);
+        $unit = Unit::factory()->for($rental)->create();
+        $p = Pemesanan::factory()->for($unit)->create([
+            'rental_id' => $rental->id,
+            'status' => StatusPemesanan::MenungguVerifikasi,
+            'nomor_invoice' => null,
+        ]);
+
+        $this->actingAs($pemilik)->post(route('verifikasi.terima', $p))->assertSessionHas('status');
+        $invoice = $p->fresh()->nomor_invoice;
+        $this->assertNotNull($invoice);
+
+        $this->actingAs($pemilik)->post(route('verifikasi.terima', $p))->assertForbidden();
+        $this->assertSame($invoice, $p->fresh()->nomor_invoice);
+        $this->assertSame(1, $p->riwayatStatus()->where('status', StatusPemesanan::Terkonfirmasi->value)->count());
+    }
+
+    public function test_backup_memangkas_file_lebih_dari_30_hari(): void
+    {
+        Storage::fake('local');
+        Process::fake();
+
+        Storage::disk('local')->put('backups/rentra-20200101-000000.sql', 'lama');
+        Storage::disk('local')->put('backups/rentra-baru.sql', 'baru');
+        touch(Storage::disk('local')->path('backups/rentra-20200101-000000.sql'), now()->subDays(31)->timestamp);
+
+        $this->assertSame(0, Artisan::call('rentra:backup'));
+
+        Storage::disk('local')->assertMissing('backups/rentra-20200101-000000.sql');
+        Storage::disk('local')->assertExists('backups/rentra-baru.sql');
+    }
+
+    public function test_foto_unit_diskalakan_maksimum_1600px(): void
+    {
+        Storage::fake('public');
+        $rental = Rental::factory()->for(User::factory())->create(['slug' => 'foto-besar']);
+        $foto = UploadedFile::fake()->image('besar.jpg', 2000, 1000);
+
+        $unit = app(PengelolaUnit::class)->buat($rental->id, [
+            'nama' => 'Unit Foto Besar',
+            'tarif_per_hari' => 100000,
+            'tarif_per_jam' => 10000,
+            'minimal_sewa_jam' => 3,
+            'toleransi_menit' => 0,
+        ], $foto);
+
+        $info = getimagesize(Storage::disk('public')->path($unit->jalur_foto));
+        $this->assertSame(1600, $info[0]);
+        $this->assertSame(800, $info[1]);
+    }
+
+    public function test_input_dengan_error_ditandai_aria_invalid(): void
+    {
+        User::factory()->create(['email' => 'pemilik-uji@rentra.test', 'password' => bcrypt('rahasia-benaran-123')]);
+
+        $this->from('/login')->post('/login', [
+            'email' => 'pemilik-uji@rentra.test',
+            'password' => 'salah-total',
+        ]);
+
+        $this->get('/login')->assertOk()->assertSee('aria-invalid="true"', false);
     }
 }

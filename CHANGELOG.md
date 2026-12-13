@@ -1,5 +1,19 @@
 # Catatan Rilis
 
+## v3.4.2 - Backup terpangkas dan foto lebih ringan
+
+### Fitur baru
+
+- **Pencarian pemesanan.** Daftar pemesanan pemilik kini bisa dicari berdasarkan nama penyewa atau kode pemesanan.
+- **Retensi backup.** Perintah `rentra:backup` kini menghapus file backup yang lebih tua dari 30 hari agar disk tidak penuh.
+
+### Peningkatan
+
+- **Foto publik lebih ringan.** Foto unit otomatis diskalakan ke lebar maksimal 1600px dan logo rental ke 512px saat upload, mempercepat halaman publik di HP tanpa mengorbankan foto bukti DP.
+- **Ekspor hemat memori.** Ekspor CSV pemesanan dan daftar tenant kini streaming per potongan 200 baris, bukan memuat semua data sekaligus.
+- **Penanda error form.** Input dengan error validasi kini membawa `aria-invalid` sehingga pembaca layar mengumumkannya sebagai tidak valid.
+- **Jaminan kualitas.** Latihan restore nyata terverifikasi: backup direstore ke database kosong berisi 24 tabel dan data demo utuh. 141 test lulus setelah tambahan test anti dobel verifikasi, downscale, pruning, pencarian, dan aria-invalid.
+
 ## v3.4.1 - Error form tampil dan foto aman
 
 ### Perbaikan bug

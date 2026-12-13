@@ -212,21 +212,22 @@ class AdminController extends Controller
     {
         abort_unless($request->user()->isAdmin(), 403);
 
-        $tenant = Rental::with('user')
+        $kueri = Rental::with('user')
             ->withCount(['unit', 'pemesanan'])
-            ->orderBy('created_at')
-            ->get();
+            ->orderBy('created_at');
 
-        return response()->streamDownload(function () use ($tenant) {
+        return response()->streamDownload(function () use ($kueri) {
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF");
             fputcsv($out, ['Rental', 'Slug', 'Pemilik', 'Email', 'WA', 'Unit', 'Pemesanan', 'Status'], ';');
-            foreach ($tenant as $r) {
-                fputcsv($out, [
-                    $r->nama, $r->slug, $r->user->name, $r->user->email, $r->no_wa,
-                    $r->unit_count, $r->pemesanan_count, $r->aktif ? 'Aktif' : 'Ditangguhkan',
-                ], ';');
-            }
+            $kueri->chunk(200, function ($rows) use ($out) {
+                foreach ($rows as $r) {
+                    fputcsv($out, [
+                        $r->nama, $r->slug, $r->user->name, $r->user->email, $r->no_wa,
+                        $r->unit_count, $r->pemesanan_count, $r->aktif ? 'Aktif' : 'Ditangguhkan',
+                    ], ';');
+                }
+            });
             fclose($out);
         }, 'daftar-tenant-'.now()->format('Y-m-d').'.csv', ['Content-Type' => 'text/csv; charset=utf-8']);
     }

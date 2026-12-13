@@ -111,7 +111,7 @@ class PengelolaUnit
         }
 
         try {
-            $bersih = $this->pembersihGambar->bersihkan($foto->getRealPath(), $mime);
+            $bersih = $this->pembersihGambar->bersihkan($foto->getRealPath(), $mime, 1600);
         } catch (\InvalidArgumentException $e) {
             throw ValidationException::withMessages([
                 'foto' => 'Gambar tidak valid atau rusak. '.$e->getMessage(),

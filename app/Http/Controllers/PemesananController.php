@@ -33,11 +33,13 @@ class PemesananController extends Controller
                 StatusPemesanan::Terlambat->value,
             ])
             ->when($request->query('hari'), fn ($q, $hari) => $q->whereDate('mulai', '<=', $hari)->whereDate('selesai', '>=', $hari))
+            ->when($request->query('q'), fn ($q, $kata) => $q->where(fn ($qq) => $qq->where('nama_penyewa', 'like', "%{$kata}%")->orWhere('kode', 'like', "%{$kata}%")))
             ->orderBy('mulai')
             ->get();
 
         $riwayat = $rental->pemesanan()
             ->with('unit')
+            ->when($request->query('q'), fn ($q, $kata) => $q->where(fn ($qq) => $qq->where('nama_penyewa', 'like', "%{$kata}%")->orWhere('kode', 'like', "%{$kata}%")))
             ->whereIn('status', [
                 StatusPemesanan::Selesai->value,
                 StatusPemesanan::Kedaluwarsa->value,
@@ -133,33 +135,35 @@ class PemesananController extends Controller
             'sampai' => ['nullable', 'date', 'after_or_equal:dari'],
         ]);
 
-        $pemesanan = $rental->pemesanan()->with('unit')
+        $kueri = $rental->pemesanan()->with('unit')
             ->when(filled($tervalidasi['dari'] ?? null), fn ($q) => $q->where('mulai', '>=', Carbon::parse($tervalidasi['dari'])->startOfDay()))
             ->when(filled($tervalidasi['sampai'] ?? null), fn ($q) => $q->where('mulai', '<=', Carbon::parse($tervalidasi['sampai'])->endOfDay()))
-            ->orderBy('mulai')->get();
+            ->orderBy('mulai');
 
         $filename = filled($tervalidasi['dari'] ?? null) && filled($tervalidasi['sampai'] ?? null)
             ? 'pemesanan-'.$tervalidasi['dari'].'-'.$tervalidasi['sampai'].'.csv'
             : 'pemesanan-'.now()->format('Y-m-d').'.csv';
 
-        return response()->streamDownload(function () use ($pemesanan) {
+        return response()->streamDownload(function () use ($kueri) {
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF"); // BOM supaya Excel membaca UTF-8
             fputcsv($out, ['Kode', 'Unit', 'Penyewa', 'WA', 'Mulai', 'Selesai', 'Total', 'DP', 'Status'], ';');
 
-            foreach ($pemesanan as $p) {
-                fputcsv($out, [
-                    $this->csvAman($p->kode),
-                    $this->csvAman($p->unit->nama),
-                    $this->csvAman($p->nama_penyewa),
-                    $this->csvAman($p->wa),
-                    $this->csvAman($p->mulai->format('Y-m-d H:i')),
-                    $this->csvAman($p->selesai->format('Y-m-d H:i')),
-                    $this->csvAman(number_format((float) $p->total, 2, ',', '')),
-                    $this->csvAman(number_format((float) $p->dp_nominal, 2, ',', '')),
-                    $this->csvAman($p->status->label()),
-                ], ';');
-            }
+            $kueri->chunk(200, function ($rows) use ($out) {
+                foreach ($rows as $p) {
+                    fputcsv($out, [
+                        $this->csvAman($p->kode),
+                        $this->csvAman($p->unit->nama),
+                        $this->csvAman($p->nama_penyewa),
+                        $this->csvAman($p->wa),
+                        $this->csvAman($p->mulai->format('Y-m-d H:i')),
+                        $this->csvAman($p->selesai->format('Y-m-d H:i')),
+                        $this->csvAman(number_format((float) $p->total, 2, ',', '')),
+                        $this->csvAman(number_format((float) $p->dp_nominal, 2, ',', '')),
+                        $this->csvAman($p->status->label()),
+                    ], ';');
+                }
+            });
 
             fclose($out);
         }, $filename, ['Content-Type' => 'text/csv; charset=utf-8']);

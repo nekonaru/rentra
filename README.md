@@ -206,7 +206,7 @@ Untuk demo lokal atau setup mirip produksi di Windows, pakai Task Scheduler:
 1. Buka **Task Scheduler** dan buat task yang berjalan tiap 1 menit.
 2. Isi action dengan `C:\xampp\php\php.exe` dan argument `C:\path\to\rentra\artisan schedule:run`.
 
-Scheduler harian juga menjalankan `rentra:backup` pukul 02.00. Backup disimpan di `storage/app/backups` berupa SQL dan ZIP bukti DP. Untuk membackup manual, jalankan `php artisan rentra:backup`. Jika `mysqldump` tidak ada di PATH, atur `DB_DUMP_PATH` di `.env` ke lokasi lengkap `mysqldump.exe` XAMPP.
+Scheduler harian juga menjalankan `rentra:backup` pukul 02.00. Backup disimpan di `storage/app/backups` berupa SQL dan ZIP bukti DP. File backup yang lebih tua dari 30 hari otomatis dihapus. Untuk membackup manual, jalankan `php artisan rentra:backup`. Jika `mysqldump` tidak ada di PATH, atur `DB_DUMP_PATH` di `.env` ke lokasi lengkap `mysqldump.exe` XAMPP.
 
 Tanpa scheduler aplikasi tetap jalan: pengecekan ketersediaan juga mengabaikan hold yang waktunya sudah habis.
 
@@ -333,7 +333,7 @@ rentra/
 ## Pengujian
 
 ```bash
-php artisan test                  # seluruh 136 test (feature dan unit, SQLite in-memory)
+php artisan test                  # seluruh 141 test (feature dan unit, SQLite in-memory)
 php artisan test --filter=KeamananTest   # 10 test keamanan khusus
 vendor/bin/pint --test            # cek gaya kode
 npm run build                     # build frontend tanpa error

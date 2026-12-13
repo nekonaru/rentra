@@ -21,6 +21,14 @@
                 </div>
             @endif
 
+            <form method="GET" action="{{ route('pemesanan.index') }}" class="flex gap-2">
+                <input type="search" name="q" value="{{ request('q') }}" placeholder="Cari nama penyewa atau kode pemesanan..." aria-label="Cari nama penyewa atau kode pemesanan" class="input flex-1">
+                <button type="submit" class="tombol tombol-sekunder">Cari</button>
+                @if (request('q'))
+                    <a href="{{ route('pemesanan.index') }}" class="tombol tombol-sekunder">Reset</a>
+                @endif
+            </form>
+
             @if ($errors->any())
                 <div class="rounded-xl bg-red-50 border border-red-100 text-red-700 dark:text-red-400 text-sm px-4 py-3" role="alert">
                     <ul class="list-disc list-inside space-y-1">

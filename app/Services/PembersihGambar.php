@@ -19,7 +19,7 @@ class PembersihGambar
      *
      * @throws InvalidArgumentException
      */
-    public function bersihkan(string $pathAsli, string $mime): string
+    public function bersihkan(string $pathAsli, string $mime, ?int $maksLebar = null): string
     {
         $info = @getimagesize($pathAsli);
         if ($info === false || ! isset($info[0], $info[1], $info['mime'])) {
@@ -38,6 +38,15 @@ class PembersihGambar
 
         if ($image === false) {
             throw new InvalidArgumentException('Gambar rusak atau tidak bisa dibaca.');
+        }
+
+        if ($maksLebar !== null && $info[0] > $maksLebar) {
+            $tinggiBaru = max(1, (int) round($info[1] * ($maksLebar / $info[0])));
+            $kecil = @imagescale($image, $maksLebar, $tinggiBaru);
+            if ($kecil !== false) {
+                imagedestroy($image);
+                $image = $kecil;
+            }
         }
 
         if ($mime === 'image/png') {

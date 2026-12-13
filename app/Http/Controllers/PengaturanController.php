@@ -48,7 +48,7 @@ class PengaturanController extends Controller
         if ($request->hasFile('logo')) {
             $logo = $request->file('logo');
             try {
-                $bersih = app(PembersihGambar::class)->bersihkan($logo->getRealPath(), (string) $logo->getMimeType());
+                $bersih = app(PembersihGambar::class)->bersihkan($logo->getRealPath(), (string) $logo->getMimeType(), 512);
             } catch (\InvalidArgumentException $e) {
                 throw ValidationException::withMessages([
                     'logo' => 'Logo tidak valid atau rusak. '.$e->getMessage(),
