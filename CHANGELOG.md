@@ -1,5 +1,12 @@
 # Catatan Rilis
 
+## v3.4.15 - Penjaga render email dan query dashboard
+
+### Peningkatan
+
+- **Template email bukti kini teruji render.** Test baru merender email `BuktiMasuk` secara nyata dan memeriksa subjek, kode, unit, nominal DP, serta tautan antrean verifikasi — sebelumnya hanya status antreannya yang diperiksa dengan `Mail::fake()`.
+- **Ambang query dashboard.** Test baru memastikan halaman dashboard pemilik tetap menjalankan tidak lebih dari 25 query, menjaga regresi N+1 (termasuk badge verifikasi) tetap terdeteksi.
+
 ## v3.4.14 - Anti kilatan tema terang
 
 ### Perbaikan bug

@@ -16,6 +16,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
@@ -362,6 +363,24 @@ class V3PenyempurnaanTest extends TestCase
         $response = $this->get('/pemesanan/KODEICS123/kalender')->assertOk();
 
         $this->assertStringContainsString('Kamera\\, Lensa\\; Pro', $response->getContent());
+    }
+
+    public function test_dashboard_dengan_query_terbatas(): void
+    {
+        $pemilik = User::factory()->create();
+        $rental = Rental::factory()->for($pemilik)->create(['slug' => 'query-dashboard']);
+        $unit = Unit::factory()->for($rental)->create();
+        Pemesanan::factory()->for($unit)->count(3)->create([
+            'rental_id' => $rental->id,
+            'status' => StatusPemesanan::Terkonfirmasi,
+        ]);
+
+        DB::enableQueryLog();
+        $this->actingAs($pemilik)->get(route('dashboard'))->assertOk();
+        $jumlah = count(DB::getQueryLog());
+        DB::disableQueryLog();
+
+        $this->assertLessThanOrEqual(25, $jumlah, "Dashboard menjalankan {$jumlah} query (ambang 25).");
     }
 
     public function test_badge_jumlah_verifikasi_tampil_di_navigasi(): void

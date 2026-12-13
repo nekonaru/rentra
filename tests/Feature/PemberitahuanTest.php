@@ -41,4 +41,27 @@ class PemberitahuanTest extends TestCase
 
         Mail::assertQueued(BuktiMasuk::class, fn ($mail) => $mail->hasTo('pemilik@rentra.test'));
     }
+
+    public function test_email_bukti_terrender_dengan_data_pemesanan(): void
+    {
+        $pemilik = User::factory()->create();
+        $rental = Rental::factory()->for($pemilik)->create(['slug' => 'kamera-render']);
+        $unit = Unit::factory()->for($rental)->create(['nama' => 'Sony Render']);
+        $pemesanan = Pemesanan::factory()->for($unit)->create([
+            'rental_id' => $rental->id,
+            'kode' => 'RENDER0001',
+            'nama_penyewa' => 'Penyewa Render',
+            'dp_nominal' => 150000,
+        ]);
+
+        $email = new BuktiMasuk($pemesanan);
+        $html = $email->render();
+
+        $this->assertStringContainsString('Bukti DP masuk', $html);
+        $this->assertStringContainsString('RENDER0001', $html);
+        $this->assertStringContainsString('Sony Render', $html);
+        $this->assertStringContainsString('150.000', $html);
+        $this->assertStringContainsString('/verifikasi', $html);
+        $this->assertSame('Bukti DP masuk: RENDER0001', $email->envelope()->subject);
+    }
 }
