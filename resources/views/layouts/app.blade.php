@@ -49,8 +49,13 @@
                         <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7 12 3 4 7v10l8 4 8-4V7Z"/></svg>
                         <span class="text-[9px] font-semibold">Unit</span>
                     </a>
-                    <a href="{{ route('verifikasi.index') }}" @if (request()->routeIs('verifikasi.*')) aria-current="page" @endif class="flex flex-col items-center gap-0.5 {{ request()->routeIs('verifikasi.*') ? 'text-rentra' : 'text-[var(--warna-teks-redup)]' }} px-2 py-1.5">
-                        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                    <a href="{{ route('verifikasi.index') }}" @if (request()->routeIs('verifikasi.*')) aria-current="page" @endif @if (($jumlahVerifikasi ?? 0) > 0) aria-label="Verifikasi, {{ $jumlahVerifikasi }} menunggu" @endif class="flex flex-col items-center gap-0.5 {{ request()->routeIs('verifikasi.*') ? 'text-rentra' : 'text-[var(--warna-teks-redup)]' }} px-2 py-1.5">
+                        <span class="relative">
+                            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                            @if (($jumlahVerifikasi ?? 0) > 0)
+                                <span class="absolute -top-1.5 -right-2.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[9px] font-bold text-white" aria-hidden="true">{{ $jumlahVerifikasi > 99 ? '99+' : $jumlahVerifikasi }}</span>
+                            @endif
+                        </span>
                         <span class="text-[9px] font-semibold">Verifikasi</span>
                     </a>
                     <a href="{{ route('kalender.index') }}" @if (request()->routeIs('kalender.*')) aria-current="page" @endif class="flex flex-col items-center gap-0.5 {{ request()->routeIs('kalender.*') ? 'text-rentra' : 'text-[var(--warna-teks-redup)]' }} px-2 py-1.5">

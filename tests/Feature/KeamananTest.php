@@ -140,4 +140,20 @@ class KeamananTest extends TestCase
         $this->assertFalse(Password::broker()->tokenExists($pemilik, $token));
         $this->post(route('password.store'), $data)->assertSessionHasErrors('email');
     }
+
+    public function test_halaman_status_publik_tidak_dicache(): void
+    {
+        $pemilik = User::factory()->create();
+        $rental = Rental::factory()->for($pemilik)->create(['slug' => 'status-cache']);
+        $unit = Unit::factory()->for($rental)->create();
+        $pemesanan = Pemesanan::factory()->for($unit)->terkonfirmasi()->create([
+            'rental_id' => $rental->id,
+            'kode' => 'KODESTATUS',
+        ]);
+
+        $response = $this->get('/pemesanan/KODESTATUS');
+
+        $response->assertOk();
+        $this->assertStringContainsString('no-store', $response->headers->get('Cache-Control'));
+    }
 }

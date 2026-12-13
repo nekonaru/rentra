@@ -181,6 +181,7 @@
                         <div class="rounded-lg px-1 py-1.5 text-center {{ $cellClasses }} {{ $inMonth ? '' : 'opacity-30' }}" title="{{ match ($state) { 'penuh' => 'Penuh', 'sebagian' => 'Sebagian terisi', 'lewat' => 'Lewat', default => 'Tersedia' } }}">
                             <span class="text-xs font-semibold">{{ $date->day }}</span>
                             <span class="mx-auto mt-1 block h-1.5 w-1.5 rounded-full {{ $dotClasses }}"></span>
+                            <span class="sr-only">{{ $date->translatedFormat('d F Y') }}: {{ match ($state) { 'penuh' => 'penuh', 'sebagian' => 'sebagian terisi', 'lewat' => 'sudah lewat', default => 'tersedia' } }}</span>
                         </div>
                     @endfor
                 </div>

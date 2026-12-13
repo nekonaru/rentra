@@ -1,5 +1,19 @@
 # Catatan Rilis
 
+## v3.4.5 - Privasi cache dan badge verifikasi
+
+### Perbaikan bug
+
+- **Halaman status publik tidak lagi bisa dicache.** Halaman `/pemesanan/{kode}` yang memuat nama dan nomor WhatsApp penyewa kini selalu dikirim dengan `Cache-Control: no-store`, menutup celah penyimpanan di cache proxy bersama.
+
+### Peningkatan
+
+- **Badge jumlah menunggu verifikasi.** Navigasi bawah pemilik kini menampilkan jumlah DP yang menunggu verifikasi beserta label aksesibelnya.
+- **Grafik laporan terbaca pembaca layar.** Diagram batang omzet kini didampingi daftar teks berisi nilai tiap bulan.
+- **Kalender publik terbaca pembaca layar.** Keterangan status tiap sel (tersedia, sebagian terisi, penuh, lewat) kini tersedia sebagai teks, bukan hanya warna dan tooltip.
+- **Dialog terhubung ke pesannya.** Dialog konfirmasi dan hapus akun kini memakai `aria-describedby`.
+- **Cetak lebih bersih.** Formulir filter dan tombol cetak laporan tidak lagi ikut tercetak.
+
 ## v3.4.4 - Service worker benar dan foto ringan
 
 ### Perbaikan bug

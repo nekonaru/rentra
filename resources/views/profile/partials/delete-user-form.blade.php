@@ -14,7 +14,7 @@
 
     <x-danger-button @click="bukaDialog()">{{ 'Hapus Akun' }}</x-danger-button>
 
-    <dialog x-ref="dialogHapus" aria-labelledby="judul-hapus-akun" closedby="any" class="kartu p-6 w-full max-w-md">
+    <dialog x-ref="dialogHapus" aria-labelledby="judul-hapus-akun" aria-describedby="pesan-hapus-akun" closedby="any" class="kartu p-6 w-full max-w-md">
         <form method="post" action="{{ route('profile.destroy') }}">
             @csrf
             @method('delete')
@@ -23,8 +23,8 @@
                 {{ 'Yakin ingin menghapus akun kamu?' }}
             </h2>
 
-            <p class="mt-1 text-sm text-[var(--warna-teks-redup)]">
-                {{ 'Setelah akun dihapus, semua resource dan datanya akan dihapus permanen. Masukkan password untuk mengonfirmasi penghapusan permanen.' }}
+            <p id="pesan-hapus-akun" class="mt-1 text-sm text-[var(--warna-teks-redup)]">
+                {{ 'Setelah akun dihapus, semua resource dan datanya akan dihapus permanen. Masukkan kata sandi untuk mengonfirmasi penghapusan permanen.' }}
             </p>
 
             <div class="mt-6">

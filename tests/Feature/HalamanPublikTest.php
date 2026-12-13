@@ -29,7 +29,8 @@ class HalamanPublikTest extends TestCase
 
         $this->get("/kamera-kita/{$unit->id}")
             ->assertOk()
-            ->assertSee('Sony A7 III');
+            ->assertSee('Sony A7 III')
+            ->assertSee(': tersedia');
     }
 
     public function test_halaman_publik_mengirim_meta_open_graph(): void

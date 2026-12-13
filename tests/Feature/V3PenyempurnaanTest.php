@@ -262,6 +262,21 @@ class V3PenyempurnaanTest extends TestCase
         $this->assertStringContainsString('pemeliharaan', view('errors.503')->render());
     }
 
+    public function test_badge_jumlah_verifikasi_tampil_di_navigasi(): void
+    {
+        $pemilik = User::factory()->create();
+        $rental = Rental::factory()->for($pemilik)->create(['slug' => 'badge-verifikasi']);
+        $unit = Unit::factory()->for($rental)->create();
+        Pemesanan::factory()->for($unit)->count(2)->create([
+            'rental_id' => $rental->id,
+            'status' => StatusPemesanan::MenungguVerifikasi,
+        ]);
+
+        $this->actingAs($pemilik)->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee('aria-label="Verifikasi, 2 menunggu"', false);
+    }
+
     public function test_input_dengan_error_ditandai_aria_invalid(): void
     {
         User::factory()->create(['email' => 'pemilik-uji@rentra.test', 'password' => bcrypt('rahasia-benaran-123')]);

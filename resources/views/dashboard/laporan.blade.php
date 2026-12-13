@@ -5,7 +5,7 @@
                 <h2 class="font-semibold text-xl text-rentra-ink leading-tight">Laporan</h2>
                 <p class="text-xs text-[var(--warna-teks-redup)]">Ringkasan performa rental kamu.</p>
             </div>
-            <button type="button" data-print class="tombol tombol-sekunder text-xs">
+            <button type="button" data-print class="tombol tombol-sekunder text-xs no-print">
                 <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></svg>
                 Cetak laporan
             </button>
@@ -14,7 +14,7 @@
 
     <div class="py-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-            <form method="GET" action="{{ route('laporan.index') }}" class="kartu p-4 flex flex-wrap items-end gap-3">
+            <form method="GET" action="{{ route('laporan.index') }}" class="kartu p-4 flex flex-wrap items-end gap-3 no-print">
                 <div>
                     <label for="laporan-dari" class="block text-xs font-semibold">Dari tanggal</label>
                     <input type="date" id="laporan-dari" name="dari" value="{{ $dari }}" class="input mt-1">
@@ -78,6 +78,11 @@
                             </div>
                         @endforeach
                     </div>
+                    <ul class="sr-only">
+                        @foreach ($bulanData as $bulan)
+                            <li>{{ $bulan['label'] }}: Rp {{ number_format($bulan['omzet'], 0, ',', '.') }}, {{ $bulan['jumlah'] }} pemesanan</li>
+                        @endforeach
+                    </ul>
                 </section>
 
                 <!-- Unit terlaris -->

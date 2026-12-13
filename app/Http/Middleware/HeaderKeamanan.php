@@ -50,7 +50,8 @@ class HeaderKeamanan
         }
 
         // Halaman yang berisi data pribadi tidak di-cache proxy/browser.
-        if ($request->user() !== null && ! $request->expectsJson()) {
+        // Halaman status publik /pemesanan/{kode} memuat nama dan nomor WA penyewa.
+        if (($request->user() !== null || $request->is('pemesanan/*')) && ! $request->expectsJson()) {
             $response->headers->set('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
         }
 
