@@ -19,7 +19,25 @@ class PembersihGambar
      *
      * @throws InvalidArgumentException
      */
-    public function bersihkan(string $pathAsli, string $mime, ?int $maksLebar = null): string
+    /**
+     * Format keluaran: JPEG dikonversi ke WebP bila diminta (hemat ~50%),
+     * format lain dipertahankan apa adanya.
+     */
+    public static function formatKeluar(string $mime, bool $keWebp = false): string
+    {
+        return $keWebp && $mime === 'image/jpeg' ? 'image/webp' : $mime;
+    }
+
+    public static function ekstensiKeluar(string $mime, bool $keWebp = false): string
+    {
+        return match (self::formatKeluar($mime, $keWebp)) {
+            'image/webp' => 'webp',
+            'image/png' => 'png',
+            default => 'jpg',
+        };
+    }
+
+    public function bersihkan(string $pathAsli, string $mime, ?int $maksLebar = null, bool $keWebp = false): string
     {
         $info = @getimagesize($pathAsli);
         if ($info === false || ! isset($info[0], $info[1], $info['mime'])) {
@@ -54,11 +72,13 @@ class PembersihGambar
             imagesavealpha($image, true);
         }
 
+        $formatKeluar = self::formatKeluar($mime, $keWebp);
+
         ob_start();
-        if ($mime === 'image/jpeg') {
+        if ($formatKeluar === 'image/webp') {
+            imagewebp($image, null, $mime === 'image/jpeg' ? 80 : 90);
+        } elseif ($formatKeluar === 'image/jpeg') {
             imagejpeg($image, null, 90);
-        } elseif ($mime === 'image/webp') {
-            imagewebp($image, null, 90);
         } else {
             imagepng($image, null, 9);
         }

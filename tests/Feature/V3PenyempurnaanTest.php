@@ -215,6 +215,8 @@ class V3PenyempurnaanTest extends TestCase
         $info = getimagesize(Storage::disk('public')->path($unit->jalur_foto));
         $this->assertSame(1600, $info[0]);
         $this->assertSame(800, $info[1]);
+        $this->assertSame('image/webp', $info['mime']);
+        $this->assertTrue(str_ends_with($unit->jalur_foto, '.webp'));
 
         $thumb = 'unit/thumb-'.basename($unit->jalur_foto);
         Storage::disk('public')->assertExists($thumb);

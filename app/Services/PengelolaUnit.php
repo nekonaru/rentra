@@ -111,22 +111,18 @@ class PengelolaUnit
         }
 
         try {
-            $bersih = $this->pembersihGambar->bersihkan($foto->getRealPath(), $mime, 1600);
+            $bersih = $this->pembersihGambar->bersihkan($foto->getRealPath(), $mime, 1600, true);
         } catch (\InvalidArgumentException $e) {
             throw ValidationException::withMessages([
                 'foto' => 'Gambar tidak valid atau rusak. '.$e->getMessage(),
             ]);
         }
 
-        $ekstensi = match ($mime) {
-            'image/jpeg' => 'jpg',
-            'image/png' => 'png',
-            'image/webp' => 'webp',
-        };
+        $ekstensi = PembersihGambar::ekstensiKeluar($mime, true);
         $nama = 'unit/'.uniqid('', true).'.'.$ekstensi;
         Storage::disk('public')->put($nama, $bersih);
 
-        $this->buatThumbnail($nama, $bersih, $mime);
+        $this->buatThumbnail($nama, $bersih, PembersihGambar::formatKeluar($mime, true));
 
         return $nama;
     }

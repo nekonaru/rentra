@@ -1,5 +1,12 @@
 # Catatan Rilis
 
+## v3.4.10 - Foto unit WebP hemat bandwidth
+
+### Peningkatan
+
+- **Foto JPEG unit kini disimpan sebagai WebP.** Saat upload, foto JPEG dibersihkan, diskalakan ke lebar maksimal 1600px, lalu disimpan sebagai WebP kualitas 80. Pada pengukuran foto sintetis 1600px, WebP menghemat 49,9% ukuran dibanding JPEG kualitas 90, sehingga halaman publik jauh lebih ringan di kuota pengunjung HP. Thumbnail 400px mengikuti format yang sama. PNG tetap PNG agar tangkapan layar dan logo tetap tajam, dan bukti DP tidak berubah formatnya.
+- **Audit ID duplikat bersih.** Pemeriksaan DOM atas halaman publik, pemilik, dan admin tidak menemukan satu pun ID duplikat.
+
 ## v3.4.9 - Hardening tautan dan landmark pencarian
 
 ### Peningkatan keamanan
