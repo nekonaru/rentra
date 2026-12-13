@@ -39,11 +39,11 @@
                     <div class="grid sm:grid-cols-2 gap-4">
                         <div class="sm:col-span-2">
                             <x-input-label for="nama_penyewa" value="Nama penyewa" />
-                            <x-text-input id="nama_penyewa" name="nama_penyewa" type="text" class="mt-1 block w-full" :value="old('nama_penyewa')" placeholder="Nama lengkap" required maxlength="120" />
+                            <x-text-input id="nama_penyewa" name="nama_penyewa" type="text" class="mt-1 block w-full" :value="old('nama_penyewa')" placeholder="Nama lengkap" autocomplete="name" required maxlength="120" />
                         </div>
                         <div class="sm:col-span-2">
                             <x-input-label for="wa" value="Nomor WhatsApp (08xx atau +62, tanda + boleh dihilangkan)" />
-                            <x-text-input id="wa" name="wa" type="text" inputmode="numeric" class="mt-1 block w-full" :value="old('wa')" placeholder="6281234567890" required />
+                            <x-text-input id="wa" name="wa" type="text" inputmode="numeric" autocomplete="tel" class="mt-1 block w-full" :value="old('wa')" placeholder="6281234567890" required />
                         </div>
                         <div>
                             <x-input-label for="mulai" value="Mulai" />

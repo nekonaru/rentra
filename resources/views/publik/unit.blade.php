@@ -259,11 +259,11 @@
                 <div class="mt-3 grid gap-3">
                     <label class="block text-xs font-semibold text-[var(--warna-teks-redup)]">
                         Nama kamu
-                        <input type="text" name="nama_penyewa" value="{{ old('nama_penyewa') }}" placeholder="Nama lengkap" required maxlength="120" class="mt-1 block w-full rounded-xl border-[var(--warna-tepi)] focus:border-rentra focus:ring-rentra text-sm">
+                        <input type="text" name="nama_penyewa" value="{{ old('nama_penyewa') }}" placeholder="Nama lengkap" autocomplete="name" required maxlength="120" class="mt-1 block w-full rounded-xl border-[var(--warna-tepi)] focus:border-rentra focus:ring-rentra text-sm">
                     </label>
                     <label class="block text-xs font-semibold text-[var(--warna-teks-redup)]">
                         Nomor WhatsApp (08xx atau +62, tanda + boleh dihilangkan)
-                        <input type="text" name="wa" value="{{ old('wa') }}" inputmode="numeric" placeholder="6281234567890" required class="mt-1 block w-full rounded-xl border-[var(--warna-tepi)] focus:border-rentra focus:ring-rentra text-sm">
+                        <input type="text" name="wa" value="{{ old('wa') }}" inputmode="numeric" autocomplete="tel" placeholder="6281234567890" required class="mt-1 block w-full rounded-xl border-[var(--warna-tepi)] focus:border-rentra focus:ring-rentra text-sm">
                     </label>
                     <label class="block text-xs font-semibold">
                         Kode promo (opsional)

@@ -28,7 +28,7 @@
 
                 <div>
                     <x-input-label for="no_wa" value="Nomor WhatsApp (08xx atau +62, tanda + boleh dihilangkan)" />
-                    <x-text-input id="no_wa" name="no_wa" type="text" inputmode="numeric" class="mt-1 block w-full" :value="old('no_wa')" placeholder="6281234567890" required />
+                    <x-text-input id="no_wa" name="no_wa" type="text" inputmode="numeric" autocomplete="tel" class="mt-1 block w-full" :value="old('no_wa')" placeholder="6281234567890" required />
                     <x-input-error :messages="$errors->get('no_wa')" class="mt-2" />
                 </div>
 

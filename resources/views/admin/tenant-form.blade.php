@@ -32,7 +32,7 @@
         </div>
         <div>
             <label for="tenant-wa" class="block text-xs font-semibold text-white/70">Nomor WhatsApp pemilik (08xx atau +62, tanda + boleh dihilangkan)</label>
-            <input type="text" id="tenant-wa" name="no_wa" required inputmode="numeric" value="{{ old('no_wa') }}"
+            <input type="text" id="tenant-wa" name="no_wa" required inputmode="numeric" autocomplete="tel" value="{{ old('no_wa') }}"
                    class="mt-1 block w-full rounded-xl border-white/10 bg-white/5 text-white placeholder-white/30 focus:border-teal-400 focus:ring-teal-400 text-sm"
                    placeholder="6281234567890">
         </div>

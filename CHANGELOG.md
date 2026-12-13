@@ -1,5 +1,12 @@
 # Catatan Rilis
 
+## v3.4.12 - Cache aset dan autocomplete form
+
+### Peningkatan
+
+- **Header cache Apache untuk aset.** Berkas hasil build Vite di `/build/` kini dikirim dengan `Cache-Control: public, max-age=31536000, immutable` (aman karena namanya ter-hash), dan gambar/font dibatasi masa pakai 30 hari. Aturan berada di dalam `<IfModule>` sehingga tidak berpengaruh bila modul Apache tidak aktif.
+- **Autocomplete form dilengkapi.** Kolom nama penyewa memakai `autocomplete="name"` dan semua kolom WhatsApp (booking publik, booking manual, pengaturan, onboarding, form tenant admin) memakai `autocomplete="tel"`, agar pengisian otomatis browser bekerja benar di HP.
+
 ## v3.4.11 - Kata sandi seeder bisa diganti
 
 ### Peningkatan keamanan

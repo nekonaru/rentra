@@ -24,7 +24,7 @@
                     </div>
                     <div>
                         <x-input-label for="no_wa" value="Nomor WhatsApp" />
-                        <x-text-input id="no_wa" name="no_wa" type="text" inputmode="numeric" class="input mt-1" :value="old('no_wa', $rental->no_wa)" required />
+                        <x-text-input id="no_wa" name="no_wa" type="text" inputmode="numeric" autocomplete="tel" class="input mt-1" :value="old('no_wa', $rental->no_wa)" required />
                     </div>
                 </div>
 
