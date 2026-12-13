@@ -52,11 +52,11 @@ enum StatusPemesanan: string
     public function warna(): string
     {
         return match ($this) {
-            self::Ditahan => '#F59E0B',
+            self::Ditahan => '#B45309',
             self::MenungguVerifikasi => '#2563EB',
             self::Terkonfirmasi, self::SedangDisewa => '#0F766E',
             self::Terlambat => '#DC2626',
-            self::Selesai => '#16A34A',
+            self::Selesai => '#15803D',
             self::Kedaluwarsa, self::Dibatalkan => '#6B7280',
             self::Draf => '#6B7280',
         };

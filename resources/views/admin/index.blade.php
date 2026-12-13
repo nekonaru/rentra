@@ -4,7 +4,7 @@
             <h1 class="text-xl font-bold text-white">Dashboard Admin</h1>
             <p class="mt-1 text-sm text-white/60">Ringkasan seluruh tenant Rentra.</p>
         </div>
-        <a href="{{ route('admin.tenant.buat') }}" class="inline-flex items-center gap-2 rounded-xl bg-teal-500 px-4 py-2 text-sm font-bold text-white hover:bg-teal-600 transition">+ Tambah tenant</a>
+        <a href="{{ route('admin.tenant.buat') }}" class="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-4 py-2 text-sm font-bold text-white hover:bg-teal-800 transition">+ Tambah tenant</a>
     </div>
 
     <div class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -54,7 +54,7 @@
                 @foreach ($tenantSehat as $item)
                     <li class="py-3 flex items-center justify-between gap-3 text-sm">
                         <div class="min-w-0">
-                            <a href="{{ route('admin.tenant.show', $item['rental']) }}" class="font-semibold text-teal-300 hover:underline">{{ $item['rental']->nama }}</a>
+                            <a href="{{ route('admin.tenant.show', $item['rental']) }}" class="inline-block py-1 font-semibold text-teal-300 hover:underline">{{ $item['rental']->nama }}</a>
                             <div class="text-xs text-white/50">{{ $item['p30'] }} pemesanan 30 hari &middot; terakhir aktif {{ $item['terakhirAktif']?->diffForHumans() ?? 'belum pernah' }}</div>
                         </div>
                         <span class="shrink-0 rounded-full px-2 py-1 text-xs font-bold {{ $item['skor'] < 50 ? 'bg-red-500/20 text-red-300' : 'bg-green-500/20 text-green-300' }}">{{ $item['skor'] }}</span>
@@ -73,7 +73,7 @@
                 @foreach ($terbaru as $rental)
                     <li class="py-3 flex items-center justify-between gap-3 text-sm">
                         <div class="min-w-0">
-                            <a href="{{ route('admin.tenant.show', $rental) }}" class="font-semibold text-teal-300 hover:underline truncate block">{{ $rental->nama }}</a>
+                            <a href="{{ route('admin.tenant.show', $rental) }}" class="font-semibold text-teal-300 hover:underline truncate block py-1">{{ $rental->nama }}</a>
                             <span class="text-white/50">{{ $rental->user->email }} &middot; {{ $rental->unit_count }} unit &middot; {{ $rental->pemesanan_count }} pemesanan</span>
                         </div>
                         <span class="shrink-0 inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold uppercase {{ $rental->aktif ? 'bg-green-500/20 text-green-300' : 'bg-red-500/20 text-red-300' }}">{{ $rental->aktif ? 'Aktif' : 'Ditangguhkan' }}</span>
@@ -83,5 +83,6 @@
         @endif
     </section>
 </x-layouts.admin>
+
 
 

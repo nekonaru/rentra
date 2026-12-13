@@ -56,8 +56,8 @@
                     </tr>
                     @if ((float) $pemesanan->diskon_nominal > 0)
                         <tr class="border-b border-gray-100">
-                            <td class="py-2 text-status-tersedia">Diskon {{ $pemesanan->kode_promo }}</td>
-                            <td class="py-2 text-right text-status-tersedia">- Rp {{ number_format((float) $pemesanan->diskon_nominal, 0, ',', '.') }}</td>
+                            <td class="py-2 text-green-700 dark:text-green-400">Diskon {{ $pemesanan->kode_promo }}</td>
+                            <td class="py-2 text-right text-green-700 dark:text-green-400">- Rp {{ number_format((float) $pemesanan->diskon_nominal, 0, ',', '.') }}</td>
                         </tr>
                     @endif
                     @if ((float) $pemesanan->denda_nominal > 0)
@@ -86,3 +86,4 @@
         </div>
     </body>
 </html>
+

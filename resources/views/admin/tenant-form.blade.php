@@ -28,7 +28,7 @@
             <input type="text" id="tenant-slug" name="slug" required maxlength="60" pattern="[a-z0-9\-]+" x-model="slug" x-on:input="slugManual = true"
                    class="mt-1 block w-full rounded-xl border-white/10 bg-white/5 text-white placeholder-white/30 focus:border-teal-400 focus:ring-teal-400 text-sm"
                    placeholder="kamera-kita" autocomplete="off">
-            <p class="mt-1 text-[11px] text-white/40">Slug ini jadi link publik: rentra.test/<span x-text="slug || 'slug'"></span></p>
+            <p class="mt-1 text-[11px] text-white/60">Slug ini jadi link publik: rentra.test/<span x-text="slug || 'slug'"></span></p>
         </div>
         <div>
             <label for="tenant-wa" class="block text-xs font-semibold text-white/70">Nomor WhatsApp pemilik (format 62)</label>
@@ -50,8 +50,10 @@
         </div>
 
         <div class="flex items-center gap-3">
-            <button type="submit" class="inline-flex items-center rounded-xl bg-teal-500 px-5 py-3 text-sm font-bold text-white hover:bg-teal-600 transition">Buat tenant</button>
+            <button type="submit" class="inline-flex items-center rounded-xl bg-teal-700 px-5 py-3 text-sm font-bold text-white hover:bg-teal-800 transition">Buat tenant</button>
             <a href="{{ route('admin.tenant.index') }}" class="text-sm text-white/60 hover:text-white">Batal</a>
         </div>
     </form>
 </x-layouts.admin>
+
+

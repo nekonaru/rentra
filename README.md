@@ -61,6 +61,7 @@
 | **Kalkulator harga langsung** | Rincian harga dengan hari penuh, sisa jam mentok di tarif harian, toleransi menit, dan minimal sewa |
 | **Tahan dengan hitung mundur** | Unit ditahan selama durasi yang bisa diatur (default 60 menit) setelah pemesanan |
 | **Upload bukti DP** | Penyewa upload bukti JPG, PNG, atau PDF (maks 5 MB), disimpan secara privat |
+| **Meta Open Graph** | Tautan rental dan unit tampil dengan judul serta foto saat dibagikan ke WhatsApp atau media sosial |
 | **Cek jam terisi** | Kalender publik bisa menampilkan jam yang sudah dipesan pada tanggal tertentu |
 | **Tarif musim** | Tarif harian khusus untuk rentang tanggal, dipakai konsisten oleh preview dan server |
 | **Riwayat pemesanan** | Timeline status tampil di halaman status publik, lengkap dengan waktu dan keterangan |
@@ -78,7 +79,8 @@
 | **Ekspor CSV** | Unduh seluruh pemesanan ke CSV (UTF-8, pemisah titik koma) untuk rekap |
 | **Ekspor bukti ZIP** | Unduh semua bukti DP pemilik sekaligus dari antrean verifikasi |
 | **Kalender lintas unit** | Satu kalender penuh untuk semua pemesanan, klik hari untuk detail |
-| **Laporan** | Omzet 6 bulan, unit terlaris, okupasi 30 hari, rata-rata nilai sewa, DP terkumpul |
+| **Laporan** | Omzet 6 bulan atau rentang tanggal bebas (maksimal 24 bulan), unit terlaris per periode, okupasi 30 hari, rata-rata nilai sewa, DP terkumpul |
+| **Ekspor per periode** | CSV pemesanan bisa difilter rentang tanggal dari laporan |
 | **Email bukti DP** | Pemilik menerima email otomatis saat penyewa mengupload bukti (default tercatat di log dev) |
 | **Panel admin** | Operator platform mengelola tenant: lihat statistik, tangguhkan/aktifkan rental, buat tenant baru, tanpa data pribadi penyewa |
 | **Anti bentrok** | Pemesanan berjalan dalam transaksi dengan row lock, dua penyewa tidak bisa mengambil slot yang sama |
@@ -328,7 +330,7 @@ rentra/
 ## Pengujian
 
 ```bash
-php artisan test                  # seluruh 125 test (feature dan unit, SQLite in-memory)
+php artisan test                  # seluruh 129 test (feature dan unit, SQLite in-memory)
 php artisan test --filter=KeamananTest   # 10 test keamanan khusus
 vendor/bin/pint --test            # cek gaya kode
 npm run build                     # build frontend tanpa error

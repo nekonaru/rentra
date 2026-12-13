@@ -1,5 +1,5 @@
-<x-layouts.publik :rental="$rental" :title="$unit->nama">
-    <a href="{{ route('publik.tampil', $rental->slug) }}" class="text-xs font-semibold text-rentra hover:underline">&larr; Kembali ke daftar unit</a>
+<x-layouts.publik :rental="$rental" :title="$unit->nama" :ogImage="$unit->jalur_foto ? Storage::disk('public')->url($unit->jalur_foto) : ($rental->logo_path ? Storage::disk('public')->url($rental->logo_path) : null)">
+    <a href="{{ route('publik.tampil', $rental->slug) }}" class="inline-block py-2 text-xs font-semibold text-rentra hover:underline">&larr; Kembali ke daftar unit</a>
 
     @if ($errors->any())
         <div class="mt-3 rounded-xl bg-red-50 border border-red-100 px-4 py-3 text-sm font-medium text-status-terlambat">
@@ -97,7 +97,7 @@
                 Bagikan ke WhatsApp
             </a>
 
-            <a href="https://wa.me/{{ $rental->no_wa }}?text={{ rawurlencode("Halo, saya mau tanya tentang unit {$unit->nama}") }}" target="_blank" rel="noopener" class="mt-4 flex items-center justify-center gap-2 rounded-xl border border-status-tersedia/40 text-status-tersedia px-5 py-3 text-sm font-semibold hover:bg-green-50 transition">
+            <a href="https://wa.me/{{ $rental->no_wa }}?text={{ rawurlencode("Halo, saya mau tanya tentang unit {$unit->nama}") }}" target="_blank" rel="noopener" class="mt-4 flex items-center justify-center gap-2 rounded-xl border border-green-700/40 dark:border-green-500/40 text-green-700 dark:text-green-400 px-5 py-3 text-sm font-semibold hover:bg-green-50 dark:hover:bg-green-900/30 transition">
                 <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 2.1.55 4.14 1.6 5.95L2.05 22l4.34-1.13a9.87 9.87 0 0 0 5.65 1.8h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-2.48.65.66-2.42-.2-.31a8.17 8.17 0 0 1-1.26-4.37c0-4.53 3.69-8.22 8.24-8.22a8.2 8.2 0 0 1 5.82 2.41 8.18 8.18 0 0 1 2.4 5.83c0 4.53-3.7 8.22-8.16 8.22Z"/></svg>
                 Tanya pemilik via WhatsApp
             </a>
@@ -147,7 +147,7 @@
                     $gridEnd = $bulan->copy()->endOfMonth()->endOfWeek(\Carbon\Carbon::SUNDAY);
                     $today = now()->toDateString();
                 @endphp
-                <div class="mt-4 grid grid-cols-7 gap-1 text-center text-[10px] font-semibold uppercase text-gray-400">
+                <div class="mt-4 grid grid-cols-7 gap-1 text-center text-[10px] font-semibold uppercase text-gray-500">
                     @foreach ($weekdays as $day)
                         <div class="py-1">{{ $day }}</div>
                     @endforeach
@@ -161,9 +161,9 @@
                             $isPast = $date->lt(now()->startOfDay());
                             $state = $isPast ? 'lewat' : ($info['state'] ?? 'tersedia');
                             $cellClasses = match ($state) {
-                                'penuh' => 'bg-gray-100 text-gray-400',
+                                'penuh' => 'bg-gray-100 text-gray-500',
                                 'sebagian' => 'bg-amber-50 text-amber-800',
-                                'lewat' => 'text-gray-300',
+                                'lewat' => 'text-gray-500',
                                 default => 'bg-white text-rentra-ink border border-green-100',
                             };
                             $dotClasses = match ($state) {
@@ -238,7 +238,7 @@
                         @endif
                         <div class="flex justify-between border-t border-teal-100 pt-2 text-base font-bold text-rentra-ink"><dt>Total</dt><dd x-text="hasil ? rp(hasil.total) : ''"></dd></div>
                     </dl>
-                    <p x-show="hasil && ! hasil.tersedia" x-cloak class="mt-2 rounded-lg bg-red-50 border border-red-100 px-3 py-2 text-xs font-semibold text-status-terlambat">Jadwal ini baru saja diambil. Pilih waktu lain.</p>
+                    <p x-show="hasil && ! hasil.tersedia" x-cloak class="mt-2 rounded-lg bg-red-50 border border-red-100 px-3 py-2 text-xs font-semibold text-red-700 dark:text-red-400">Jadwal ini baru saja diambil. Pilih waktu lain.</p>
                 </div>
             </section>
 
@@ -268,11 +268,12 @@
                 <button type="submit" x-bind:disabled="! hasil || ! hasil.tersedia || loading" class="mt-4 w-full inline-flex items-center justify-center rounded-xl bg-rentra-accent px-5 py-3 text-sm font-bold text-rentra-ink hover:bg-amber-400 transition disabled:opacity-40 disabled:cursor-not-allowed">
                     Pesan sekarang
                 </button>
-                <p class="mt-2 text-[11px] text-gray-400 text-center">Harga dan ketersediaan final dikonfirmasi server saat pemesanan.</p>
+                <p class="mt-2 text-[11px] text-gray-500 text-center">Harga dan ketersediaan final dikonfirmasi server saat pemesanan.</p>
             </form>
         </div>
     </div>
 </x-layouts.publik>
+
 
 
 

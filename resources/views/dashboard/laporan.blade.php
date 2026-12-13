@@ -14,11 +14,35 @@
 
     <div class="py-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <form method="GET" action="{{ route('laporan.index') }}" class="kartu p-4 flex flex-wrap items-end gap-3">
+                <div>
+                    <label for="laporan-dari" class="block text-xs font-semibold">Dari tanggal</label>
+                    <input type="date" id="laporan-dari" name="dari" value="{{ $dari }}" class="input mt-1">
+                </div>
+                <div>
+                    <label for="laporan-sampai" class="block text-xs font-semibold">Sampai tanggal</label>
+                    <input type="date" id="laporan-sampai" name="sampai" value="{{ $sampai }}" class="input mt-1">
+                </div>
+                <button type="submit" class="tombol">Terapkan</button>
+                @if ($filterAktif)
+                    <a href="{{ route('laporan.index') }}" class="tombol tombol-sekunder">Reset</a>
+                @endif
+                @error('dari') <p class="w-full text-xs text-status-terlambat">{{ $message }}</p> @enderror
+                @error('sampai') <p class="w-full text-xs text-status-terlambat">{{ $message }}</p> @enderror
+            </form>
+
+            @if ($filterAktif)
+                <div class="rounded-xl bg-teal-50 border border-teal-100 px-4 py-3 text-sm text-rentra flex flex-wrap items-center justify-between gap-2">
+                    <span>Periode {{ \Carbon\Carbon::parse($dari)->translatedFormat('d M Y') }} - {{ \Carbon\Carbon::parse($sampai)->translatedFormat('d M Y') }} &middot; {{ $statistik['jumlahPeriode'] }} pemesanan diakui.</span>
+                    <a href="{{ route('pemesanan.ekspor', ['dari' => $dari, 'sampai' => $sampai]) }}" class="font-semibold underline">Ekspor CSV periode ini</a>
+                </div>
+            @endif
+
             <!-- Ringkasan -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
                 <div class="bg-white rounded-xl border border-teal-50 shadow-sm p-4">
-                    <div class="text-xs text-gray-500">Omzet bulan ini</div>
-                    <div class="mt-1 text-xl font-bold text-rentra-ink">Rp {{ number_format($statistik['omzetBulanIni'], 0, ',', '.') }}</div>
+                    <div class="text-xs text-gray-500">{{ $filterAktif ? 'Omzet periode' : 'Omzet bulan ini' }}</div>
+                    <div class="mt-1 text-xl font-bold text-rentra-ink">Rp {{ number_format($filterAktif ? $statistik['omzetPeriode'] : $statistik['omzetBulanIni'], 0, ',', '.') }}</div>
                 </div>
                 <div class="bg-white rounded-xl border border-teal-50 shadow-sm p-4">
                     <div class="text-xs text-gray-500">Rata-rata nilai sewa</div>
@@ -30,16 +54,16 @@
                 </div>
                 <div class="bg-white rounded-xl border border-teal-50 shadow-sm p-4">
                     <div class="text-xs text-gray-500">Okupasi 30 hari</div>
-                    <div class="mt-1 text-2xl font-bold text-rentra-ink">{{ $statistik['okupasi'] }}<span class="text-sm font-medium text-gray-400">%</span></div>
+                    <div class="mt-1 text-2xl font-bold text-rentra-ink">{{ $statistik['okupasi'] }}<span class="text-sm font-medium text-gray-500">%</span></div>
                 </div>
             </div>
 
             <div class="grid gap-6 lg:grid-cols-3">
                 <!-- Grafik omzet 6 bulan -->
                 <section class="lg:col-span-2 bg-white rounded-xl border border-teal-50 shadow-sm p-6">
-                    <h3 class="font-semibold text-rentra-ink">Omzet 6 bulan terakhir</h3>
+                    <h3 class="font-semibold text-rentra-ink">{{ $filterAktif ? 'Omzet periode terpilih' : 'Omzet 6 bulan terakhir' }}</h3>
                     <p class="text-xs text-gray-500">Dihitung dari tanggal selesai sewa (status: sedang disewa, terlambat, selesai).</p>
-                    <div class="mt-6 flex items-end gap-2 sm:gap-4 h-48 border-b border-gray-100 pb-2" role="img" aria-label="Diagram batang omzet 6 bulan terakhir">
+                    <div class="mt-6 flex items-end gap-2 sm:gap-4 h-48 border-b border-gray-100 pb-2" role="img" aria-label="{{ $filterAktif ? 'Diagram batang omzet periode terpilih' : 'Diagram batang omzet 6 bulan terakhir' }}">
                         @foreach ($bulanData as $bulan)
                             @php
                                 $tinggi = $bulan['omzet'] > 0 ? max(4, (int) round(($bulan['omzet'] / $maxOmzet) * 100)) : 0;
@@ -50,7 +74,7 @@
                                     <div class="w-full bg-rentra rounded-t-md transition-all" style="height: {{ $tinggi }}%"></div>
                                 </div>
                                 <div class="text-[10px] text-gray-500 whitespace-nowrap">{{ $bulan['label'] }}</div>
-                                <div class="text-[9px] text-gray-400">{{ $bulan['jumlah'] }}x</div>
+                                <div class="text-[9px] text-gray-500">{{ $bulan['jumlah'] }}x</div>
                             </div>
                         @endforeach
                     </div>
@@ -80,3 +104,4 @@
         </div>
     </div>
 </x-app-layout>
+

@@ -78,7 +78,7 @@
                                         <p class="font-semibold text-rentra-ink">{{ $unit->nama }}</p>
                                         <p class="text-gray-500">{{ $blok->mulai->translatedFormat('d M Y H:i') }} - {{ $blok->selesai->translatedFormat('d M Y H:i') }} WIB</p>
                                         @if ($blok->alasan)
-                                            <p class="text-xs text-gray-400 mt-0.5">{{ $blok->alasan }}</p>
+                                            <p class="text-xs text-gray-500 mt-0.5">{{ $blok->alasan }}</p>
                                         @endif
                                     </div>
                                     <x-konfirmasi :action="route('blok.hapus', $blok)" method="DELETE" label="Hapus" pesan="Hapus blok ini?" kelas="inline-flex items-center rounded-lg border border-red-200 text-status-terlambat px-3 py-1.5 text-xs font-semibold hover:bg-red-50" />
@@ -91,6 +91,7 @@
         </div>
     </div>
 </x-app-layout>
+
 
 
 

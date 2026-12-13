@@ -43,7 +43,7 @@
             <main class="flex-1 min-w-0">
                 <header class="sm:hidden border-b border-white/10 px-4 h-14 flex items-center justify-between">
                     <span class="font-bold text-teal-300">Rentra Admin</span>
-                    <form method="POST" action="{{ route('logout') }}">@csrf<button type="submit" class="text-xs text-red-300">Keluar</button></form>
+                    <form method="POST" action="{{ route('logout') }}">@csrf<button type="submit" class="px-3 py-2 text-xs text-red-300">Keluar</button></form>
                 </header>
                 <div class="p-4 sm:p-6">
                     @if (session('status'))

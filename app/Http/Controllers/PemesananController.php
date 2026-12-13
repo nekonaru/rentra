@@ -125,9 +125,19 @@ class PemesananController extends Controller
     {
         $rental = $request->user()->rental()->firstOrFail();
 
-        $pemesanan = $rental->pemesanan()->with('unit')->orderBy('mulai')->get();
+        $tervalidasi = $request->validate([
+            'dari' => ['nullable', 'date'],
+            'sampai' => ['nullable', 'date', 'after_or_equal:dari'],
+        ]);
 
-        $filename = 'pemesanan-'.now()->format('Y-m-d').'.csv';
+        $pemesanan = $rental->pemesanan()->with('unit')
+            ->when(filled($tervalidasi['dari'] ?? null), fn ($q) => $q->where('mulai', '>=', Carbon::parse($tervalidasi['dari'])->startOfDay()))
+            ->when(filled($tervalidasi['sampai'] ?? null), fn ($q) => $q->where('mulai', '<=', Carbon::parse($tervalidasi['sampai'])->endOfDay()))
+            ->orderBy('mulai')->get();
+
+        $filename = filled($tervalidasi['dari'] ?? null) && filled($tervalidasi['sampai'] ?? null)
+            ? 'pemesanan-'.$tervalidasi['dari'].'-'.$tervalidasi['sampai'].'.csv'
+            : 'pemesanan-'.now()->format('Y-m-d').'.csv';
 
         return response()->streamDownload(function () use ($pemesanan) {
             $out = fopen('php://output', 'w');

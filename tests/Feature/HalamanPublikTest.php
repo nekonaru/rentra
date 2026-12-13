@@ -32,6 +32,20 @@ class HalamanPublikTest extends TestCase
             ->assertSee('Sony A7 III');
     }
 
+    public function test_halaman_publik_mengirim_meta_open_graph(): void
+    {
+        $rental = Rental::factory()->for(User::factory())->create(['slug' => 'kamera-og', 'nama' => 'Kamera OG']);
+        $unit = Unit::factory()->for($rental)->create(['nama' => 'Sony OG', 'jalur_foto' => 'unit/og.jpg']);
+        AturanTarif::factory()->for($unit)->create();
+
+        $this->get("/kamera-og/{$unit->id}")
+            ->assertOk()
+            ->assertSee('property="og:title"', false)
+            ->assertSee('Sony OG - Kamera OG')
+            ->assertSee('property="og:image"', false)
+            ->assertSee('unit/og.jpg');
+    }
+
     public function test_halaman_unit_nonaktif_mengembalikan_404(): void
     {
         $rental = Rental::factory()->for(User::factory())->create(['slug' => 'kamera-kita']);

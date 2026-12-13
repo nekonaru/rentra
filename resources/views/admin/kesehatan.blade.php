@@ -5,17 +5,17 @@
         <div class="bg-white/5 border border-white/10 rounded-xl p-4">
             <div class="text-xs text-white/50 uppercase">Job tertunda</div>
             <div class="mt-1 text-2xl font-bold text-white">{{ $tertanunda }}</div>
-            <p class="text-[11px] text-white/40 mt-1">Jalankan `php artisan queue:work` bila lebih dari 0.</p>
+            <p class="text-[11px] text-white/60 mt-1">Jalankan `php artisan queue:work` bila lebih dari 0.</p>
         </div>
         <div class="bg-white/5 border border-white/10 rounded-xl p-4">
             <div class="text-xs text-white/50 uppercase">Job gagal</div>
             <div class="mt-1 text-2xl font-bold {{ $gagal > 0 ? 'text-red-300' : 'text-white' }}">{{ $gagal }}</div>
-            <p class="text-[11px] text-white/40 mt-1">Periksa `php artisan queue:failed`.</p>
+            <p class="text-[11px] text-white/60 mt-1">Periksa `php artisan queue:failed`.</p>
         </div>
         <div class="bg-white/5 border border-white/10 rounded-xl p-4">
             <div class="text-xs text-white/50 uppercase">Sweep terakhir</div>
             <div class="mt-1 text-sm font-bold text-white">{{ $sweepTerakhir ?? 'Belum tercatat' }}</div>
-            <p class="text-[11px] text-white/40 mt-1">Scheduler `pemesanan:sapu` tiap menit.</p>
+            <p class="text-[11px] text-white/60 mt-1">Scheduler `pemesanan:sapu` tiap menit.</p>
         </div>
     </div>
 
@@ -28,3 +28,4 @@
         </ul>
     </div>
 </x-layouts.admin>
+

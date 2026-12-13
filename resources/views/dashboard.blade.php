@@ -22,11 +22,11 @@
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
                 <div class="bg-white rounded-xl border border-teal-50 shadow-sm p-4">
                     <div class="text-xs text-gray-500">Unit aktif</div>
-                    <div class="mt-1 text-2xl font-bold text-rentra-ink">{{ $statistik['unitAktif'] }}<span class="text-sm font-medium text-gray-400">/{{ $statistik['unitTotal'] }}</span></div>
+                    <div class="mt-1 text-2xl font-bold text-rentra-ink">{{ $statistik['unitAktif'] }}<span class="text-sm font-medium text-gray-500">/{{ $statistik['unitTotal'] }}</span></div>
                 </div>
                 <div class="bg-white rounded-xl border border-teal-50 shadow-sm p-4">
                     <div class="text-xs text-gray-500">Ditahan</div>
-                    <div class="mt-1 text-2xl font-bold text-status-ditahan">{{ $statistik['ditahan'] }}</div>
+                    <div class="mt-1 text-2xl font-bold text-amber-700 dark:text-amber-400">{{ $statistik['ditahan'] }}</div>
                 </div>
                 <a href="{{ route('verifikasi.index') }}" class="bg-white rounded-xl border border-teal-50 shadow-sm p-4 hover:shadow-md transition">
                     <div class="text-xs text-gray-500">Menunggu verifikasi</div>
@@ -79,7 +79,7 @@
                                     <span class="text-gray-500"> - {{ $pemesanan->nama_penyewa }}</span>
                                     <span class="block text-xs text-status-terlambat">Seharusnya kembali {{ $pemesanan->selesai->translatedFormat('d M Y H:i') }} WIB</span>
                                 </div>
-                                <a target="_blank" rel="noopener" href="https://wa.me/{{ $pemesanan->wa }}?text={{ rawurlencode("Halo {$pemesanan->nama_penyewa}, unit {$pemesanan->unit->nama} seharusnya sudah dikembalikan pada {$pemesanan->selesai->translatedFormat('d M Y H:i')} WIB. Mohon segera dikembalikan ya. Terima kasih.") }}" class="inline-flex items-center gap-2 rounded-xl bg-status-tersedia text-white px-4 py-2 text-xs font-semibold hover:bg-green-700 transition">
+                                <a target="_blank" rel="noopener" href="https://wa.me/{{ $pemesanan->wa }}?text={{ rawurlencode("Halo {$pemesanan->nama_penyewa}, unit {$pemesanan->unit->nama} seharusnya sudah dikembalikan pada {$pemesanan->selesai->translatedFormat('d M Y H:i')} WIB. Mohon segera dikembalikan ya. Terima kasih.") }}" class="inline-flex items-center gap-2 rounded-xl bg-green-700 text-white px-4 py-2 text-xs font-semibold hover:bg-green-800 transition">
                                     Kirim pengingat WA
                                 </a>
                             </li>
@@ -99,6 +99,8 @@
         </div>
     </div>
 </x-app-layout>
+
+
 
 
 

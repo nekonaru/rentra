@@ -10,7 +10,7 @@
             <span @class([
                 'flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold',
                 'bg-rentra text-white' => $selesai || $sekarang,
-                'bg-[var(--warna-tepi)] text-[var(--warna-teks-redup)]' => ! $selesai && ! $sekarang,
+                'bg-[var(--warna-tepi)] text-[var(--warna-teks)]' => ! $selesai && ! $sekarang,
             ])>
                 {{ $selesai ? '✓' : $index + 1 }}
             </span>

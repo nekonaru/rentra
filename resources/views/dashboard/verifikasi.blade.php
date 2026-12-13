@@ -61,7 +61,7 @@
                                         <div class="mt-2 space-y-1">
                                             @foreach ($pemesanan->buktiDp as $bukti)
                                                 <div class="flex items-center justify-between gap-1 text-[10px]">
-                                                    <span class="{{ $bukti->status === 'diterima' ? 'text-status-tersedia' : ($bukti->status === 'ditolak' ? 'text-status-terlambat' : 'text-gray-500') }}">
+                                                    <span class="{{ $bukti->status === 'diterima' ? 'text-green-700 dark:text-green-400' : ($bukti->status === 'ditolak' ? 'text-status-terlambat' : 'text-gray-500') }}">
                                                         Rp {{ number_format((float) ($bukti->nominal ?? 0), 0, ',', '.') }} &middot; {{ $bukti->status }}
                                                     </span>
                                                     @if ($bukti->status === 'menunggu')
@@ -69,7 +69,7 @@
                                                             <form method="POST" action="{{ route('verifikasi.bukti', $bukti) }}">
                                                                 @csrf
                                                                 <input type="hidden" name="status" value="diterima">
-                                                                <button type="submit" class="text-status-tersedia font-bold">Terima</button>
+                                                                <button type="submit" class="text-green-700 dark:text-green-400 font-bold">Terima</button>
                                                             </form>
                                                             <form method="POST" action="{{ route('verifikasi.bukti', $bukti) }}">
                                                                 @csrf
@@ -114,8 +114,8 @@
                                     <span class="block text-xs text-gray-500">{{ $pemesanan->mulai->translatedFormat('d M Y H:i') }} - {{ $pemesanan->selesai->translatedFormat('d M Y H:i') }} WIB</span>
                                 </div>
                                 <div class="flex items-center gap-3">
-                                    <a target="_blank" rel="noopener" href="https://wa.me/{{ $pemesanan->wa }}?text={{ rawurlencode("Halo {$pemesanan->nama_penyewa}, ini link untuk upload bukti DP pemesanan {$pemesanan->kode}: " . route('publik.pemesanan', $pemesanan->kode)) }}" class="inline-flex items-center rounded-xl bg-status-tersedia text-white px-3 py-1.5 text-xs font-semibold hover:bg-green-700 transition">Kirim link DP</a>
-                                    <span class="text-xs font-semibold text-status-ditahan">Tahan habis {{ $pemesanan->tahan_sampai->diffForHumans() }}</span>
+                                    <a target="_blank" rel="noopener" href="https://wa.me/{{ $pemesanan->wa }}?text={{ rawurlencode("Halo {$pemesanan->nama_penyewa}, ini link untuk upload bukti DP pemesanan {$pemesanan->kode}: " . route('publik.pemesanan', $pemesanan->kode)) }}" class="inline-flex items-center rounded-xl bg-green-700 text-white px-3 py-1.5 text-xs font-semibold hover:bg-green-800 transition">Kirim link DP</a>
+                                    <span class="text-xs font-semibold text-amber-700 dark:text-amber-400">Tahan habis {{ $pemesanan->tahan_sampai->diffForHumans() }}</span>
                                 </div>
                             </li>
                         @endforeach
@@ -125,6 +125,8 @@
         </div>
     </div>
 </x-app-layout>
+
+
 
 
 

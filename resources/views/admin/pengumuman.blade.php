@@ -25,7 +25,7 @@
                 <label for="pengumuman-sampai" class="block text-xs font-semibold text-white/70">Tampil sampai (opsional)</label>
                 <input type="datetime-local" id="pengumuman-sampai" name="ditampilkan_sampai" class="mt-1 block w-full rounded-xl bg-white/5 border-white/10 text-white text-sm">
             </div>
-            <button type="submit" class="rounded-xl bg-teal-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-600">Terbitkan</button>
+            <button type="submit" class="rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-800">Terbitkan</button>
         </form>
 
         <div class="bg-white/5 border border-white/10 rounded-xl p-5">
@@ -52,3 +52,4 @@
         </div>
     </div>
 </x-layouts.admin>
+

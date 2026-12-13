@@ -14,16 +14,31 @@ class LaporanController extends Controller
     {
         $rental = $request->user()->rental()->firstOrFail();
 
+        $tervalidasi = $request->validate([
+            'dari' => ['nullable', 'date'],
+            'sampai' => ['nullable', 'date', 'after_or_equal:dari', function (string $atribut, mixed $nilai, \Closure $gagal) use ($request): void {
+                if ($nilai !== null && $request->input('dari') !== null
+                    && abs(Carbon::parse($nilai)->diffInMonths(Carbon::parse($request->input('dari')))) > 23) {
+                    $gagal('Rentang laporan maksimal 24 bulan.');
+                }
+            }],
+        ]);
+
+        $filterAktif = filled($tervalidasi['dari'] ?? null) && filled($tervalidasi['sampai'] ?? null);
+        $awalPeriode = $filterAktif ? Carbon::parse($tervalidasi['dari'])->startOfDay() : null;
+        $akhirPeriode = $filterAktif ? Carbon::parse($tervalidasi['sampai'])->endOfDay() : null;
+
         $statusDiakui = [
             StatusPemesanan::Selesai->value,
             StatusPemesanan::SedangDisewa->value,
             StatusPemesanan::Terlambat->value,
         ];
 
-        // Omzet 6 bulan terakhir, dihitung di PHP supaya jalan di MySQL maupun SQLite (test).
+        // Omzet per bulan, dihitung di PHP supaya jalan di MySQL maupun SQLite (test).
         $selesaiRows = $rental->pemesanan()
             ->whereIn('status', $statusDiakui)
-            ->where('selesai', '>=', now()->subMonths(5)->startOfMonth())
+            ->when($filterAktif, fn ($q) => $q->whereBetween('selesai', [$awalPeriode, $akhirPeriode]))
+            ->when(! $filterAktif, fn ($q) => $q->where('selesai', '>=', now()->subMonths(5)->startOfMonth()))
             ->get(['selesai', 'total']);
 
         $perBulan = $selesaiRows
@@ -31,8 +46,18 @@ class LaporanController extends Controller
             ->map(fn ($rows) => ['omzet' => (float) $rows->sum('total'), 'jumlah' => $rows->count()])
             ->all();
 
-        $bulanData = collect(range(5, 0))->map(function (int $mundur) use ($perBulan) {
-            $bulan = now()->subMonths($mundur);
+        $bulanRentang = collect();
+        if ($filterAktif) {
+            $cursor = $awalPeriode->copy()->startOfMonth();
+            while ($cursor->lte($akhirPeriode)) {
+                $bulanRentang->push($cursor->copy());
+                $cursor->addMonth();
+            }
+        } else {
+            $bulanRentang = collect(range(5, 0))->map(fn (int $mundur) => now()->subMonths($mundur));
+        }
+
+        $bulanData = $bulanRentang->map(function (Carbon $bulan) use ($perBulan) {
             $key = $bulan->format('Y-m');
             $row = $perBulan[$key] ?? ['omzet' => 0.0, 'jumlah' => 0];
 
@@ -53,6 +78,7 @@ class LaporanController extends Controller
 
         $unitTerlaris = $rental->pemesanan()
             ->whereIn('status', $statusDiakui)
+            ->when($filterAktif, fn ($q) => $q->whereBetween('selesai', [$awalPeriode, $akhirPeriode]))
             ->selectRaw('unit_id, SUM(total) as omzet, COUNT(*) as jumlah')
             ->groupBy('unit_id')
             ->orderByDesc('omzet')
@@ -76,6 +102,14 @@ class LaporanController extends Controller
                 ])
                 ->sum('dp_nominal'),
             'okupasi' => $okupasi,
+            'omzetPeriode' => $filterAktif ? (float) $rental->pemesanan()
+                ->whereIn('status', $statusDiakui)
+                ->whereBetween('selesai', [$awalPeriode, $akhirPeriode])
+                ->sum('total') : 0.0,
+            'jumlahPeriode' => $filterAktif ? $rental->pemesanan()
+                ->whereIn('status', $statusDiakui)
+                ->whereBetween('selesai', [$awalPeriode, $akhirPeriode])
+                ->count() : 0,
         ];
 
         return view('dashboard.laporan', [
@@ -84,6 +118,9 @@ class LaporanController extends Controller
             'maxOmzet' => $maxOmzet,
             'unitTerlaris' => $unitTerlaris,
             'statistik' => $statistik,
+            'filterAktif' => $filterAktif,
+            'dari' => $tervalidasi['dari'] ?? null,
+            'sampai' => $tervalidasi['sampai'] ?? null,
         ]);
     }
 

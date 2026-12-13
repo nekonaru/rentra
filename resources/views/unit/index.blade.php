@@ -61,7 +61,7 @@
                                             <p class="text-xs text-gray-500 mt-0.5">{{ $unit->kategori }}</p>
                                         @endif
                                     </div>
-                                    <span class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold {{ $unit->aktif ? 'bg-green-50 text-status-tersedia' : 'bg-gray-100 text-status-diblok' }}">
+                                    <span class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold {{ $unit->aktif ? 'bg-green-50 text-green-700 dark:bg-green-900/40 dark:text-green-300' : 'bg-gray-100 text-status-diblok' }}">
                                         <span class="h-1.5 w-1.5 rounded-full {{ $unit->aktif ? 'bg-status-tersedia' : 'bg-status-diblok' }}"></span>
                                         {{ $unit->aktif ? 'Aktif' : 'Nonaktif' }}
                                     </span>
@@ -69,7 +69,7 @@
                                 <p class="mt-3 text-sm font-semibold text-rentra-ink">
                                     Rp {{ number_format((float) ($unit->aturanTarif->tarif_per_hari ?? 0), 0, ',', '.') }}
                                     <span class="font-normal text-gray-500">/ hari</span>
-                                    <span class="mx-1 text-gray-300">&middot;</span>
+                                    <span class="mx-1 text-gray-500">&middot;</span>
                                     Rp {{ number_format((float) ($unit->aturanTarif->tarif_per_jam ?? 0), 0, ',', '.') }}
                                     <span class="font-normal text-gray-500">/ jam</span>
                                 </p>

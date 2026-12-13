@@ -23,7 +23,7 @@
                     $today = now()->toDateString();
                     $hariTerpilih = $hari->toDateString();
                 @endphp
-                <div class="mt-4 grid grid-cols-7 gap-1 text-center text-[10px] font-semibold uppercase text-gray-400">
+                <div class="mt-4 grid grid-cols-7 gap-1 text-center text-[10px] font-semibold uppercase text-gray-500">
                     @foreach ($weekdays as $day)
                         <div class="py-1">{{ $day }}</div>
                     @endforeach
@@ -101,7 +101,7 @@
                             <li class="py-3 text-sm">
                                 <div class="flex items-center justify-between gap-2">
                                     <span class="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold uppercase text-white" style="background-color: {{ $item->status->warna() }}">{{ $item->status->label() }}</span>
-                                    <a href="{{ route('pemesanan.cetak', $item) }}" class="text-xs font-semibold text-rentra hover:underline">Cetak</a>
+                                    <a href="{{ route('pemesanan.cetak', $item) }}" class="inline-block py-1 text-xs font-semibold text-rentra hover:underline">Cetak</a>
                                 </div>
                                 <p class="mt-1 font-semibold text-rentra-ink">{{ $item->unit->nama }}</p>
                                 <p class="text-gray-600">{{ $item->nama_penyewa }} &middot; {{ $item->wa }}</p>
@@ -114,3 +114,4 @@
         </div>
     </div>
 </x-app-layout>
+

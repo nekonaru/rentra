@@ -1,5 +1,25 @@
 # Catatan Rilis
 
+## v3.3.0 - Laporan fleksibel dan aksesibilitas
+
+### Fitur baru
+
+- **Filter rentang laporan.** Omzet per bulan, unit terlaris, dan kartu omzet bisa difilter dari-sampai tanggal bebas, maksimal 24 bulan.
+- **Ekspor CSV per periode.** Dari halaman laporan, ekspor pemesanan hanya berisi rentang yang dipilih.
+- **Meta Open Graph.** Tautan publik rental dan unit kini tampil dengan judul dan foto unit saat dibagikan ke WhatsApp.
+
+### Peningkatan
+
+- **Kontras teks lolos WCAG AA.** Warna badge status ditahan dan selesai digelapkan, tombol hijau WhatsApp memakai hijau yang lebih gelap, dan teks abu muda diganti abu yang lebih kontras di semua halaman.
+- **Target sentuh minimum 24px.** Checkbox dan tautan teks kini memenuhi ukuran sentuh minimum.
+- **Navigasi bawah publik aktif.** Menu Beranda di navigasi bawah publik ditandai saat berada di halaman rental.
+- **Locale aman secara default.** Konfigurasi aplikasi kini berbahasa Indonesia secara bawaan bila `APP_LOCALE` tidak diset.
+- **Jaminan kualitas.** 129 test lulus, audit browser pada 26 halaman tanpa overflow mobile dan tanpa kegagalan kontras mode terang.
+
+### Perbaikan bug
+
+- **Overflow halaman pemesanan.** Form checklist serah terima dan selesai kini membungkus barisnya sehingga tidak melebar melewati layar HP.
+
 ## v3.2.1 - Penyempurnaan
 
 ### Perbaikan bug

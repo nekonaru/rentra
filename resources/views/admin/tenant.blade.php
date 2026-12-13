@@ -4,7 +4,7 @@
             <h1 class="text-xl font-bold text-white">Tenant</h1>
             <span class="text-xs text-white/50">{{ $tenant->total() }} rental terdaftar</span>
         </div>
-        <a href="{{ route('admin.tenant.buat') }}" class="inline-flex items-center gap-2 rounded-xl bg-teal-500 px-4 py-2 text-sm font-bold text-white hover:bg-teal-600 transition">+ Tambah tenant</a>
+        <a href="{{ route('admin.tenant.buat') }}" class="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-4 py-2 text-sm font-bold text-white hover:bg-teal-800 transition">+ Tambah tenant</a>
         <a href="{{ route('admin.tenant.ekspor') }}" class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white/80 hover:text-white transition">Ekspor CSV</a>
     </div>
 
@@ -40,10 +40,10 @@
                 @foreach ($tenant as $rental)
                     <tr class="hover:bg-white/5">
                         <td class="px-4 py-3">
-                            <a href="{{ route('admin.tenant.show', $rental) }}" class="font-semibold text-teal-300 hover:underline">{{ $rental->nama }}</a>
-                            <span class="block text-[11px] text-white/40">/{{ $rental->slug }}</span>
+                            <a href="{{ route('admin.tenant.show', $rental) }}" class="inline-block py-1 font-semibold text-teal-300 hover:underline">{{ $rental->nama }}</a>
+                            <span class="block text-[11px] text-white/60">/{{ $rental->slug }}</span>
                         </td>
-                        <td class="px-4 py-3 text-white/70">{{ $rental->user->name }}<span class="block text-[11px] text-white/40">{{ $rental->user->email }}</span></td>
+                        <td class="px-4 py-3 text-white/70">{{ $rental->user->name }}<span class="block text-[11px] text-white/60">{{ $rental->user->email }}</span></td>
                         <td class="px-4 py-3 text-right text-white/70">{{ $rental->unit_count }}</td>
                         <td class="px-4 py-3 text-right text-white/70">{{ $rental->pemesanan_count }}</td>
                         <td class="px-4 py-3 text-right text-white/70">Rp {{ number_format((float) ($rental->pemesanan_sum_total ?? 0), 0, ',', '.') }}</td>
@@ -58,3 +58,5 @@
 
     <div class="mt-4">{{ $tenant->links() }}</div>
 </x-layouts.admin>
+
+

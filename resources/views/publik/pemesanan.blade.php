@@ -167,7 +167,7 @@
         @elseif ($status === \App\Enums\StatusPemesanan::Kedaluwarsa)
             <div class="mt-5 rounded-xl bg-gray-50 border border-gray-200 p-4 text-sm text-gray-800">
                 <p class="font-semibold">Waktu tahan habis.</p>
-                <p class="mt-1">Unit dilepas kembali. <a href="{{ route('publik.tampil', $pemesanan->unit->rental->slug) }}" class="font-semibold text-rentra hover:underline">Pesan lagi</a> jika masih berminat.</p>
+                <p class="mt-1">Unit dilepas kembali. <a href="{{ route('publik.tampil', $pemesanan->unit->rental->slug) }}" class="inline-block py-1.5 font-semibold text-rentra hover:underline">Pesan lagi</a> jika masih berminat.</p>
             </div>
         @elseif ($status === \App\Enums\StatusPemesanan::Dibatalkan)
             <div class="mt-5 rounded-xl bg-gray-50 border border-gray-200 p-4 text-sm text-gray-800">

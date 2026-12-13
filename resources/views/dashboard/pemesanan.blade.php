@@ -36,7 +36,7 @@
                                 <div class="text-sm">
                                     <span class="inline-flex items-center gap-2 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase text-white align-middle" style="background-color: {{ $pemesanan->status->warna() }}">{{ $pemesanan->status->label() }}</span>
                                     <p class="mt-1 font-semibold text-rentra-ink">{{ $pemesanan->unit->nama }}</p>
-                                    <p class="text-gray-600">{{ $pemesanan->nama_penyewa }} &middot; <a href="https://wa.me/{{ $pemesanan->wa }}" target="_blank" rel="noopener" class="text-rentra hover:underline">{{ $pemesanan->wa }}</a></p>
+                                    <p class="text-gray-600">{{ $pemesanan->nama_penyewa }} &middot; <a href="https://wa.me/{{ $pemesanan->wa }}" target="_blank" rel="noopener" class="inline-block py-1 text-rentra hover:underline">{{ $pemesanan->wa }}</a></p>
                                     <p class="text-xs text-gray-500">{{ $pemesanan->mulai->translatedFormat('d M Y H:i') }} - {{ $pemesanan->selesai->translatedFormat('d M Y H:i') }} WIB</p>
                                 </div>
                                 <div class="flex flex-wrap gap-2">
@@ -45,7 +45,7 @@
                                         <a href="{{ route('invoice.tampil', $pemesanan) }}" target="_blank" class="inline-flex items-center rounded-xl border border-rentra/30 text-rentra px-4 py-2 text-xs font-semibold hover:bg-teal-50 transition">Invoice {{ $pemesanan->nomor_invoice }}</a>
                                     @endif
                                     @if ($pemesanan->status === \App\Enums\StatusPemesanan::Terkonfirmasi)
-                                        <form method="POST" action="{{ route('pemesanan.serah-terima', $pemesanan) }}" class="flex items-center gap-2">
+                                        <form method="POST" action="{{ route('pemesanan.serah-terima', $pemesanan) }}" class="flex flex-wrap items-center gap-2">
                                             @csrf
                                             @foreach (['Unit lengkap', 'Baterai', 'Charger', 'Tas', 'Aksesoris'] as $item)
                                                 <label class="flex items-center gap-1 text-[11px] text-[var(--warna-teks-redup)]">
@@ -56,14 +56,14 @@
                                         </form>
                                     @endif
                                     @if (in_array($pemesanan->status, [\App\Enums\StatusPemesanan::SedangDisewa, \App\Enums\StatusPemesanan::Terlambat], true))
-                                        <form method="POST" action="{{ route('pemesanan.selesai', $pemesanan) }}" class="flex items-center gap-2">
+                                        <form method="POST" action="{{ route('pemesanan.selesai', $pemesanan) }}" class="flex flex-wrap items-center gap-2">
                                             @csrf
                                             @foreach (['Kembali lengkap', 'Baterai', 'Charger', 'Tas', 'Tidak ada kerusakan'] as $item)
                                                 <label class="flex items-center gap-1 text-[11px] text-[var(--warna-teks-redup)]">
                                                     <input type="checkbox" name="checklist[]" value="{{ $item }}" class="rounded"> {{ $item }}
                                                 </label>
                                             @endforeach
-                                            <button type="submit" class="inline-flex items-center rounded-xl bg-status-tersedia px-4 py-2 text-xs font-bold uppercase tracking-widest text-white hover:bg-green-700 transition">Unit kembali</button>
+                                            <button type="submit" class="inline-flex items-center rounded-xl bg-green-700 px-4 py-2 text-xs font-bold uppercase tracking-widest text-white hover:bg-green-800 transition">Unit kembali</button>
                                         </form>
                                     @endif
                                     @if ($pemesanan->status === \App\Enums\StatusPemesanan::Terkonfirmasi)
@@ -72,17 +72,17 @@
                                 </div>
 
                                 <div class="mt-3 pt-3 border-t border-[var(--warna-tepi)] flex flex-wrap items-end gap-2" x-data="{ buka: false }">
-                                    <button type="button" @click="buka = !buka" class="text-xs font-semibold text-rentra hover:underline" x-text="buka ? 'Tutup' : 'Ubah jadwal'">Ubah jadwal</button>
+                                    <button type="button" @click="buka = !buka" class="py-1.5 text-xs font-semibold text-rentra hover:underline" x-text="buka ? 'Tutup' : 'Ubah jadwal'">Ubah jadwal</button>
                                     @if ((float) $pemesanan->denda_nominal > 0)
                                         <form method="POST" action="{{ route('pemesanan.denda-lunas', $pemesanan) }}">
                                             @csrf
-                                            <button type="submit" class="text-xs font-semibold {{ $pemesanan->denda_lunas ? 'text-status-tersedia' : 'text-status-terlambat' }} hover:underline">Denda {{ $pemesanan->denda_lunas ? 'lunas' : 'belum lunas' }}</button>
+                                            <button type="submit" class="py-1.5 text-xs font-semibold {{ $pemesanan->denda_lunas ? 'text-green-700 dark:text-green-400' : 'text-status-terlambat' }} hover:underline">Denda {{ $pemesanan->denda_lunas ? 'lunas' : 'belum lunas' }}</button>
                                         </form>
                                     @endif
                                     @if ($pemesanan->status === \App\Enums\StatusPemesanan::Ditahan && $pemesanan->perpanjangan_hold < 3)
                                         <form method="POST" action="{{ route('pemesanan.perpanjang-hold', $pemesanan) }}">
                                             @csrf
-                                            <button type="submit" class="text-xs font-semibold text-status-ditahan hover:underline">Perpanjang hold ({{ $pemesanan->perpanjangan_hold }}/3)</button>
+                                            <button type="submit" class="py-1.5 text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline">Perpanjang hold ({{ $pemesanan->perpanjangan_hold }}/3)</button>
                                         </form>
                                     @endif
                                     <div x-show="buka" class="w-full flex flex-wrap items-end gap-2 mt-2">
@@ -112,7 +112,7 @@
                                 <div>
                                     <span class="font-semibold text-rentra-ink">{{ $pemesanan->unit->nama }}</span>
                                     <span class="text-gray-500"> &middot; {{ $pemesanan->nama_penyewa }}</span>
-                                    <span class="block text-xs text-gray-400">{{ $pemesanan->mulai->translatedFormat('d M Y') }} &middot; {{ $pemesanan->kode }}</span>
+                                    <span class="block text-xs text-gray-500">{{ $pemesanan->mulai->translatedFormat('d M Y') }} &middot; {{ $pemesanan->kode }}</span>
                                 </div>
                                 <span class="inline-flex items-center rounded-full px-2.5 py-1 text-[10px] font-bold uppercase text-white" style="background-color: {{ $pemesanan->status->warna() }}">{{ $pemesanan->status->label() }}</span>
                             </li>
@@ -123,6 +123,9 @@
         </div>
     </div>
 </x-app-layout>
+
+
+
 
 
 
