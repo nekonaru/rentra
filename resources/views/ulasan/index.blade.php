@@ -24,7 +24,7 @@
                                     <p class="mt-2 text-sm text-[var(--warna-teks-redup)]">{{ $item->komentar }}</p>
                                 </div>
                                 <div class="flex items-center gap-2">
-                                    <span class="lencana" style="background-color: {{ $item->status === 'tampil' ? '#16A34A' : '#F59E0B' }}20; color: {{ $item->status === 'tampil' ? '#16A34A' : '#F59E0B' }};">
+                                    <span class="lencana" style="background-color: {{ $item->status === 'tampil' ? '#15803D' : '#B45309' }}20; color: {{ $item->status === 'tampil' ? '#15803D' : '#B45309' }};">
                                         {{ $item->status === 'tampil' ? 'Ditampilkan' : 'Menunggu' }}
                                     </span>
                                     @if ($item->status === 'menunggu')

@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\PembersihGambar;
 use App\Support\NomorWa;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
 
 class PengaturanController extends Controller
 {
@@ -44,10 +46,27 @@ class PengaturanController extends Controller
         ]);
 
         if ($request->hasFile('logo')) {
+            $logo = $request->file('logo');
+            try {
+                $bersih = app(PembersihGambar::class)->bersihkan($logo->getRealPath(), (string) $logo->getMimeType());
+            } catch (\InvalidArgumentException $e) {
+                throw ValidationException::withMessages([
+                    'logo' => 'Logo tidak valid atau rusak. '.$e->getMessage(),
+                ]);
+            }
+
             if ($rental->logo_path) {
                 Storage::disk('public')->delete($rental->logo_path);
             }
-            $tervalidasi['logo_path'] = $request->file('logo')->store('logo-rental', 'public');
+
+            $ekstensi = match ((string) $logo->getMimeType()) {
+                'image/png' => 'png',
+                'image/webp' => 'webp',
+                default => 'jpg',
+            };
+            $namaLogo = 'logo-rental/'.uniqid('', true).'.'.$ekstensi;
+            Storage::disk('public')->put($namaLogo, $bersih);
+            $tervalidasi['logo_path'] = $namaLogo;
         }
 
         $rental->update($tervalidasi);

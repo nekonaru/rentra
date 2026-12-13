@@ -82,7 +82,7 @@
                                 </div>
 
                                 <div class="mt-3 pt-3 border-t border-[var(--warna-tepi)] flex flex-wrap items-end gap-2" x-data="{ buka: false }">
-                                    <button type="button" @click="buka = !buka" class="py-1.5 text-xs font-semibold text-rentra hover:underline" x-text="buka ? 'Tutup' : 'Ubah jadwal'">Ubah jadwal</button>
+                                    <button type="button" @click="buka = !buka" :aria-expanded="buka.toString()" aria-controls="panel-reschedule-{{ $pemesanan->id }}" class="py-1.5 text-xs font-semibold text-rentra hover:underline" x-text="buka ? 'Tutup' : 'Ubah jadwal'">Ubah jadwal</button>
                                     @if ((float) $pemesanan->denda_nominal > 0)
                                         <form method="POST" action="{{ route('pemesanan.denda-lunas', $pemesanan) }}">
                                             @csrf
@@ -95,7 +95,7 @@
                                             <button type="submit" class="py-1.5 text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline">Perpanjang hold ({{ $pemesanan->perpanjangan_hold }}/3)</button>
                                         </form>
                                     @endif
-                                    <div x-show="buka" class="w-full flex flex-wrap items-end gap-2 mt-2">
+                                    <div x-show="buka" id="panel-reschedule-{{ $pemesanan->id }}" :aria-hidden="(! buka).toString()" class="w-full flex flex-wrap items-end gap-2 mt-2">
                                         <form method="POST" action="{{ route('pemesanan.reschedule', $pemesanan) }}" class="flex flex-wrap items-end gap-2">
                                             @csrf
                                             @method('PATCH')

@@ -11,6 +11,8 @@
                 <div class="mt-4 rounded-xl bg-[var(--warna-utama-50)] border border-[var(--warna-tepi)] text-rentra text-sm font-medium px-4 py-3">{{ session('status') }}</div>
             @endif
 
+            <x-banner-error class="mt-4" />
+
             <form method="POST" action="{{ route('onboarding.unit.simpan') }}" enctype="multipart/form-data" class="mt-6 bg-[var(--warna-permukaan)] rounded-xl border border-[var(--warna-tepi)] shadow-sm p-6 space-y-5">
                 @csrf
                 @include('unit._form')

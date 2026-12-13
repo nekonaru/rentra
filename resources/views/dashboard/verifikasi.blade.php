@@ -17,6 +17,8 @@
                 <div class="rounded-xl bg-[var(--warna-utama-50)] border border-[var(--warna-tepi)] text-rentra text-sm font-medium px-4 py-3">{{ session('status') }}</div>
             @endif
 
+            <x-banner-error />
+
             <section class="bg-[var(--warna-permukaan)] rounded-xl border border-[var(--warna-tepi)] shadow-sm p-6">
                 <h3 class="font-semibold text-rentra-ink">Menunggu verifikasi ({{ $menunggu->count() }})</h3>
                 @if ($menunggu->isEmpty())

@@ -34,6 +34,7 @@
             @endisset
 
             <main id="konten-utama" class="flex-1 pb-20 sm:pb-0">
+                <h1 class="sr-only">Dashboard Rentra</h1>
                 {{ $slot }}
             </main>
 

@@ -17,6 +17,7 @@
     <body class="font-sans antialiased">
         <a href="#konten-utama" class="skip-link">Lewati ke konten</a>
         <div id="konten-utama" class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0">
+            <h1 class="sr-only">Masuk atau daftar Rentra</h1>
             <div class="mb-6">
                 <a href="/" aria-label="Rentra">
                     <span class="text-rentra"><x-logo variant="icon" class="w-20 h-20" /></span>

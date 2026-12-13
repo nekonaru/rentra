@@ -1,5 +1,22 @@
 # Catatan Rilis
 
+## v3.4.1 - Error form tampil dan foto aman
+
+### Perbaikan bug
+
+- **Error validasi tidak lagi hilang.** Form pengaturan, verifikasi DP, unit, dan onboarding kini menampilkan banner berisi semua pesan error. Sebelumnya kegagalan simpan terlihat seperti tidak terjadi apa-apa.
+- **Foto rusak ditolak dengan bersih.** Foto unit yang gagal dibersihkan kini ditolak dengan pesan jelas, bukan disimpan mentah. Pembuatan dan perubahan unit juga dibungkus transaksi dan foto lama hanya dihapus setelah foto baru bersih, sehingga tidak ada unit yatim atau foto hilang.
+- **Logo rental dibersihkan.** Logo kini melewati pembersihan EXIF yang sama seperti foto unit dan bukti DP sebelum tampil publik.
+
+### Peningkatan
+
+- **Komponen banner error bersama.** Satu komponen baru dipakai semua form pemilik.
+- **Anti kirim ganda.** Tombol submit form dinonaktifkan otomatis saat pengiriman dimulai.
+- **Aksesibilitas.** Toggle ubah jadwal memakai `aria-expanded` dan `aria-controls`, serta setiap layout kini memiliki satu `h1`.
+- **robots.txt.** Rute privat pemilik dan admin ditutup dari perayap mesin pencari.
+- **Kode mati dibuang.** Empat komponen lama yang tidak terpakai dihapus.
+- **Badge ulasan.** Warna status ulasan digelapkan agar kontrasnya lolos.
+
 ## v3.4.0 - Bahasa Indonesia penuh dan mode gelap benar
 
 ### Fitur baru

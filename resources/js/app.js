@@ -61,6 +61,15 @@ document.addEventListener('click', (event) => {
 });
 
 /* ============================================================
+   Cegah kirim ganda: tombol submit dinonaktifkan saat form dikirim.
+   ============================================================ */
+document.addEventListener('submit', (event) => {
+    event.target.querySelectorAll('button[type="submit"], input[type="submit"]').forEach((tombol) => {
+        tombol.disabled = true;
+    });
+});
+
+/* ============================================================
    Favorit & bandingkan unit (tersimpan di localStorage).
    ============================================================ */
 (function () {

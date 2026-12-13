@@ -16,6 +16,8 @@
         </div>
     @endif
 
+    <h1 class="sr-only">Status pemesanan {{ $pemesanan->kode }}</h1>
+
     <div class="kartu p-6">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--warna-tepi)] pb-4">
             <div>

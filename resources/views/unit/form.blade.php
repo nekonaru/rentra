@@ -10,6 +10,7 @@
                 @if ($unit)
                     @method('PUT')
                 @endif
+                <x-banner-error />
 
                 @include('unit._form')
 

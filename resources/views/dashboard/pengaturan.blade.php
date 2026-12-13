@@ -11,6 +11,8 @@
                 <div class="mt-4 rounded-xl bg-rentra-50 border border-rentra-100 text-rentra text-sm font-medium px-4 py-3">{{ session('status') }}</div>
             @endif
 
+            <x-banner-error class="mt-4" />
+
             <form method="POST" action="{{ route('pengaturan.perbarui') }}" enctype="multipart/form-data" class="mt-6 kartu p-6 space-y-5">
                 @csrf
                 @method('PUT')
