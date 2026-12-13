@@ -253,7 +253,12 @@ php artisan key:generate     # sebenarnya hanya sekali
 php artisan migrate --force
 ```
 
-Disarankan: aktifkan backup rutin (lihat `RESTORE.md`) dan saat email verifikasi diperlukan, ganti `MAIL_MAILER=log` dengan `MAIL_MAILER=smtp` dan atur kredensial SMTP provider kamu. Tanpa SMTP, pemilik tetap bisa masuk tetapi tidak menerima email verifikasi. Rentra tidak menggagalkan registrasi pemilik.
+Dua proses latar wajib berjalan di produksi:
+
+1. **Scheduler tiap menit**, agar hold kedaluwarsa, backup harian, dan pemangkasan job gagal berjalan. Di Linux tambahkan cron `* * * * * cd /path/ke/rentra && php artisan schedule:run >> /dev/null 2>&1`. Di Windows/XAMPP ikuti langkah Task Scheduler di bagian Instalasi.
+2. **Worker antrean persisten**, agar email bukti DP terkirim: `php artisan queue:work` sebagai daemon (systemd/Supervisor di Linux; terminal terpisah atau Task Scheduler di Windows). Jumlah job tertunda dan gagal bisa dipantau di Panel admin, menu **Kesehatan**.
+
+Backup harian otomatis sudah terjadwal lewat scheduler; prosedur restore lengkap ada di `RESTORE.md`. Untuk email sungguhan (reset kata sandi dan notifikasi bukti DP masuk), ganti `MAIL_MAILER=log` dengan `MAIL_MAILER=smtp` dan atur kredensial SMTP provider kamu. Tanpa SMTP, email hanya tercatat di log; pemilik tetap bisa bekerja penuh dari dashboard.
 
 Perhatikan bahwa `php artisan config:cache` mematikan fitur hot reload config. Saat butuh ubah `.env`, jalankan `php artisan config:clear` lalu `config:cache` lagi.
 

@@ -1,5 +1,12 @@
 # Catatan Rilis
 
+## v3.4.16 - Panduan operasi produksi diperbaiki
+
+### Peningkatan
+
+- **Panduan restore diperbarui.** `RESTORE.md` kini memimpin dengan perintah bawaan `rentra:backup`, menyertakan folder foto publik `storage/app/public` yang sebelumnya terlewat, dan menjelaskan restorasi dari berkas ZIP bukti.
+- **Produksi menyebut proses latar wajib.** Bagian Produksi di README kini mencantumkan scheduler per menit dan worker antrean persisten beserta cara memantaunya, dan meluruskan deskripsi email (reset kata sandi dan notifikasi bukti DP).
+
 ## v3.4.15 - Penjaga render email dan query dashboard
 
 ### Peningkatan
