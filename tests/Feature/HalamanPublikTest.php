@@ -79,6 +79,12 @@ class HalamanPublikTest extends TestCase
             ->assertSee('Pilih unit dulu untuk booking');
     }
 
+    public function test_layout_memuat_skrip_init_tema(): void
+    {
+        $this->get('/')->assertOk()->assertSee('tema-init.js', false);
+        $this->get('/login')->assertOk()->assertSee('tema-init.js', false);
+    }
+
     public function test_beranda_menawarkan_tautan_demo(): void
     {
         $this->get('/')

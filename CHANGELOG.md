@@ -1,5 +1,11 @@
 # Catatan Rilis
 
+## v3.4.14 - Anti kilatan tema terang
+
+### Perbaikan bug
+
+- **Tidak ada lagi kilatan terang untuk pengguna mode gelap.** Inisialisasi tema kini berjalan dari skrip kecil sinkron di `<head>` (`tema-init.js`) sebelum render pertama, bukan menunggu bundle utama yang ter-defer. Skrip ini juga mengikuti perubahan skema warna sistem secara langsung bila pengguna belum pernah memilih tema.
+
 ## v3.4.13 - Meta unit spesifik dan ICS aman
 
 ### Perbaikan bug
