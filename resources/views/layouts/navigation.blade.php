@@ -4,8 +4,8 @@
             <div class="flex">
                 <div class="shrink-0 flex items-center text-rentra">
                     <a href="{{ route('dashboard') }}" aria-label="Rentra">
-                        <x-logo variant="icon" class="sm:hidden" />
-                        <x-logo variant="full" class="hidden sm:inline-flex" />
+                        <x-logo variant="icon" class="h-7 w-7 sm:hidden" />
+                        <x-logo variant="full" class="hidden sm:inline-flex items-center gap-2" />
                     </a>
                 </div>
 

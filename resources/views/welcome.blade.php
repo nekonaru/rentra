@@ -45,6 +45,7 @@
                         <a href="{{ route('login') }}" class="w-full sm:w-auto inline-flex items-center justify-center rounded-xl bg-rentra px-6 py-3 text-base font-semibold text-white hover:bg-teal-800 transition">Masuk</a>
                     @endauth
                 </div>
+                <p class="mt-4 text-sm"><a href="{{ url('/demo-kamera') }}" class="inline-block py-1 font-semibold text-rentra hover:underline">Lihat demo toko kamera</a></p>
             </section>
 
             <!-- Fitur -->

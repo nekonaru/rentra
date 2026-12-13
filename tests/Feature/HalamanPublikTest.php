@@ -77,6 +77,14 @@ class HalamanPublikTest extends TestCase
             ->assertSee('Pilih unit dulu untuk booking');
     }
 
+    public function test_beranda_menawarkan_tautan_demo(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Lihat demo toko kamera')
+            ->assertSee('/demo-kamera', false);
+    }
+
     public function test_halaman_unit_nonaktif_mengembalikan_404(): void
     {
         $rental = Rental::factory()->for(User::factory())->create(['slug' => 'kamera-kita']);

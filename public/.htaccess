@@ -1,3 +1,11 @@
+# Tolak akses langsung ke file sensitif bila dokumen root menunjuk folder proyek.
+<FilesMatch "^(\.env.*|\.git.*|.*\.(log|sql|sqlite|bak))$">
+    Require all denied
+</FilesMatch>
+<FilesMatch "^(composer\.(json|lock)|artisan|phpunit\.xml.*)$">
+    Require all denied
+</FilesMatch>
+
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes

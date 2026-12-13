@@ -1,5 +1,17 @@
 # Catatan Rilis
 
+## v3.4.7 - Logo navigasi benar dan screenshot README
+
+### Perbaikan bug
+
+- **Logo navigasi pemilik diperbaiki.** Kelas ukuran bawaan komponen logo tertimpa kelas responsif pemanggil sehingga logo ikon membesar tak terkendali di halaman pemilik dan varian penuh selalu terlihat. Komponen kini menerapkan kelas pemanggil dengan benar.
+
+### Peningkatan
+
+- **Seksi Screenshot di README.** Empat screenshot asli tampilan HP (halaman publik, detail unit, dashboard, daftar pemesanan) dari data demo, ditempatkan sesuai struktur dokumentasi.
+- **Tautan demo di beranda.** Beranda kini menawarkan tautan "Lihat demo toko kamera" untuk pengunjung yang ingin mencoba.
+- **Hardening Apache.** `public/.htaccess` menolak akses langsung ke file `.env`, `.git`, log, SQL, dan artefak Composer bila root dokumen menunjuk folder proyek.
+
 ## v3.4.6 - Invoice anti balapan dan log berputar
 
 ### Perbaikan bug

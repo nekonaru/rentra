@@ -24,6 +24,7 @@
 ## Daftar Isi
 
 - [Tentang](#tentang)
+- [Screenshot](#screenshot)
 - [Fitur](#fitur)
 - [Kebutuhan](#kebutuhan)
 - [Instalasi](#instalasi)
@@ -47,6 +48,20 @@
 **Rentra** memberi usaha rental kecil dan menengah (kamera, lensa, dan peralatan lain) satu link publik berisi ketersediaan unit, kalkulator harga langsung, dan alur pemesanan dengan upload bukti DP. Pemilik punya dashboard untuk mengelola unit, pemesanan, dan verifikasi pembayaran, menggantikan chat "masih ready?" setiap hari.
 
 > _"Satu link, tidak ada lagi chat 'masih ready?'."_
+
+---
+
+## Screenshot
+
+Empat tampilan Rentra di HP dari data demo:
+
+![Halaman publik rental: daftar unit dengan tarif dan tombol cek jadwal](assets/screenshots/publik-home.png)
+
+![Detail unit: tarif, tombol bagikan, dan kalender ketersediaan](assets/screenshots/publik-unit.png)
+
+![Dashboard pemilik: ringkasan unit, verifikasi, dan keterlambatan](assets/screenshots/dashboard.png)
+
+![Daftar pemesanan: pencarian, checklist serah terima, dan ubah jadwal](assets/screenshots/pemesanan.png)
 
 ---
 
@@ -333,7 +348,7 @@ rentra/
 ## Pengujian
 
 ```bash
-php artisan test                  # seluruh 151 test (feature dan unit, SQLite in-memory)
+php artisan test                  # seluruh 152 test (feature dan unit, SQLite in-memory)
 php artisan test --filter=KeamananTest   # 10 test keamanan khusus
 vendor/bin/pint --test            # cek gaya kode
 npm run build                     # build frontend tanpa error
