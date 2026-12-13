@@ -1,5 +1,12 @@
 # Catatan Rilis
 
+## v3.4.11 - Kata sandi seeder bisa diganti
+
+### Peningkatan keamanan
+
+- **Kata sandi akun seeder dapat dikonfigurasi.** Akun demo dan admin yang dibuat `db:seed` kini membaca `DEMO_PASSWORD` dan `ADMIN_SEED_PASSWORD` dari `.env`, dengan peringatan produksi di README untuk menggantinya. Default lama tetap berlaku untuk demo lokal.
+- **`.env.example` dilengkapi.** `LOG_DAILY_DAYS`, `SESSION_SECURE_COOKIE`, dan kedua kunci kata sandi seeder kini terdokumentasi; audit pemakaian env memastikan tidak ada kunci relevan yang tertinggal.
+
 ## v3.4.10 - Foto unit WebP hemat bandwidth
 
 ### Peningkatan

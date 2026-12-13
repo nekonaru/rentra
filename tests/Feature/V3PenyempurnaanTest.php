@@ -15,6 +15,7 @@ use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
@@ -329,6 +330,24 @@ class V3PenyempurnaanTest extends TestCase
         Storage::disk('public')->assertExists($kamera->jalur_foto);
         Storage::disk('public')->assertExists('unit/thumb-'.basename($kamera->jalur_foto));
         $this->assertSame(3, Unit::where('rental_id', $kamera->rental_id)->whereNotNull('jalur_foto')->count());
+    }
+
+    public function test_seeder_menghormati_kata_sandi_akun_demo_dari_env(): void
+    {
+        $_ENV['DEMO_PASSWORD'] = 'rahasia-demo-123';
+        $_SERVER['DEMO_PASSWORD'] = 'rahasia-demo-123';
+        putenv('DEMO_PASSWORD=rahasia-demo-123');
+
+        try {
+            $this->seed(DatabaseSeeder::class);
+            $this->assertTrue(Auth::attempt([
+                'email' => 'demo@rentra.test',
+                'password' => 'rahasia-demo-123',
+            ]));
+        } finally {
+            unset($_ENV['DEMO_PASSWORD'], $_SERVER['DEMO_PASSWORD']);
+            putenv('DEMO_PASSWORD');
+        }
     }
 
     public function test_badge_jumlah_verifikasi_tampil_di_navigasi(): void

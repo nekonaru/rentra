@@ -238,6 +238,9 @@ APP_URL=https://domain-kamu.com
 SESSION_SECURE_COOKIE=true
 ```
 
+> [!WARNING]
+> Perintah `php artisan db:seed` membuat akun demo `demo@rentra.test` dan admin `admin@rentra.test`. Atur `DEMO_PASSWORD` dan `ADMIN_SEED_PASSWORD` di `.env` produksi dengan nilai acak yang kuat sebelum menjalankan seeder, atau nonaktifkan kedua akun itu setelah instalasi.
+
 Lalu:
 
 ```bash
@@ -348,7 +351,7 @@ rentra/
 ## Pengujian
 
 ```bash
-php artisan test                  # seluruh 154 test (feature dan unit, SQLite in-memory)
+php artisan test                  # seluruh 155 test (feature dan unit, SQLite in-memory)
 php artisan test --filter=KeamananTest   # 10 test keamanan khusus
 vendor/bin/pint --test            # cek gaya kode
 npm run build                     # build frontend tanpa error

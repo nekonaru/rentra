@@ -20,12 +20,12 @@ class DatabaseSeeder extends Seeder
     {
         User::updateOrCreate(
             ['email' => 'admin@rentra.test'],
-            ['name' => 'Admin Rentra', 'role' => 'admin', 'password' => Hash::make('password')],
+            ['name' => 'Admin Rentra', 'role' => 'admin', 'password' => Hash::make((string) env('ADMIN_SEED_PASSWORD', 'password'))],
         );
 
         $user = User::updateOrCreate(
             ['email' => 'demo@rentra.test'],
-            ['name' => 'Demo Pemilik', 'role' => 'pemilik', 'password' => Hash::make('password')],
+            ['name' => 'Demo Pemilik', 'role' => 'pemilik', 'password' => Hash::make((string) env('DEMO_PASSWORD', 'password'))],
         );
 
         $rental = Rental::updateOrCreate(
