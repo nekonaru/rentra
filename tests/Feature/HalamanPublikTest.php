@@ -46,6 +46,36 @@ class HalamanPublikTest extends TestCase
             ->assertSee('unit/og.jpg');
     }
 
+    public function test_halaman_unit_menampilkan_unit_lain_satu_rental(): void
+    {
+        $rental = Rental::factory()->for(User::factory())->create(['slug' => 'kamera-lain']);
+        $unitA = Unit::factory()->for($rental)->create(['nama' => 'Sony Utama']);
+        $unitB = Unit::factory()->for($rental)->create(['nama' => 'Lensa Cadangan']);
+        AturanTarif::factory()->for($unitA)->create();
+        AturanTarif::factory()->for($unitB)->create();
+
+        $this->get("/kamera-lain/{$unitA->id}")
+            ->assertOk()
+            ->assertSee('Unit lain di rental ini')
+            ->assertSee('Lensa Cadangan')
+            ->assertSee('/kamera-lain/'.$unitB->id, false);
+    }
+
+    public function test_tombol_pesan_navigasi_mengarah_ke_form_di_halaman_unit(): void
+    {
+        $rental = Rental::factory()->for(User::factory())->create(['slug' => 'kamera-nav']);
+        $unit = Unit::factory()->for($rental)->create(['nama' => 'Sony Nav']);
+        AturanTarif::factory()->for($unit)->create();
+
+        $this->get("/kamera-nav/{$unit->id}")
+            ->assertOk()
+            ->assertSee('href="#form-pemesanan"', false);
+
+        $this->get('/kamera-nav')
+            ->assertOk()
+            ->assertSee('Pilih unit dulu untuk booking');
+    }
+
     public function test_halaman_unit_nonaktif_mengembalikan_404(): void
     {
         $rental = Rental::factory()->for(User::factory())->create(['slug' => 'kamera-kita']);

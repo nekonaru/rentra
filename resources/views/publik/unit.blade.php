@@ -101,6 +101,11 @@
                 <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 2.1.55 4.14 1.6 5.95L2.05 22l4.34-1.13a9.87 9.87 0 0 0 5.65 1.8h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-2.48.65.66-2.42-.2-.31a8.17 8.17 0 0 1-1.26-4.37c0-4.53 3.69-8.22 8.24-8.22a8.2 8.2 0 0 1 5.82 2.41 8.18 8.18 0 0 1 2.4 5.83c0 4.53-3.7 8.22-8.16 8.22Z"/></svg>
                 Tanya pemilik via WhatsApp
             </a>
+
+            <button type="button" x-data="{}" @click="bagikanUnit(@js($unit->nama))" class="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--warna-tepi)] px-5 py-3 text-sm font-semibold text-rentra-ink hover:bg-[var(--warna-latar)] transition">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+                Bagikan unit ini
+            </button>
         </div>
 
         <!-- Kalender + kalkulator + pemesanan -->
@@ -243,7 +248,7 @@
             </section>
 
             <!-- Form pemesanan -->
-            <form method="POST" action="{{ route('publik.pemesanan.simpan', [$rental->slug, $unit->id]) }}" class="bg-[var(--warna-permukaan)] rounded-xl border border-[var(--warna-tepi)] shadow-sm p-5">
+            <form method="POST" action="{{ route('publik.pemesanan.simpan', [$rental->slug, $unit->id]) }}" id="form-pemesanan" class="bg-[var(--warna-permukaan)] rounded-xl border border-[var(--warna-tepi)] shadow-sm p-5 scroll-mt-24">
                 @csrf
                 <h2 class="font-semibold text-rentra-ink">Pesan unit ini</h2>
                 <p class="mt-0.5 text-xs text-[var(--warna-teks-redup)]">Pilih jadwal di atas, lalu isi data kamu. Unit ditahan {{ $rental->durasi_tahan_menit }} menit sampai DP masuk.</p>
@@ -272,6 +277,29 @@
             </form>
         </div>
     </div>
+
+    @if ($unitLain->isNotEmpty())
+        <section class="mt-10">
+            <h2 class="font-bold text-rentra-ink">Unit lain di rental ini</h2>
+            <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                @foreach ($unitLain as $lain)
+                    <a href="{{ route('publik.unit', [$rental->slug, $lain->id]) }}" class="kartu group overflow-hidden flex">
+                        @if ($lain->jalur_foto)
+                            <img src="{{ Storage::disk('public')->url($lain->jalur_foto) }}" alt="Foto {{ $lain->nama }}" class="h-full w-24 shrink-0 object-cover" loading="lazy" width="96" height="96">
+                        @else
+                            <span class="flex h-auto w-24 shrink-0 items-center justify-center bg-[var(--warna-latar)] text-rentra/40" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-6H4l2-6ZM4 8v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M9 12h6"/></svg>
+                            </span>
+                        @endif
+                        <span class="min-w-0 p-4">
+                            <span class="block font-semibold text-rentra-ink leading-snug group-hover:text-rentra">{{ $lain->nama }}</span>
+                            <span class="mt-1 block text-sm font-bold text-rentra-ink">Rp {{ number_format((float) ($lain->aturanTarif->tarif_per_hari ?? 0), 0, ',', '.') }}<span class="font-normal text-[var(--warna-teks-redup)]">/hari</span></span>
+                        </span>
+                    </a>
+                @endforeach
+            </div>
+        </section>
+    @endif
 </x-layouts.publik>
 
 

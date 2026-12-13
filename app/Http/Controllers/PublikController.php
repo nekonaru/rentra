@@ -50,6 +50,14 @@ class PublikController extends Controller
         $ulasan = $unitModel->ulasan()->latest()->take(5)->get();
         $ratingRata = (float) ($unitModel->ulasan()->avg('rating') ?? 0);
 
+        $unitLain = $rental->unit()
+            ->where('aktif', true)
+            ->whereKeyNot($unitModel->id)
+            ->with('aturanTarif')
+            ->orderBy('nama')
+            ->take(4)
+            ->get();
+
         return view('publik.unit', [
             'rental' => $rental,
             'unit' => $unitModel,
@@ -58,6 +66,7 @@ class PublikController extends Controller
             'ringkasan' => $ringkasan,
             'ulasan' => $ulasan,
             'ratingRata' => $ratingRata,
+            'unitLain' => $unitLain,
         ]);
     }
 

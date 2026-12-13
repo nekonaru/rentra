@@ -131,6 +131,28 @@ document.addEventListener('submit', (event) => {
 })();
 
 /* ============================================================
+   Bagikan unit lewat Web Share API, fallback salin tautan.
+   ============================================================ */
+window.bagikanUnit = function (namaUnit) {
+    const data = {
+        title: `${namaUnit} - Rentra`,
+        text: `Cek ketersediaan ${namaUnit} di Rentra`,
+        url: window.location.href,
+    };
+
+    if (navigator.share) {
+        navigator.share(data).catch(() => {});
+        return;
+    }
+
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(data.url)
+            .then(() => window.toast('Tautan disalin', 'sukses'))
+            .catch(() => window.toast('Gagal menyalin tautan', 'gagal'));
+    }
+};
+
+/* ============================================================
    PWA: daftarkan service worker.
    ============================================================ */
 if ('serviceWorker' in navigator) {

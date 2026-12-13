@@ -1,5 +1,17 @@
 # Catatan Rilis
 
+## v3.4.3 - Navigasi publik lebih cerdas
+
+### Perbaikan bug
+
+- **Tombol Pesan kini berfungsi di halaman unit.** Dulu tombol Pesan di navigasi bawah selalu menampilkan toast "Pilih unit dulu" meski pengunjung sudah berada di halaman unit. Kini tombol itu menggulir langsung ke formulir pemesanan.
+
+### Fitur baru
+
+- **Unit lain di rental yang sama.** Halaman detail unit kini menampilkan unit aktif lain dari rental yang sama untuk memudahkan perbandingan.
+- **Tombol bagikan.** Pengunjung bisa membagikan unit lewat menu bagikan bawaan HP, atau tautan disalin otomatis bila tidak tersedia.
+- **Ikon PWA lengkap.** Manifest kini memiliki ikon PNG 192 dan 512 (maskable) yang dirender dari logo SVG, dan `favicon.ico` yang sebelumnya kosong kini valid.
+
 ## v3.4.2 - Backup terpangkas dan foto lebih ringan
 
 ### Fitur baru
