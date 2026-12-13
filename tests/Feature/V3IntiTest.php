@@ -26,6 +26,9 @@ class V3IntiTest extends TestCase
             'rental_id' => $rental->id,
             'status' => StatusPemesanan::Ditahan,
             'tahan_sampai' => now()->addMinutes(10),
+            // Tanggal jauh dan deterministik supaya test blok/reschedule tidak flaky terhadap tanggal acak factory.
+            'mulai' => now()->addDays(90)->setTime(9, 0),
+            'selesai' => now()->addDays(92)->setTime(9, 0),
         ]);
     }
 
