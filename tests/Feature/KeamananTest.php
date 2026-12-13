@@ -45,6 +45,16 @@ class KeamananTest extends TestCase
         $this->assertStringContainsString("object-src 'none'", (string) $response->headers->get('Content-Security-Policy'));
     }
 
+    public function test_csp_mengizinkan_origin_app_url_untuk_gambar(): void
+    {
+        config(['app.url' => 'http://localhost:8000']);
+
+        $response = $this->get('/');
+
+        $this->assertStringContainsString('img-src', (string) $response->headers->get('Content-Security-Policy'));
+        $this->assertStringContainsString('http://localhost:8000', (string) $response->headers->get('Content-Security-Policy'));
+    }
+
     public function test_post_dari_asal_asing_ditolak(): void
     {
         $rental = Rental::factory()->for(User::factory())->create(['slug' => 'kamera-kita']);

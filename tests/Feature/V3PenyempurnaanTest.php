@@ -11,6 +11,7 @@ use App\Models\User;
 use App\Services\LayananInvoice;
 use App\Services\PengelolaUnit;
 use App\Support\NomorWa;
+use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Artisan;
@@ -313,6 +314,19 @@ class V3PenyempurnaanTest extends TestCase
         $nomor = app(LayananInvoice::class)->hasilkan($target);
 
         $this->assertSame('INV/'.now()->format('Y').'/10001', $nomor);
+    }
+
+    public function test_seeder_demo_membuat_foto_unit_dan_thumbnail(): void
+    {
+        Storage::fake('public');
+
+        $this->seed(DatabaseSeeder::class);
+
+        $kamera = Unit::where('nama', 'Sony A7 III Kit 28-70mm')->firstOrFail();
+        $this->assertNotNull($kamera->jalur_foto);
+        Storage::disk('public')->assertExists($kamera->jalur_foto);
+        Storage::disk('public')->assertExists('unit/thumb-'.basename($kamera->jalur_foto));
+        $this->assertSame(3, Unit::where('rental_id', $kamera->rental_id)->whereNotNull('jalur_foto')->count());
     }
 
     public function test_badge_jumlah_verifikasi_tampil_di_navigasi(): void

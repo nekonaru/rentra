@@ -8,8 +8,11 @@ use App\Models\Pemesanan;
 use App\Models\Rental;
 use App\Models\Unit;
 use App\Models\User;
+use App\Services\PembersihGambar;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
@@ -58,6 +61,11 @@ class DatabaseSeeder extends Seeder
                     'toleransi_menit' => 15,
                 ],
             );
+
+            $jalurFoto = $this->buatFotoDemo($data['nama'], $data['kategori']);
+            if ($jalurFoto !== null) {
+                $model->update(['jalur_foto' => $jalurFoto]);
+            }
         }
 
         $kamera = $rental->unit()->where('nama', 'Sony A7 III Kit 28-70mm')->firstOrFail();
@@ -95,5 +103,76 @@ class DatabaseSeeder extends Seeder
                 'tahan_sampai' => null,
             ],
         );
+    }
+
+    /**
+     * Buat foto demo sederhana dengan GD: gradasi warna per kategori,
+     * lingkaran lensa di tengah, dan nama unit. Mengembalikan jalur relatif
+     * pada disk public, atau null bila GD tidak tersedia.
+     */
+    private function buatFotoDemo(string $nama, string $kategori): ?string
+    {
+        if (! function_exists('imagecreatetruecolor')) {
+            return null;
+        }
+
+        $palet = match ($kategori) {
+            'Lensa' => [[146, 64, 14], [217, 119, 6]],
+            'Drone' => [[30, 41, 59], [71, 85, 105]],
+            default => [[15, 118, 110], [45, 212, 191]],
+        };
+
+        $lebar = 800;
+        $tinggi = 500;
+        $img = imagecreatetruecolor($lebar, $tinggi);
+        if ($img === false) {
+            return null;
+        }
+
+        for ($y = 0; $y < $tinggi; $y++) {
+            $rasio = $y / $tinggi;
+            $warna = imagecolorallocate($img,
+                (int) round($palet[0][0] + ($palet[1][0] - $palet[0][0]) * $rasio),
+                (int) round($palet[0][1] + ($palet[1][1] - $palet[0][1]) * $rasio),
+                (int) round($palet[0][2] + ($palet[1][2] - $palet[0][2]) * $rasio),
+            );
+            imageline($img, 0, $y, $lebar, $y, $warna);
+        }
+
+        $putih = imagecolorallocate($img, 255, 255, 255);
+        $redup = imagecolorallocatealpha($img, 255, 255, 255, 60);
+        imagefilledellipse($img, (int) ($lebar / 2), (int) ($tinggi / 2) - 30, 220, 220, $putih);
+        imagefilledellipse($img, (int) ($lebar / 2), (int) ($tinggi / 2) - 30, 150, 150, imagecolorallocate($img, $palet[0][0], $palet[0][1], $palet[0][2]));
+        imagefilledellipse($img, (int) ($lebar / 2), (int) ($tinggi / 2) - 30, 60, 60, $redup);
+
+        $teksNama = Str::upper($nama);
+        $lebarTeks = imagefontwidth(5) * strlen($teksNama);
+        imagestring($img, 5, (int) (($lebar - $lebarTeks) / 2), (int) ($tinggi / 2) + 110, $teksNama, $putih);
+        $teksKategori = Str::upper($kategori);
+        $lebarKat = imagefontwidth(4) * strlen($teksKategori);
+        imagestring($img, 4, (int) (($lebar - $lebarKat) / 2), (int) ($tinggi / 2) + 145, $teksKategori, $putih);
+
+        ob_start();
+        imagepng($img, null, 6);
+        $bytes = (string) ob_get_clean();
+        imagedestroy($img);
+
+        $jalur = 'unit/demo-'.Str::slug($nama).'.png';
+        Storage::disk('public')->put($jalur, $bytes);
+
+        $tmp = tempnam(sys_get_temp_dir(), 'demo-foto-');
+        if ($tmp !== false) {
+            file_put_contents($tmp, $bytes);
+            try {
+                $thumb = app(PembersihGambar::class)->bersihkan($tmp, 'image/png', 400);
+                Storage::disk('public')->put('unit/thumb-'.basename($jalur), $thumb);
+            } catch (\InvalidArgumentException) {
+                // Thumbnail opsional; tampilan memakai foto asli.
+            } finally {
+                @unlink($tmp);
+            }
+        }
+
+        return $jalur;
     }
 }

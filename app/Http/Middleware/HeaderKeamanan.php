@@ -18,11 +18,19 @@ class HeaderKeamanan
 
         $isProduction = app()->environment('production');
 
+        // URL storage dibangun dari APP_URL; bila host akses berbeda (alias/IP),
+        // origin APP_URL tetap diizinkan khusus untuk gambar.
+        $originApp = '';
+        $appUrl = parse_url((string) config('app.url'));
+        if (! empty($appUrl['scheme']) && ! empty($appUrl['host'])) {
+            $originApp = ' '.$appUrl['scheme'].'://'.$appUrl['host'].(isset($appUrl['port']) ? ':'.$appUrl['port'] : '');
+        }
+
         $csp = "default-src 'self'; "
             ."script-src 'self' 'unsafe-eval'; " // Alpine.js mengevaluasi ekspresi x-bind/x-on
             ."style-src 'self' 'unsafe-inline' https://fonts.bunny.net; " // style atribut dipakai untuk badge status
             ."font-src 'self' https://fonts.bunny.net; "
-            ."img-src 'self' data: blob:; "
+            ."img-src 'self' data: blob:{$originApp}; "
             ."connect-src 'self'; "
             ."object-src 'none'; "
             ."base-uri 'self'; "

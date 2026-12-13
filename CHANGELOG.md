@@ -1,5 +1,16 @@
 # Catatan Rilis
 
+## v3.4.8 - Foto demo dan origin gambar CSP
+
+### Perbaikan bug
+
+- **Foto tidak lagi diblokir CSP bila host akses berbeda dari APP_URL.** URL storage dibangun dari `APP_URL`; bila aplikasi dibuka lewat alias atau IP lain, CSP `img-src 'self'` sebelumnya memblokir semua foto. Origin `APP_URL` kini diizinkan khusus untuk gambar.
+
+### Peningkatan
+
+- **Unit demo kini punya foto.** Seeder menghasilkan gambar gradasi berlabel nama unit (plus thumbnail 400px) untuk tiga unit demo, sehingga halaman publik contoh langsung terlihat seperti rental sungguhan. Screenshot README diperbarui dari tampilan ini.
+- **Jaminan kualitas.** 154 test lulus, termasuk test origin CSP gambar dan pembuatan foto oleh seeder.
+
 ## v3.4.7 - Logo navigasi benar dan screenshot README
 
 ### Perbaikan bug
