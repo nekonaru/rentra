@@ -87,6 +87,18 @@ class HalamanPublikTest extends TestCase
             ->assertSee('/demo-kamera', false);
     }
 
+    public function test_meta_description_halaman_unit_spesifik(): void
+    {
+        $rental = Rental::factory()->for(User::factory())->create(['slug' => 'meta-unit', 'nama' => 'Rental Meta']);
+        $unit = Unit::factory()->for($rental)->create(['nama' => 'Sony Meta']);
+        AturanTarif::factory()->for($unit)->create(['tarif_per_hari' => 250000]);
+
+        $this->get("/meta-unit/{$unit->id}")
+            ->assertOk()
+            ->assertSee('Sewa Sony Meta di Rental Meta', false)
+            ->assertSee('tarif mulai Rp 250.000 per hari', false);
+    }
+
     public function test_halaman_unit_nonaktif_mengembalikan_404(): void
     {
         $rental = Rental::factory()->for(User::factory())->create(['slug' => 'kamera-kita']);

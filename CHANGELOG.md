@@ -1,5 +1,15 @@
 # Catatan Rilis
 
+## v3.4.13 - Meta unit spesifik dan ICS aman
+
+### Perbaikan bug
+
+- **Kalender ICS meng-escape teks.** Nama unit yang mengandung koma atau titik koma kini di-escape sesuai RFC 5545 sehingga acara kalender tidak rusak saat diimpor.
+
+### Peningkatan
+
+- **Meta description per halaman unit.** Halaman detail unit kini mengirim deskripsi sendiri berisi nama unit, nama rental, dan tarif mulai, pada meta description maupun Open Graph. Halaman lain tetap memakai deskripsi generik rental.
+
 ## v3.4.12 - Cache aset dan autocomplete form
 
 ### Peningkatan

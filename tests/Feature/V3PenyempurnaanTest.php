@@ -350,6 +350,20 @@ class V3PenyempurnaanTest extends TestCase
         }
     }
 
+    public function test_kalender_ics_mengescape_koma_dan_titik_koma(): void
+    {
+        $rental = Rental::factory()->for(User::factory())->create(['slug' => 'ics-aman']);
+        $unit = Unit::factory()->for($rental)->create(['nama' => 'Kamera, Lensa; Pro']);
+        Pemesanan::factory()->for($unit)->create([
+            'rental_id' => $rental->id,
+            'kode' => 'KODEICS123',
+        ]);
+
+        $response = $this->get('/pemesanan/KODEICS123/kalender')->assertOk();
+
+        $this->assertStringContainsString('Kamera\\, Lensa\\; Pro', $response->getContent());
+    }
+
     public function test_badge_jumlah_verifikasi_tampil_di_navigasi(): void
     {
         $pemilik = User::factory()->create();

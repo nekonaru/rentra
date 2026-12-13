@@ -8,10 +8,11 @@
         <meta name="rentra-auth" content="{{ auth()->check() ? '1' : '0' }}">
 
         <title>{{ isset($title) ? $title . ' - ' : '' }}{{ $rental->nama ?? config('app.name') }}</title>
-        <meta name="description" content="Cek ketersediaan unit, kalkulator harga, dan Pemesanan langsung di {{ $rental->nama ?? 'Rentra' }}.">
+        @php($deskripsiHalaman = $description ?? 'Cek ketersediaan unit, kalkulator harga, dan Pemesanan langsung di '.($rental->nama ?? 'Rentra').'.')
+        <meta name="description" content="{{ $deskripsiHalaman }}">
         <meta property="og:type" content="website">
         <meta property="og:title" content="{{ isset($title) ? $title . ' - ' : '' }}{{ $rental->nama ?? config('app.name') }}">
-        <meta property="og:description" content="Cek ketersediaan unit, kalkulator harga, dan Pemesanan langsung di {{ $rental->nama ?? 'Rentra' }}.">
+        <meta property="og:description" content="{{ $deskripsiHalaman }}">
         <meta property="og:url" content="{{ url()->current() }}">
         <link rel="canonical" href="{{ url()->current() }}">
         @php($gambarOg = $ogImage ?? (isset($rental) && $rental->logo_path ? Storage::disk('public')->url($rental->logo_path) : null))

@@ -1,4 +1,4 @@
-<x-layouts.publik :rental="$rental" :title="$unit->nama" :ogImage="$unit->jalur_foto ? Storage::disk('public')->url($unit->jalur_foto) : ($rental->logo_path ? Storage::disk('public')->url($rental->logo_path) : null)">
+<x-layouts.publik :rental="$rental" :title="$unit->nama" :description="'Sewa '.$unit->nama.' di '.$rental->nama.', tarif mulai Rp '.number_format((float) ($aturanTarif->tarif_per_hari ?? 0), 0, ',', '.').' per hari. Cek ketersediaan dan pesan online.'" :ogImage="$unit->jalur_foto ? Storage::disk('public')->url($unit->jalur_foto) : ($rental->logo_path ? Storage::disk('public')->url($rental->logo_path) : null)">
     <a href="{{ route('publik.tampil', $rental->slug) }}" class="inline-block py-2 text-xs font-semibold text-rentra hover:underline">&larr; Kembali ke daftar unit</a>
 
     @if ($errors->any())

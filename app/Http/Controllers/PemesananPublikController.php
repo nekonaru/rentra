@@ -134,6 +134,7 @@ class PemesananPublikController extends Controller
         $pemesanan = Pemesanan::where('kode', $kode)->with('unit')->firstOrFail();
 
         $format = fn (Carbon $c) => $c->utc()->format('Ymd\THis\Z');
+        $esc = fn (string $s) => str_replace(['\\', ',', ';', "\n"], ['\\\\', '\\,', '\\;', '\\n'], $s);
         $isi = implode("\r\n", [
             'BEGIN:VCALENDAR',
             'VERSION:2.0',
@@ -143,8 +144,8 @@ class PemesananPublikController extends Controller
             'DTSTAMP:'.$format(now()),
             'DTSTART:'.$format($pemesanan->mulai),
             'DTEND:'.$format($pemesanan->selesai),
-            'SUMMARY:Sewa '.$pemesanan->unit->nama,
-            'DESCRIPTION:Kode pemesanan '.$pemesanan->kode,
+            'SUMMARY:'.$esc('Sewa '.$pemesanan->unit->nama),
+            'DESCRIPTION:'.$esc('Kode pemesanan '.$pemesanan->kode),
             'END:VEVENT',
             'END:VCALENDAR',
         ]);
