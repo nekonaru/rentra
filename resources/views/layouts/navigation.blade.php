@@ -54,7 +54,7 @@
                         <x-dropdown-link :href="route('profile.edit')">{{ __('Profil') }}</x-dropdown-link>
                         @if (auth()->user()->rental)
                             <x-dropdown-link :href="route('pengaturan.edit')">{{ __('Pengaturan rental') }}</x-dropdown-link>
-                            <x-dropdown-link :href="url('/' . auth()->user()->rental->slug)" target="_blank">{{ __('Lihat halaman publik') }}</x-dropdown-link>
+                            <x-dropdown-link :href="url('/' . auth()->user()->rental->slug)" target="_blank" rel="noopener">{{ __('Lihat halaman publik') }}</x-dropdown-link>
                         @endif
                         @if (auth()->user()->isAdmin())
                             <x-dropdown-link :href="route('admin.index')">{{ __('Panel admin') }}</x-dropdown-link>

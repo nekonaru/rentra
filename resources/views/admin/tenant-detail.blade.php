@@ -46,7 +46,7 @@
     @endif
 
     <div class="mt-6 flex flex-wrap gap-3">
-        <a href="{{ route('publik.tampil', $rental->slug) }}" target="_blank" class="inline-flex items-center rounded-xl border border-teal-400/40 text-teal-300 px-5 py-3 text-sm font-semibold hover:bg-teal-400/10 transition">Lihat laman publik</a>
+        <a href="{{ route('publik.tampil', $rental->slug) }}" target="_blank" rel="noopener" class="inline-flex items-center rounded-xl border border-teal-400/40 text-teal-300 px-5 py-3 text-sm font-semibold hover:bg-teal-400/10 transition">Lihat laman publik</a>
         @if ($rental->aktif)
             <x-konfirmasi :action="route('admin.tenant.tangguhkan', $rental)" label="Tangguhkan" pesan="Tangguhkan tenant ini? Laman publik tidak akan tampil." kelas="inline-flex items-center rounded-xl bg-red-500/80 px-5 py-3 text-sm font-bold text-white hover:bg-red-500 transition" />
         @else

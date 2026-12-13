@@ -16,7 +16,7 @@
         </div>
     @endif
 
-    <form method="GET" action="{{ route('admin.tenant.index') }}" class="mt-4 flex gap-2">
+    <form method="GET" action="{{ route('admin.tenant.index') }}" role="search" class="mt-4 flex gap-2">
         <input type="search" name="q" value="{{ $q }}" placeholder="Cari nama rental, slug, WA, nama/email pemilik..." aria-label="Cari tenant" class="flex-1 rounded-xl border-white/10 bg-white/5 text-white placeholder-white/30 focus:border-teal-400 focus:ring-teal-400 text-sm">
         <button type="submit" class="rounded-xl border border-white/10 bg-white/5 px-4 text-sm font-semibold text-white/80 hover:text-white hover:bg-white/10">Cari</button>
         @if ($q)

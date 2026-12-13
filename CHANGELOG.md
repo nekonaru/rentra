@@ -1,5 +1,22 @@
 # Catatan Rilis
 
+## v3.4.9 - Hardening tautan dan landmark pencarian
+
+### Peningkatan keamanan
+
+- **Semua tautan tab baru memakai `rel="noopener"`.** Tujuh tautan internal yang membuka tab baru (halaman publik, cetak, invoice, bukti DP) kini konsisten dengan tautan eksternal yang sudah memakai rel.
+
+### Peningkatan aksesibilitas
+
+- **Landmark pencarian.** Tiga form pencarian (pemesanan pemilik, unit pemilik, tenant admin) kini memakai `role="search"`.
+
+### Catatan audit putaran ini
+
+- Audit tautan internal atas seluruh halaman kunci: tidak ada tautan rusak (tiga endpoint unduhan terdeteksi benar sebagai unduhan).
+- Audit form POST: tidak ada formulir tanpa token CSRF.
+- Audit otorisasi method mutasi: semua ter-scope rental pengguna atau berada di grup route admin.
+- Audit kontras mode gelap diperluas ke halaman tamu, profil, form unit, tambah pemesanan, ulasan, aktivitas, dan onboarding: bersih.
+
 ## v3.4.8 - Foto demo dan origin gambar CSP
 
 ### Perbaikan bug

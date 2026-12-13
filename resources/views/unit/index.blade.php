@@ -18,7 +18,7 @@
                 <div class="mb-4 rounded-xl bg-red-50 border border-red-100 text-red-700 dark:text-red-400 text-sm font-medium px-4 py-3">{{ session('error') }}</div>
             @endif
 
-            <form method="GET" action="{{ route('unit.index') }}" class="mb-5 flex gap-2">
+            <form method="GET" action="{{ route('unit.index') }}" role="search" class="mb-5 flex gap-2">
                 <input type="search" name="q" value="{{ $q }}" placeholder="Cari unit, kategori, merek..." aria-label="Cari unit" class="input flex-1">
                 <button type="submit" class="tombol tombol-sekunder">Cari</button>
             </form>

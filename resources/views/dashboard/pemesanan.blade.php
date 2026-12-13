@@ -21,7 +21,7 @@
                 </div>
             @endif
 
-            <form method="GET" action="{{ route('pemesanan.index') }}" class="flex gap-2">
+            <form method="GET" action="{{ route('pemesanan.index') }}" role="search" class="flex gap-2">
                 <input type="search" name="q" value="{{ request('q') }}" placeholder="Cari nama penyewa atau kode pemesanan..." aria-label="Cari nama penyewa atau kode pemesanan" class="input flex-1">
                 <button type="submit" class="tombol tombol-sekunder">Cari</button>
                 @if (request('q'))
@@ -58,9 +58,9 @@
                                     <p class="text-xs text-[var(--warna-teks-redup)]">{{ $pemesanan->mulai->translatedFormat('d M Y H:i') }} - {{ $pemesanan->selesai->translatedFormat('d M Y H:i') }} WIB</p>
                                 </div>
                                 <div class="flex flex-wrap gap-2">
-                                    <a href="{{ route('pemesanan.cetak', $pemesanan) }}" target="_blank" class="inline-flex items-center rounded-xl border border-[var(--warna-tepi)] text-[var(--warna-teks-redup)] px-4 py-2 text-xs font-semibold hover:bg-[var(--warna-latar)] transition">Cetak</a>
+                                    <a href="{{ route('pemesanan.cetak', $pemesanan) }}" target="_blank" rel="noopener" class="inline-flex items-center rounded-xl border border-[var(--warna-tepi)] text-[var(--warna-teks-redup)] px-4 py-2 text-xs font-semibold hover:bg-[var(--warna-latar)] transition">Cetak</a>
                                     @if ($pemesanan->nomor_invoice)
-                                        <a href="{{ route('invoice.tampil', $pemesanan) }}" target="_blank" class="inline-flex items-center rounded-xl border border-rentra/30 text-rentra px-4 py-2 text-xs font-semibold hover:bg-[var(--warna-utama-50)] transition">Invoice {{ $pemesanan->nomor_invoice }}</a>
+                                        <a href="{{ route('invoice.tampil', $pemesanan) }}" target="_blank" rel="noopener" class="inline-flex items-center rounded-xl border border-rentra/30 text-rentra px-4 py-2 text-xs font-semibold hover:bg-[var(--warna-utama-50)] transition">Invoice {{ $pemesanan->nomor_invoice }}</a>
                                     @endif
                                     @if ($pemesanan->status === \App\Enums\StatusPemesanan::Terkonfirmasi)
                                         <form method="POST" action="{{ route('pemesanan.serah-terima', $pemesanan) }}" class="flex flex-wrap items-center gap-2">

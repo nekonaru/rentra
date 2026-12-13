@@ -50,11 +50,11 @@
                                 </div>
                                 <div class="lg:col-span-3">
                                     @if ($pemesanan->jalur_bukti && in_array(strtolower(pathinfo($pemesanan->jalur_bukti, PATHINFO_EXTENSION)), ['jpg', 'jpeg', 'png']))
-                                        <a href="{{ route('pemesanan.bukti', $pemesanan) }}" target="_blank" class="block">
+                                        <a href="{{ route('pemesanan.bukti', $pemesanan) }}" target="_blank" rel="noopener" class="block">
                                             <img src="{{ route('pemesanan.bukti', $pemesanan) }}?sebaris=1" alt="Bukti DP {{ $pemesanan->kode }}" class="h-28 w-full object-contain rounded-lg border border-[var(--warna-tepi)] bg-[var(--warna-latar)]">
                                         </a>
                                     @else
-                                        <a href="{{ route('pemesanan.bukti', $pemesanan) }}" target="_blank" class="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-blue-50 text-status-verifikasi px-4 py-3 text-xs font-semibold hover:bg-blue-100">
+                                        <a href="{{ route('pemesanan.bukti', $pemesanan) }}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-blue-50 text-status-verifikasi px-4 py-3 text-xs font-semibold hover:bg-blue-100">
                                             <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
                                             Buka bukti (PDF)
                                         </a>
