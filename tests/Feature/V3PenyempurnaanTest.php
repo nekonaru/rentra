@@ -29,6 +29,7 @@ class V3PenyempurnaanTest extends TestCase
         $this->assertSame('6281234567890', NomorWa::normalisasi('81234567890'));
         $this->assertSame('6281234567890', NomorWa::normalisasi('6281234567890'));
         $this->assertSame('', NomorWa::normalisasi('abc'));
+        $this->assertSame('0812-3456-7890', NomorWa::formatLokal('6281234567890'));
     }
 
     public function test_pesan_validasi_berbahasa_indonesia(): void
@@ -145,7 +146,7 @@ class V3PenyempurnaanTest extends TestCase
         $rental = Rental::factory()->for($pemilik)->create(['slug' => 'cari-pemesanan']);
         $unit = Unit::factory()->for($rental)->create();
         Pemesanan::factory()->for($unit)->terkonfirmasi()->create([
-            'rental_id' => $rental->id, 'nama_penyewa' => 'Budi Santoso',
+            'rental_id' => $rental->id, 'nama_penyewa' => 'Budi Santoso', 'wa' => '6281234567890',
         ]);
         Pemesanan::factory()->for($unit)->terkonfirmasi()->create([
             'rental_id' => $rental->id, 'nama_penyewa' => 'Siti Rahayu',
@@ -154,6 +155,7 @@ class V3PenyempurnaanTest extends TestCase
         $response = $this->actingAs($pemilik)->get(route('pemesanan.index', ['q' => 'Budi']))
             ->assertOk()
             ->assertSee('Budi Santoso')
+            ->assertSee('0812-3456-7890')
             ->assertDontSee('Siti Rahayu');
 
         $this->assertCount(1, $response->viewData('berjalan'));
@@ -211,6 +213,53 @@ class V3PenyempurnaanTest extends TestCase
         $info = getimagesize(Storage::disk('public')->path($unit->jalur_foto));
         $this->assertSame(1600, $info[0]);
         $this->assertSame(800, $info[1]);
+
+        $thumb = 'unit/thumb-'.basename($unit->jalur_foto);
+        Storage::disk('public')->assertExists($thumb);
+        $infoThumb = getimagesize(Storage::disk('public')->path($thumb));
+        $this->assertSame(400, $infoThumb[0]);
+    }
+
+    public function test_halaman_publik_memakai_thumbnail_bila_ada(): void
+    {
+        Storage::fake('public');
+        $rental = Rental::factory()->for(User::factory())->create(['slug' => 'thumb-publik']);
+        $unit = Unit::factory()->for($rental)->create(['nama' => 'Unit Thumb', 'jalur_foto' => 'unit/abc.jpg']);
+        AturanTarif::factory()->for($unit)->create();
+        Storage::disk('public')->put('unit/abc.jpg', 'asli');
+        Storage::disk('public')->put('unit/thumb-abc.jpg', 'mini');
+
+        $this->get('/thumb-publik')
+            ->assertOk()
+            ->assertSee('thumb-abc.jpg');
+    }
+
+    public function test_hapus_unit_menghapus_berkas_foto_dan_thumbnail(): void
+    {
+        Storage::fake('public');
+        $pemilik = User::factory()->create();
+        $rental = Rental::factory()->for($pemilik)->create(['slug' => 'hapus-berkas']);
+        $unit = app(PengelolaUnit::class)->buat($rental->id, [
+            'nama' => 'Unit Sekali Pakai',
+            'tarif_per_hari' => 100000,
+            'tarif_per_jam' => 10000,
+            'minimal_sewa_jam' => 3,
+            'toleransi_menit' => 0,
+        ], UploadedFile::fake()->image('foto.jpg', 800, 600));
+
+        $jalur = $unit->jalur_foto;
+        $thumb = 'unit/thumb-'.basename($jalur);
+        Storage::disk('public')->assertExists($thumb);
+
+        $this->actingAs($pemilik)->delete(route('unit.destroy', $unit))->assertRedirect(route('unit.index'));
+
+        Storage::disk('public')->assertMissing($jalur);
+        Storage::disk('public')->assertMissing($thumb);
+    }
+
+    public function test_halaman_503_berbahasa_indonesia(): void
+    {
+        $this->assertStringContainsString('pemeliharaan', view('errors.503')->render());
     }
 
     public function test_input_dengan_error_ditandai_aria_invalid(): void

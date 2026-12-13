@@ -30,4 +30,16 @@ class NomorWa
 
         return $digit;
     }
+
+    /**
+     * Format tampilan lokal: 6281234567890 menjadi 0812-3456-7890.
+     */
+    public static function formatLokal(string $internasional): string
+    {
+        $lokal = str_starts_with($internasional, '62')
+            ? '0'.substr($internasional, 2)
+            : $internasional;
+
+        return preg_replace('/(\d{4})(?=\d)/', '$1-', $lokal) ?? $lokal;
+    }
 }

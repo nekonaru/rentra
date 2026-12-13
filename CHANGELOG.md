@@ -1,5 +1,20 @@
 # Catatan Rilis
 
+## v3.4.4 - Service worker benar dan foto ringan
+
+### Perbaikan bug
+
+- **Service worker tidak lagi menyajikan halaman basi.** Navigasi halaman kini network-first dengan fallback cache, sedangkan aset statis tetap cache-first. Versi cache naik ke `rentra-v3` sehingga cache lama otomatis dibuang.
+- **Berkas foto tidak lagi yatim.** Menghapus unit kini ikut menghapus foto utama, galeri, dan thumbnail-nya dari disk.
+
+### Peningkatan
+
+- **Thumbnail foto 400px.** Setiap upload foto unit menghasilkan thumbnail lebar 400px yang dipakai di kartu publik, daftar unit pemilik, dan strip galeri. Foto asli tetap dipakai di halaman detail unit dan bukti DP tidak berubah.
+- **Nomor WhatsApp mudah dibaca.** Dashboard pemilik dan antrean verifikasi menampilkan nomor sebagai `0812-3456-7890`; tautan WhatsApp tetap memakai format internasional.
+- **Halaman 503.** Mode pemeliharaan kini tampil dengan halaman error Rentra berbahasa Indonesia, melengkapi 403/404/419/429/500.
+- **Job gagal terpangkas.** Scheduler harian menjalankan `queue:prune-failed` 14 hari.
+- **Canonical.** Halaman publik kini mengirim tautan canonical bersih tanpa parameter kueri.
+
 ## v3.4.3 - Navigasi publik lebih cerdas
 
 ### Perbaikan bug

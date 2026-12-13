@@ -50,7 +50,7 @@
             <div class="mt-3 flex flex-wrap gap-2">
                 @foreach ($unit->foto as $foto)
                     <div class="relative">
-                        <img src="{{ Storage::disk('public')->url($foto->jalur) }}" alt="Foto galeri" class="h-16 w-16 rounded-lg object-cover" loading="lazy">
+                        <img src="{{ $foto->thumb_url }}" alt="Foto galeri" class="h-16 w-16 rounded-lg object-cover" loading="lazy" width="64" height="64">
                         <div class="absolute bottom-0 inset-x-0 flex justify-center gap-1">
                             <form method="POST" action="{{ route('unit.urutan-foto', $foto) }}">
                                 @csrf @method('PATCH')

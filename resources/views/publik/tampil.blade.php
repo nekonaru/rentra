@@ -27,7 +27,7 @@
                 <div class="group kartu overflow-hidden hover:shadow-angkat transition relative">
                     <a href="{{ route('publik.unit', [$rental->slug, $unit->id]) }}" class="block">
                         @if ($unit->jalur_foto)
-                            <img src="{{ Storage::disk('public')->url($unit->jalur_foto) }}" alt="Foto {{ $unit->nama }}" class="h-44 w-full object-cover" loading="lazy">
+                            <img src="{{ $unit->foto_thumb_url }}" alt="Foto {{ $unit->nama }}" class="h-44 w-full object-cover" loading="lazy" width="400" height="176">
                         @else
                             <div class="h-44 w-full bg-rentra-50 flex items-center justify-center text-rentra/40">
                                 <svg viewBox="0 0 24 24" class="h-14 w-14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>

@@ -85,6 +85,7 @@ class UnitController extends Controller
                 ->with('error', 'Unit ini punya riwayat pemesanan. Nonaktifkan saja, jangan hapus.');
         }
 
+        $this->pengelolaUnit->hapusBerkasUnit($unit);
         $unit->delete();
 
         return redirect()->route('unit.index')

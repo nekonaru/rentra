@@ -54,7 +54,7 @@
                                 <div class="text-sm">
                                     <span class="inline-flex items-center gap-2 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase text-white align-middle" style="background-color: {{ $pemesanan->status->warna() }}">{{ $pemesanan->status->label() }}</span>
                                     <p class="mt-1 font-semibold text-rentra-ink">{{ $pemesanan->unit->nama }}</p>
-                                    <p class="text-[var(--warna-teks-redup)]">{{ $pemesanan->nama_penyewa }} &middot; <a href="https://wa.me/{{ $pemesanan->wa }}" target="_blank" rel="noopener" class="inline-block py-1 text-rentra hover:underline">{{ $pemesanan->wa }}</a></p>
+                                    <p class="text-[var(--warna-teks-redup)]">{{ $pemesanan->nama_penyewa }} &middot; <a href="https://wa.me/{{ $pemesanan->wa }}" target="_blank" rel="noopener" class="inline-block py-1 text-rentra hover:underline">{{ \App\Support\NomorWa::formatLokal($pemesanan->wa) }}</a></p>
                                     <p class="text-xs text-[var(--warna-teks-redup)]">{{ $pemesanan->mulai->translatedFormat('d M Y H:i') }} - {{ $pemesanan->selesai->translatedFormat('d M Y H:i') }} WIB</p>
                                 </div>
                                 <div class="flex flex-wrap gap-2">
@@ -141,6 +141,7 @@
         </div>
     </div>
 </x-app-layout>
+
 
 
 

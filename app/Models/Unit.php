@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Facades\Storage;
 
 class Unit extends Model
 {
@@ -63,5 +64,18 @@ class Unit extends Model
     public function ulasan(): HasMany
     {
         return $this->hasMany(Ulasan::class)->where('status', 'tampil');
+    }
+
+    public function getFotoThumbUrlAttribute(): ?string
+    {
+        if ($this->jalur_foto === null || $this->jalur_foto === '') {
+            return null;
+        }
+
+        $thumb = 'unit/thumb-'.basename($this->jalur_foto);
+
+        return Storage::disk('public')->exists($thumb)
+            ? Storage::disk('public')->url($thumb)
+            : Storage::disk('public')->url($this->jalur_foto);
     }
 }

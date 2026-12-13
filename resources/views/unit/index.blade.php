@@ -47,7 +47,7 @@
                                 <input type="checkbox" form="form-massal" name="ids[]" value="{{ $unit->id }}" class="h-5 w-5 rounded border-[var(--warna-tepi)] text-rentra focus:ring-rentra bg-white/90" aria-label="Pilih {{ $unit->nama }}">
                             </div>
                             @if ($unit->jalur_foto)
-                                <img src="{{ Storage::disk('public')->url($unit->jalur_foto) }}" alt="Foto {{ $unit->nama }}" class="h-40 w-full object-cover">
+                                <img src="{{ $unit->foto_thumb_url }}" alt="Foto {{ $unit->nama }}" class="h-40 w-full object-cover" loading="lazy" width="400" height="160">
                             @else
                                 <div class="h-40 w-full bg-[var(--warna-utama-50)] flex items-center justify-center text-rentra/40">
                                     <svg viewBox="0 0 24 24" class="h-12 w-12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-2h6l2 2h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>

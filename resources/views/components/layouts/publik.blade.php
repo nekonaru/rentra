@@ -13,6 +13,7 @@
         <meta property="og:title" content="{{ isset($title) ? $title . ' - ' : '' }}{{ $rental->nama ?? config('app.name') }}">
         <meta property="og:description" content="Cek ketersediaan unit, kalkulator harga, dan Pemesanan langsung di {{ $rental->nama ?? 'Rentra' }}.">
         <meta property="og:url" content="{{ url()->current() }}">
+        <link rel="canonical" href="{{ url()->current() }}">
         @php($gambarOg = $ogImage ?? (isset($rental) && $rental->logo_path ? Storage::disk('public')->url($rental->logo_path) : null))
         @if ($gambarOg)
             <meta property="og:image" content="{{ $gambarOg }}">

@@ -333,7 +333,7 @@ rentra/
 ## Pengujian
 
 ```bash
-php artisan test                  # seluruh 143 test (feature dan unit, SQLite in-memory)
+php artisan test                  # seluruh 146 test (feature dan unit, SQLite in-memory)
 php artisan test --filter=KeamananTest   # 10 test keamanan khusus
 vendor/bin/pint --test            # cek gaya kode
 npm run build                     # build frontend tanpa error

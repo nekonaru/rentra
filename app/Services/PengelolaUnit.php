@@ -51,13 +51,13 @@ class PengelolaUnit
 
         return DB::transaction(function () use ($unit, $data, $fotoTambahan, $jalurBaru) {
             if (! empty($data['hapus_foto']) && $unit->jalur_foto !== null) {
-                Storage::disk('public')->delete($unit->jalur_foto);
+                $this->hapusBerkasFoto($unit->jalur_foto);
                 $unit->jalur_foto = null;
             }
 
             if ($jalurBaru !== null) {
                 if ($unit->jalur_foto !== null) {
-                    Storage::disk('public')->delete($unit->jalur_foto);
+                    $this->hapusBerkasFoto($unit->jalur_foto);
                 }
                 $unit->jalur_foto = $jalurBaru;
             }
@@ -126,7 +126,49 @@ class PengelolaUnit
         $nama = 'unit/'.uniqid('', true).'.'.$ekstensi;
         Storage::disk('public')->put($nama, $bersih);
 
+        $this->buatThumbnail($nama, $bersih, $mime);
+
         return $nama;
+    }
+
+    private function buatThumbnail(string $nama, string $bersih, string $mime): void
+    {
+        $tmp = tempnam(sys_get_temp_dir(), 'thumb-');
+        if ($tmp === false) {
+            return;
+        }
+        file_put_contents($tmp, $bersih);
+
+        try {
+            $thumb = $this->pembersihGambar->bersihkan($tmp, $mime, 400);
+            Storage::disk('public')->put('unit/thumb-'.basename($nama), $thumb);
+        } catch (\InvalidArgumentException) {
+            // Thumbnail bersifat opsional; tampilan memakai foto asli bila thumbnail gagal.
+        } finally {
+            @unlink($tmp);
+        }
+    }
+
+    public function hapusBerkasFoto(?string $jalur): void
+    {
+        if ($jalur === null || $jalur === '') {
+            return;
+        }
+
+        Storage::disk('public')->delete($jalur);
+
+        if (str_starts_with($jalur, 'unit/')) {
+            Storage::disk('public')->delete('unit/thumb-'.basename($jalur));
+        }
+    }
+
+    public function hapusBerkasUnit(Unit $unit): void
+    {
+        $this->hapusBerkasFoto($unit->jalur_foto);
+
+        foreach ($unit->foto()->get(['jalur']) as $foto) {
+            $this->hapusBerkasFoto($foto->jalur);
+        }
     }
 
     /**

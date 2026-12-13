@@ -29,7 +29,7 @@
                             <li class="py-4 grid gap-3 lg:grid-cols-12 lg:items-center">
                                 <div class="lg:col-span-4">
                                     <p class="font-semibold text-rentra-ink">{{ $pemesanan->unit->nama }}</p>
-                                    <p class="text-sm text-[var(--warna-teks-redup)]">{{ $pemesanan->nama_penyewa }} &middot; {{ $pemesanan->wa }}</p>
+                                    <p class="text-sm text-[var(--warna-teks-redup)]">{{ $pemesanan->nama_penyewa }} &middot; {{ \App\Support\NomorWa::formatLokal($pemesanan->wa) }}</p>
                                     <p class="text-xs text-[var(--warna-teks-redup)] mt-0.5">{{ $pemesanan->mulai->translatedFormat('d M Y H:i') }} - {{ $pemesanan->selesai->translatedFormat('d M Y H:i') }} WIB</p>
                                     <p class="text-xs font-semibold text-rentra-ink mt-1">DP Rp {{ number_format((float) $pemesanan->dp_nominal, 0, ',', '.') }} &middot; Total Rp {{ number_format((float) $pemesanan->total, 0, ',', '.') }}</p>
                                     @php
@@ -112,7 +112,7 @@
                             <li class="py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm">
                                 <div>
                                     <span class="font-semibold text-rentra-ink">{{ $pemesanan->unit->nama }}</span>
-                                    <span class="text-[var(--warna-teks-redup)]"> &middot; {{ $pemesanan->nama_penyewa }} &middot; {{ $pemesanan->wa }}</span>
+                                    <span class="text-[var(--warna-teks-redup)]"> &middot; {{ $pemesanan->nama_penyewa }} &middot; {{ \App\Support\NomorWa::formatLokal($pemesanan->wa) }}</span>
                                     <span class="block text-xs text-[var(--warna-teks-redup)]">{{ $pemesanan->mulai->translatedFormat('d M Y H:i') }} - {{ $pemesanan->selesai->translatedFormat('d M Y H:i') }} WIB</span>
                                 </div>
                                 <div class="flex items-center gap-3">
@@ -127,6 +127,7 @@
         </div>
     </div>
 </x-app-layout>
+
 
 
 

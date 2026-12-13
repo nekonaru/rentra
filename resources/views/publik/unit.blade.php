@@ -65,7 +65,7 @@
                     <div class="flex gap-2 overflow-x-auto pb-2">
                         @foreach ($unit->foto as $foto)
                             <button type="button" @click="gambar = '{{ Storage::disk('public')->url($foto->jalur) }}'" class="shrink-0">
-                                <img src="{{ Storage::disk('public')->url($foto->jalur) }}" alt="Foto {{ $unit->nama }}" class="h-16 w-16 rounded-lg object-cover hover:ring-2 hover:ring-rentra transition" loading="lazy">
+                                <img src="{{ $foto->thumb_url }}" alt="Foto {{ $unit->nama }}" class="h-16 w-16 rounded-lg object-cover hover:ring-2 hover:ring-rentra transition" width="64" height="64" loading="lazy">
                             </button>
                         @endforeach
                     </div>
@@ -285,7 +285,7 @@
                 @foreach ($unitLain as $lain)
                     <a href="{{ route('publik.unit', [$rental->slug, $lain->id]) }}" class="kartu group overflow-hidden flex">
                         @if ($lain->jalur_foto)
-                            <img src="{{ Storage::disk('public')->url($lain->jalur_foto) }}" alt="Foto {{ $lain->nama }}" class="h-full w-24 shrink-0 object-cover" loading="lazy" width="96" height="96">
+                            <img src="{{ $lain->foto_thumb_url }}" alt="Foto {{ $lain->nama }}" class="h-full w-24 shrink-0 object-cover" loading="lazy" width="96" height="96">
                         @else
                             <span class="flex h-auto w-24 shrink-0 items-center justify-center bg-[var(--warna-latar)] text-rentra/40" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-6H4l2-6ZM4 8v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M9 12h6"/></svg>
