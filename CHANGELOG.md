@@ -1,5 +1,17 @@
 # Catatan Rilis
 
+## v3.4.6 - Invoice anti balapan dan log berputar
+
+### Perbaikan bug
+
+- **Nomor invoice tahan persaingan.** Dua verifikasi bersamaan yang berebut urutan yang sama kini dicoba ulang otomatis sampai tiga kali, bukan gagal sebagai error server. Penguraian urutan terakhir juga diperbaiki sehingga melewati 9999 dengan benar (10000 menjadi 10001, bukan kembali ke 0001).
+- **Log berputar harian.** `laravel.log` kini memakai channel daily dengan retensi 14 hari, bukan satu file tanpa batas.
+
+### Peningkatan
+
+- **Test akses lintas tenant untuk bukti dan invoice.** Test baru membuktikan pemilik rental lain mendapat 403 pada unduhan bukti DP dan halaman invoice, melengkapi cakupan isolasi yang ada.
+- **Foto utama diprioritaskan.** Foto hero halaman unit memakai `fetchpriority="high"` untuk mempercepat tampilan pertama.
+
 ## v3.4.5 - Privasi cache dan badge verifikasi
 
 ### Perbaikan bug

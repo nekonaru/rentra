@@ -8,6 +8,7 @@ use App\Models\Pemesanan;
 use App\Models\Rental;
 use App\Models\Unit;
 use App\Models\User;
+use App\Services\LayananInvoice;
 use App\Services\PengelolaUnit;
 use App\Support\NomorWa;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -260,6 +261,58 @@ class V3PenyempurnaanTest extends TestCase
     public function test_halaman_503_berbahasa_indonesia(): void
     {
         $this->assertStringContainsString('pemeliharaan', view('errors.503')->render());
+    }
+
+    public function test_bukti_dp_tenant_lain_tidak_bisa_diunduh(): void
+    {
+        Storage::fake('local');
+        $pemilikA = User::factory()->create();
+        $rentalA = Rental::factory()->for($pemilikA)->create(['slug' => 'bukti-a']);
+        $unitA = Unit::factory()->for($rentalA)->create();
+        $p = Pemesanan::factory()->for($unitA)->create([
+            'rental_id' => $rentalA->id,
+            'jalur_bukti' => 'bukti/RAHASIA.png',
+        ]);
+        Storage::disk('local')->put('bukti/RAHASIA.png', 'isi-bukti');
+
+        $pemilikB = User::factory()->create();
+        Rental::factory()->for($pemilikB)->create(['slug' => 'bukti-b']);
+
+        $this->actingAs($pemilikB)->get(route('pemesanan.bukti', $p))->assertForbidden();
+    }
+
+    public function test_invoice_tenant_lain_ditolak(): void
+    {
+        $pemilikA = User::factory()->create();
+        $rentalA = Rental::factory()->for($pemilikA)->create(['slug' => 'invoice-a']);
+        $unitA = Unit::factory()->for($rentalA)->create();
+        $p = Pemesanan::factory()->for($unitA)->terkonfirmasi()->create([
+            'rental_id' => $rentalA->id,
+            'nomor_invoice' => 'INV/'.now()->format('Y').'/0001',
+        ]);
+
+        $pemilikB = User::factory()->create();
+        Rental::factory()->for($pemilikB)->create(['slug' => 'invoice-b']);
+
+        $this->actingAs($pemilikB)->get(route('invoice.tampil', $p))->assertForbidden();
+    }
+
+    public function test_invoice_urutan_melewati_9999(): void
+    {
+        $rental = Rental::factory()->for(User::factory())->create(['slug' => 'invoice-besar']);
+        $unit = Unit::factory()->for($rental)->create();
+        Pemesanan::factory()->for($unit)->create([
+            'rental_id' => $rental->id,
+            'nomor_invoice' => 'INV/'.now()->format('Y').'/10000',
+        ]);
+        $target = Pemesanan::factory()->for($unit)->create([
+            'rental_id' => $rental->id,
+            'nomor_invoice' => null,
+        ]);
+
+        $nomor = app(LayananInvoice::class)->hasilkan($target);
+
+        $this->assertSame('INV/'.now()->format('Y').'/10001', $nomor);
     }
 
     public function test_badge_jumlah_verifikasi_tampil_di_navigasi(): void

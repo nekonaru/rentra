@@ -16,7 +16,7 @@
         <div class="lg:col-span-2">
             <div class="bg-[var(--warna-permukaan)] rounded-xl border border-[var(--warna-tepi)] shadow-sm overflow-hidden">
                 @if ($unit->jalur_foto)
-                    <img src="{{ Storage::disk('public')->url($unit->jalur_foto) }}" alt="Foto {{ $unit->nama }}" class="h-48 sm:h-56 w-full object-cover">
+                    <img src="{{ Storage::disk('public')->url($unit->jalur_foto) }}" alt="Foto {{ $unit->nama }}" class="h-48 sm:h-56 w-full object-cover" fetchpriority="high">
                 @else
                     <div class="h-48 sm:h-56 w-full bg-[var(--warna-utama-50)] flex items-center justify-center text-rentra/40">
                         <svg viewBox="0 0 24 24" class="h-16 w-16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-2h6l2 2h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>
