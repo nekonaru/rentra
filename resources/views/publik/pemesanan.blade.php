@@ -4,10 +4,10 @@
     @endphp
 
     @if (session('status'))
-        <div class="mb-4 rounded-xl bg-teal-50 border border-teal-100 text-rentra text-sm font-medium px-4 py-3">{{ session('status') }}</div>
+        <div class="mb-4 rounded-xl bg-[var(--warna-utama-50)] border border-[var(--warna-tepi)] text-rentra text-sm font-medium px-4 py-3">{{ session('status') }}</div>
     @endif
     @if ($errors->any())
-        <div class="mb-4 rounded-xl bg-red-50 border border-red-100 px-4 py-3 text-sm font-medium text-status-terlambat">
+        <div class="mb-4 rounded-xl bg-red-50 border border-red-100 px-4 py-3 text-sm font-medium text-red-700 dark:text-red-400">
             <ul class="list-disc list-inside space-y-1">
                 @foreach ($errors->all() as $message)
                     <li>{{ $message }}</li>
@@ -62,27 +62,27 @@
 
         <dl class="mt-4 grid sm:grid-cols-2 gap-4 text-sm">
             <div>
-                <dt class="text-gray-500">Penyewa</dt>
+                <dt class="text-[var(--warna-teks-redup)]">Penyewa</dt>
                 <dd class="font-semibold text-rentra-ink">{{ $pemesanan->nama_penyewa }}</dd>
             </div>
             <div>
-                <dt class="text-gray-500">Unit</dt>
+                <dt class="text-[var(--warna-teks-redup)]">Unit</dt>
                 <dd class="font-semibold text-rentra-ink">{{ $pemesanan->unit->nama }}</dd>
             </div>
             <div>
-                <dt class="text-gray-500">Mulai</dt>
+                <dt class="text-[var(--warna-teks-redup)]">Mulai</dt>
                 <dd class="font-semibold text-rentra-ink">{{ $pemesanan->mulai->translatedFormat('d F Y, H:i') }} WIB</dd>
             </div>
             <div>
-                <dt class="text-gray-500">Selesai</dt>
+                <dt class="text-[var(--warna-teks-redup)]">Selesai</dt>
                 <dd class="font-semibold text-rentra-ink">{{ $pemesanan->selesai->translatedFormat('d F Y, H:i') }} WIB</dd>
             </div>
             <div>
-                <dt class="text-gray-500">Total sewa</dt>
+                <dt class="text-[var(--warna-teks-redup)]">Total sewa</dt>
                 <dd class="font-semibold text-rentra-ink">Rp {{ number_format((float) $pemesanan->total, 0, ',', '.') }}</dd>
             </div>
             <div>
-                <dt class="text-gray-500">DP ({{ $pemesanan->rental->persen_dp }}%)</dt>
+                <dt class="text-[var(--warna-teks-redup)]">DP ({{ $pemesanan->rental->persen_dp }}%)</dt>
                 <dd class="font-semibold text-rentra-ink">Rp {{ number_format((float) $pemesanan->dp_nominal, 0, ',', '.') }}</dd>
             </div>
         </dl>
@@ -101,18 +101,18 @@
                 <p class="text-xs font-semibold text-amber-800 uppercase tracking-wide">Unit ditahan, sisa waktu</p>
                 <p class="mt-1 text-3xl font-bold tabular-nums text-amber-700" x-text="sisa">--:--</p>
                 @if ($pemesanan->rental->info_rekening)
-                    <p class="mt-3 text-xs font-semibold text-gray-600">Transfer DP ke:</p>
+                    <p class="mt-3 text-xs font-semibold text-[var(--warna-teks-redup)]">Transfer DP ke:</p>
                     <p class="mt-0.5 text-sm text-rentra-ink whitespace-pre-line">{{ $pemesanan->rental->info_rekening }}</p>
                 @endif
                 @if ($pemesanan->catatan_tolak)
-                    <p class="mt-3 rounded-lg bg-white border border-amber-200 px-3 py-2 text-xs text-amber-800"><span class="font-bold">Bukti sebelumnya ditolak:</span> {{ $pemesanan->catatan_tolak }}</p>
+                    <p class="mt-3 rounded-lg bg-[var(--warna-permukaan)] border border-amber-200 px-3 py-2 text-xs text-amber-800"><span class="font-bold">Bukti sebelumnya ditolak:</span> {{ $pemesanan->catatan_tolak }}</p>
                 @endif
 
                 <form method="POST" action="{{ route('publik.pemesanan.bukti', $pemesanan->kode) }}" enctype="multipart/form-data" class="mt-4">
                     @csrf
-                    <label class="block text-xs font-semibold text-gray-700">
+                    <label class="block text-xs font-semibold text-[var(--warna-teks-redup)]">
                         Upload bukti DP (jpg, png, atau pdf, maks 5 MB)
-                        <input type="file" name="bukti" accept="image/jpeg,image/png,application/pdf" required class="mt-1 block w-full text-sm text-gray-600 file:mr-3 file:rounded-lg file:border-0 file:bg-amber-100 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-amber-800 hover:file:bg-amber-200">
+                        <input type="file" name="bukti" accept="image/jpeg,image/png,application/pdf" required class="mt-1 block w-full text-sm text-[var(--warna-teks-redup)] file:mr-3 file:rounded-lg file:border-0 file:bg-amber-100 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-amber-800 hover:file:bg-amber-200">
                     </label>
                     <div><label class="block text-xs font-semibold">Nominal DP dibayar (opsional)</label><input type="number" name="nominal" min="0" step="1000" class="input mt-1" placeholder="Jumlah transfer"></div><button type="submit" class="mt-3 w-full tombol tombol-aksen">Kirim bukti DP</button>
                 </form>
@@ -123,14 +123,14 @@
                 <p class="mt-1 text-blue-800">Pemilik akan memeriksa dan mengonfirmasi Pemesanan kamu. Simpan halaman ini untuk melihat status terbaru.</p>
             </div>
         @elseif ($status === \App\Enums\StatusPemesanan::Terkonfirmasi)
-            <div class="mt-5 rounded-xl bg-teal-50 border border-teal-200 p-4 text-sm text-teal-900">
+            <div class="mt-5 rounded-xl bg-[var(--warna-utama-50)] border border-teal-200 p-4 text-sm text-[var(--warna-teks)]">
                 <p class="font-semibold">Pemesanan terkonfirmasi.</p>
-                <p class="mt-1 text-teal-800">Sampai jumpa pada {{ $pemesanan->mulai->translatedFormat('d F Y, H:i') }} WIB. Bawa KTP atau identitas asli saat ambil unit.</p>
+                <p class="mt-1 text-[var(--warna-teks)]">Sampai jumpa pada {{ $pemesanan->mulai->translatedFormat('d F Y, H:i') }} WIB. Bawa KTP atau identitas asli saat ambil unit.</p>
             </div>
         @elseif ($status === \App\Enums\StatusPemesanan::SedangDisewa)
-            <div class="mt-5 rounded-xl bg-teal-50 border border-teal-200 p-4 text-sm text-teal-900">
+            <div class="mt-5 rounded-xl bg-[var(--warna-utama-50)] border border-teal-200 p-4 text-sm text-[var(--warna-teks)]">
                 <p class="font-semibold">Unit sedang kamu sewa.</p>
-                <p class="mt-1 text-teal-800">Jangan lupa dikembalikan paling lambat {{ $pemesanan->selesai->translatedFormat('d F Y, H:i') }} WIB.</p>
+                <p class="mt-1 text-[var(--warna-teks)]">Jangan lupa dikembalikan paling lambat {{ $pemesanan->selesai->translatedFormat('d F Y, H:i') }} WIB.</p>
             </div>
         @elseif ($status === \App\Enums\StatusPemesanan::Terlambat)
             <div class="mt-5 rounded-xl bg-red-50 border border-red-200 p-4 text-sm text-red-900">
@@ -165,12 +165,12 @@
                 </div>
             @endif
         @elseif ($status === \App\Enums\StatusPemesanan::Kedaluwarsa)
-            <div class="mt-5 rounded-xl bg-gray-50 border border-gray-200 p-4 text-sm text-gray-800">
+            <div class="mt-5 rounded-xl bg-[var(--warna-latar)] border border-[var(--warna-tepi)] p-4 text-sm text-[var(--warna-teks)]">
                 <p class="font-semibold">Waktu tahan habis.</p>
                 <p class="mt-1">Unit dilepas kembali. <a href="{{ route('publik.tampil', $pemesanan->unit->rental->slug) }}" class="inline-block py-1.5 font-semibold text-rentra hover:underline">Pesan lagi</a> jika masih berminat.</p>
             </div>
         @elseif ($status === \App\Enums\StatusPemesanan::Dibatalkan)
-            <div class="mt-5 rounded-xl bg-gray-50 border border-gray-200 p-4 text-sm text-gray-800">
+            <div class="mt-5 rounded-xl bg-[var(--warna-latar)] border border-[var(--warna-tepi)] p-4 text-sm text-[var(--warna-teks)]">
                 <p class="font-semibold">Pemesanan dibatalkan.</p>
                 @if ($pemesanan->catatan_tolak)
                     <p class="mt-1">{{ $pemesanan->catatan_tolak }}</p>
@@ -186,4 +186,5 @@
         </div>
     </div>
 </x-layouts.publik>
+
 

@@ -13,7 +13,7 @@
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased bg-rentra-ink text-white min-h-screen">
+    <body class="font-sans antialiased bg-[#0b1f24] text-white min-h-screen">
         <a href="#konten-utama" class="skip-link">Lewati ke konten</a>
         <div class="min-h-screen flex">
             <aside class="w-56 shrink-0 border-r border-white/10 p-4 hidden sm:flex flex-col gap-1">
@@ -32,7 +32,7 @@
                 <a href="{{ route('admin.kesehatan') }}" class="rounded-lg px-3 py-2 text-sm font-medium {{ request()->routeIs('admin.kesehatan') ? $klathAktif : $klathNormal }}">Kesehatan</a>
                 <div class="mt-auto pt-4 border-t border-white/10">
                     <div class="px-2 text-xs text-white/60">{{ Auth::user()->name }}</div>
-                    <div class="px-2 text-[10px] text-white/30 truncate">{{ Auth::user()->email }}</div>
+                    <div class="px-2 text-[10px] text-white/60 truncate">{{ Auth::user()->email }}</div>
                     <form method="POST" action="{{ route('logout') }}" class="mt-2">
                         @csrf
                         <button type="submit" class="w-full text-start px-2 py-2 text-xs font-semibold text-red-300 hover:bg-white/5 rounded-lg">Keluar</button>
@@ -55,5 +55,6 @@
         </div>
     </body>
 </html>
+
 
 

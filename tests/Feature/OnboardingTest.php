@@ -51,7 +51,7 @@ class OnboardingTest extends TestCase
         $response = $this->actingAs($user)->post(route('onboarding.simpan'), [
             'nama' => 'Kamera Kita',
             'slug' => 'kamera-kita',
-            'no_wa' => '08123456789',
+            'no_wa' => '12345',
             'durasi_tahan_menit' => 60,
             'persen_dp' => 50,
         ]);

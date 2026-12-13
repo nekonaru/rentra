@@ -17,7 +17,7 @@
                         <div>
                             <label for="promo-kode" class="block text-xs font-semibold">Kode</label>
                             <x-text-input id="promo-kode" name="kode" type="text" class="input mt-1 uppercase" :value="old('kode')" placeholder="HEMAT10" required maxlength="32" />
-                            @error('kode') <p class="text-xs text-status-terlambat mt-1">{{ $message }}</p> @enderror
+                            @error('kode') <p class="text-xs text-red-700 dark:text-red-400 mt-1">{{ $message }}</p> @enderror
                         </div>
                         <div>
                             <label for="promo-jenis" class="block text-xs font-semibold">Jenis diskon</label>
@@ -29,7 +29,7 @@
                         <div>
                             <label for="promo-nilai" class="block text-xs font-semibold">Nilai</label>
                             <x-text-input id="promo-nilai" name="nilai" type="number" min="0" step="1" class="input mt-1" :value="old('nilai')" required />
-                            @error('nilai') <p class="text-xs text-status-terlambat mt-1">{{ $message }}</p> @enderror
+                            @error('nilai') <p class="text-xs text-red-700 dark:text-red-400 mt-1">{{ $message }}</p> @enderror
                         </div>
                         <div class="grid grid-cols-2 gap-3">
                             <div>
@@ -60,7 +60,7 @@
                                             &middot; min {{ $item->minimal_sewa_jam }} jam &middot; {{ $item->terpakai }}/{{ $item->kuota }} terpakai
                                         </div>
                                     </div>
-                                    <x-konfirmasi :action="route('promo.hapus', $item)" method="DELETE" label="Hapus" pesan="Hapus promo ini?" kelas="text-xs text-status-terlambat" />
+                                    <x-konfirmasi :action="route('promo.hapus', $item)" method="DELETE" label="Hapus" pesan="Hapus promo ini?" kelas="text-xs text-red-700 dark:text-red-400" />
                                 </div>
                             @endforeach
                         </div>

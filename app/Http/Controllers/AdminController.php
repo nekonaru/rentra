@@ -8,6 +8,7 @@ use App\Models\Pemesanan;
 use App\Models\Rental;
 use App\Models\Unit;
 use App\Models\User;
+use App\Support\NomorWa;
 use App\Support\SlugTerlarang;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -154,6 +155,8 @@ class AdminController extends Controller
 
     public function tenantSimpan(Request $request): RedirectResponse
     {
+        $request->merge(['no_wa' => NomorWa::normalisasi($request->input('no_wa'))]);
+
         $tervalidasi = $request->validate([
             'nama' => ['required', 'string', 'max:120'],
             'slug' => ['required', 'string', 'max:60', 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/', 'not_in:'.implode(',', SlugTerlarang::daftar()), 'unique:rental,slug'],
@@ -164,7 +167,7 @@ class AdminController extends Controller
             'slug.unique' => 'Slug sudah dipakai rental lain.',
             'slug.not_in' => 'Slug ini dipakai sistem.',
             'slug.regex' => 'Slug hanya boleh huruf kecil, angka, dan tanda hubung.',
-            'no_wa.regex' => 'Nomor WA harus format 62 diikuti angka, tanpa spasi atau tanda +.',
+            'no_wa.regex' => 'Nomor WhatsApp tidak valid. Isi dengan nomor HP Indonesia yang aktif.',
             'email_pemilik.unique' => 'Email pemilik sudah terdaftar.',
         ]);
 

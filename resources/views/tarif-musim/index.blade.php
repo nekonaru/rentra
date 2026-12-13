@@ -9,6 +9,16 @@
                 <div class="mb-4 kartu p-3 text-sm text-rentra">{{ session('status') }}</div>
             @endif
 
+            @if ($errors->any())
+                <div class="mb-4 rounded-xl bg-red-50 border border-red-100 text-red-700 dark:text-red-400 text-sm px-4 py-3" role="alert">
+                    <ul class="list-disc list-inside space-y-1">
+                        @foreach ($errors->all() as $message)
+                            <li>{{ $message }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
             <div class="kartu p-5">
                 <h3 class="font-semibold text-rentra-ink">Tambah tarif musim</h3>
                 <p class="text-xs text-[var(--warna-teks-redup)] mt-1">Tarif ini menggantikan tarif harian untuk semua unit pada rentang tanggal tersebut.</p>
@@ -53,7 +63,7 @@
                                     <form method="POST" action="{{ route('tarif-musim.destroy', $item) }}">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="text-xs text-status-terlambat">Hapus</button>
+                                        <button type="submit" class="text-xs text-red-700 dark:text-red-400">Hapus</button>
                                     </form>
                                 </div>
                             </li>

@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Support\NomorWa;
 use App\Support\SlugTerlarang;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -11,6 +12,13 @@ class SimpanRentalRequest extends FormRequest
     public function authorize(): bool
     {
         return $this->user() !== null;
+    }
+
+    protected function prepareForValidation(): void
+    {
+        if ($this->has('no_wa')) {
+            $this->merge(['no_wa' => NomorWa::normalisasi($this->input('no_wa'))]);
+        }
     }
 
     /**
@@ -45,7 +53,7 @@ class SimpanRentalRequest extends FormRequest
         return [
             'slug.regex' => 'Slug hanya boleh huruf kecil, angka, dan tanda hubung.',
             'slug.not_in' => 'Slug ini dipakai sistem, pilih yang lain.',
-            'no_wa.regex' => 'Nomor WA harus format 62 diikuti angka, tanpa spasi atau tanda +.',
+            'no_wa.regex' => 'Nomor WhatsApp tidak valid. Isi dengan nomor HP Indonesia yang aktif.',
         ];
     }
 }

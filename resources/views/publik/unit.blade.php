@@ -2,7 +2,7 @@
     <a href="{{ route('publik.tampil', $rental->slug) }}" class="inline-block py-2 text-xs font-semibold text-rentra hover:underline">&larr; Kembali ke daftar unit</a>
 
     @if ($errors->any())
-        <div class="mt-3 rounded-xl bg-red-50 border border-red-100 px-4 py-3 text-sm font-medium text-status-terlambat">
+        <div class="mt-3 rounded-xl bg-red-50 border border-red-100 px-4 py-3 text-sm font-medium text-red-700 dark:text-red-400">
             <ul class="list-disc list-inside space-y-1">
                 @foreach ($errors->all() as $message)
                     <li>{{ $message }}</li>
@@ -14,11 +14,11 @@
     <div class="mt-3 grid gap-6 lg:grid-cols-5">
         <!-- Info unit -->
         <div class="lg:col-span-2">
-            <div class="bg-white rounded-xl border border-teal-50 shadow-sm overflow-hidden">
+            <div class="bg-[var(--warna-permukaan)] rounded-xl border border-[var(--warna-tepi)] shadow-sm overflow-hidden">
                 @if ($unit->jalur_foto)
                     <img src="{{ Storage::disk('public')->url($unit->jalur_foto) }}" alt="Foto {{ $unit->nama }}" class="h-48 sm:h-56 w-full object-cover">
                 @else
-                    <div class="h-48 sm:h-56 w-full bg-teal-50 flex items-center justify-center text-rentra/40">
+                    <div class="h-48 sm:h-56 w-full bg-[var(--warna-utama-50)] flex items-center justify-center text-rentra/40">
                         <svg viewBox="0 0 24 24" class="h-16 w-16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-2h6l2 2h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>
                     </div>
                 @endif
@@ -43,15 +43,15 @@
                     @if ($aturanTarif)
                         <dl class="mt-4 space-y-1.5 text-sm">
                             <div class="flex items-baseline justify-between gap-4">
-                                <dt class="text-gray-500">Tarif per hari</dt>
+                                <dt class="text-[var(--warna-teks-redup)]">Tarif per hari</dt>
                                 <dd class="font-semibold text-rentra-ink">Rp {{ number_format((float) $aturanTarif->tarif_per_hari, 0, ',', '.') }}</dd>
                             </div>
                             <div class="flex items-baseline justify-between gap-4">
-                                <dt class="text-gray-500">Tarif per jam</dt>
+                                <dt class="text-[var(--warna-teks-redup)]">Tarif per jam</dt>
                                 <dd class="font-semibold text-rentra-ink">Rp {{ number_format((float) $aturanTarif->tarif_per_jam, 0, ',', '.') }}</dd>
                             </div>
                             <div class="flex items-baseline justify-between gap-4">
-                                <dt class="text-gray-500">Minimal sewa</dt>
+                                <dt class="text-[var(--warna-teks-redup)]">Minimal sewa</dt>
                                 <dd class="font-semibold text-rentra-ink">{{ $aturanTarif->minimal_sewa_jam }} jam</dd>
                             </div>
                         </dl>
@@ -130,13 +130,13 @@
                 }
             },
         }">
-            <section class="bg-white rounded-xl border border-teal-50 shadow-sm p-5">
+            <section class="bg-[var(--warna-permukaan)] rounded-xl border border-[var(--warna-tepi)] shadow-sm p-5">
                 <div class="flex items-center justify-between gap-2">
-                    <a href="{{ route('publik.unit', [$rental->slug, $unit->id, 'bulan' => $bulan->copy()->subMonth()->format('Y-m')]) }}" class="p-2 rounded-lg hover:bg-gray-50 text-gray-500" aria-label="Bulan sebelumnya">
+                    <a href="{{ route('publik.unit', [$rental->slug, $unit->id, 'bulan' => $bulan->copy()->subMonth()->format('Y-m')]) }}" class="p-2 rounded-lg hover:bg-[var(--warna-latar)] text-[var(--warna-teks-redup)]" aria-label="Bulan sebelumnya">
                         <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
                     </a>
                     <h2 class="font-semibold text-rentra-ink">{{ $bulan->translatedFormat('F Y') }}</h2>
-                    <a href="{{ route('publik.unit', [$rental->slug, $unit->id, 'bulan' => $bulan->copy()->addMonth()->format('Y-m')]) }}" class="p-2 rounded-lg hover:bg-gray-50 text-gray-500" aria-label="Bulan berikutnya">
+                    <a href="{{ route('publik.unit', [$rental->slug, $unit->id, 'bulan' => $bulan->copy()->addMonth()->format('Y-m')]) }}" class="p-2 rounded-lg hover:bg-[var(--warna-latar)] text-[var(--warna-teks-redup)]" aria-label="Bulan berikutnya">
                         <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
                     </a>
                 </div>
@@ -147,7 +147,7 @@
                     $gridEnd = $bulan->copy()->endOfMonth()->endOfWeek(\Carbon\Carbon::SUNDAY);
                     $today = now()->toDateString();
                 @endphp
-                <div class="mt-4 grid grid-cols-7 gap-1 text-center text-[10px] font-semibold uppercase text-gray-500">
+                <div class="mt-4 grid grid-cols-7 gap-1 text-center text-[10px] font-semibold uppercase text-[var(--warna-teks-redup)]">
                     @foreach ($weekdays as $day)
                         <div class="py-1">{{ $day }}</div>
                     @endforeach
@@ -161,15 +161,15 @@
                             $isPast = $date->lt(now()->startOfDay());
                             $state = $isPast ? 'lewat' : ($info['state'] ?? 'tersedia');
                             $cellClasses = match ($state) {
-                                'penuh' => 'bg-gray-100 text-gray-500',
+                                'penuh' => 'bg-[var(--warna-latar)] text-[var(--warna-teks-redup)]',
                                 'sebagian' => 'bg-amber-50 text-amber-800',
-                                'lewat' => 'text-gray-500',
-                                default => 'bg-white text-rentra-ink border border-green-100',
+                                'lewat' => 'text-[var(--warna-teks-redup)]',
+                                default => 'bg-[var(--warna-permukaan)] text-rentra-ink border border-green-100',
                             };
                             $dotClasses = match ($state) {
                                 'penuh' => 'bg-status-diblok',
                                 'sebagian' => 'bg-status-ditahan',
-                                'lewat' => 'bg-gray-200',
+                                'lewat' => 'bg-[var(--warna-tepi)]',
                                 default => 'bg-status-tersedia',
                             };
                         @endphp
@@ -179,7 +179,7 @@
                         </div>
                     @endfor
                 </div>
-                <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-gray-500">
+                <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[var(--warna-teks-redup)]">
                     <li class="inline-flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-status-tersedia"></span>Tersedia</li>
                     <li class="inline-flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-status-ditahan"></span>Sebagian terisi</li>
                     <li class="inline-flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-status-diblok"></span>Penuh</li>
@@ -205,7 +205,7 @@
                     <div x-show="memuatJam" class="mt-2"><x-skeleton :baris="1" /></div>
                     <div class="mt-2 flex flex-wrap gap-1" x-show="! memuatJam && sibuk.length > 0" x-cloak aria-live="polite">
                         <template x-for="jam in sibuk" :key="jam">
-                            <span class="badge bg-red-50 text-status-terlambat" x-text="jam"></span>
+                            <span class="badge bg-red-50 text-red-700 dark:text-red-400" x-text="jam"></span>
                         </template>
                     </div>
                     <p class="mt-2 text-[11px] text-[var(--warna-teks-redup)]" x-show="tanggal && ! memuatJam && sibuk.length === 0" x-cloak>Semua jam tersedia pada tanggal ini.</p>
@@ -213,51 +213,51 @@
             </section>
 
             <!-- Kalkulator harga -->
-            <section class="bg-white rounded-xl border border-teal-50 shadow-sm p-5">
+            <section class="bg-[var(--warna-permukaan)] rounded-xl border border-[var(--warna-tepi)] shadow-sm p-5">
                 <h2 class="font-semibold text-rentra-ink">Kalkulator harga</h2>
                 <div class="mt-3 grid sm:grid-cols-2 gap-3">
-                    <label class="block text-xs font-semibold text-gray-600">
+                    <label class="block text-xs font-semibold text-[var(--warna-teks-redup)]">
                         Mulai
-                        <input type="datetime-local" x-model="mulai" @change="hitung()" class="mt-1 block w-full rounded-xl border-gray-200 focus:border-rentra focus:ring-rentra text-sm">
+                        <input type="datetime-local" x-model="mulai" @change="hitung()" class="mt-1 block w-full rounded-xl border-[var(--warna-tepi)] focus:border-rentra focus:ring-rentra text-sm">
                     </label>
-                    <label class="block text-xs font-semibold text-gray-600">
+                    <label class="block text-xs font-semibold text-[var(--warna-teks-redup)]">
                         Selesai
-                        <input type="datetime-local" x-model="selesai" @change="hitung()" class="mt-1 block w-full rounded-xl border-gray-200 focus:border-rentra focus:ring-rentra text-sm">
+                        <input type="datetime-local" x-model="selesai" @change="hitung()" class="mt-1 block w-full rounded-xl border-[var(--warna-tepi)] focus:border-rentra focus:ring-rentra text-sm">
                     </label>
                 </div>
 
                 <div x-show="loading" class="mt-3"><x-skeleton :baris="4" /></div>
-                <div x-show="error" x-cloak class="mt-3 rounded-xl bg-red-50 border border-red-100 px-3 py-2 text-xs font-medium text-status-terlambat" x-text="error"></div>
+                <div x-show="error" x-cloak class="mt-3 rounded-xl bg-red-50 border border-red-100 px-3 py-2 text-xs font-medium text-red-700 dark:text-red-400" x-text="error"></div>
 
-                <div x-show="hasil" x-cloak aria-live="polite" aria-atomic="true" class="mt-4 rounded-xl bg-teal-50/60 border border-teal-100 p-4">
+                <div x-show="hasil" x-cloak aria-live="polite" aria-atomic="true" class="mt-4 rounded-xl bg-[color-mix(in_srgb,var(--warna-utama-50)_60%,transparent)] border border-[var(--warna-tepi)] p-4">
                     <dl class="text-sm space-y-1">
-                        <div class="flex justify-between" x-show="hasil && hasil.hari > 0"><dt class="text-gray-600"><span x-text="hasil?.hari"></span> hari</dt><dd class="font-medium" x-text="hasil ? rp(hasil.hari * {{ (float) ($aturanTarif->tarif_per_hari ?? 0) }}) : ''"></dd></div>
-                        <div class="flex justify-between"><dt class="text-gray-600">Sisa <span x-text="hasil ? hasil.sisa_jam.toFixed(2).replace('.', ',') : 0"></span> jam</dt><dd class="font-medium" x-text="hasil ? rp(hasil.jam_part) : ''"></dd></div>
+                        <div class="flex justify-between" x-show="hasil && hasil.hari > 0"><dt class="text-[var(--warna-teks-redup)]"><span x-text="hasil?.hari"></span> hari</dt><dd class="font-medium" x-text="hasil ? rp(hasil.hari * {{ (float) ($aturanTarif->tarif_per_hari ?? 0) }}) : ''"></dd></div>
+                        <div class="flex justify-between"><dt class="text-[var(--warna-teks-redup)]">Sisa <span x-text="hasil ? hasil.sisa_jam.toFixed(2).replace('.', ',') : 0"></span> jam</dt><dd class="font-medium" x-text="hasil ? rp(hasil.jam_part) : ''"></dd></div>
                         @if ($rental->persen_dp > 0)
-                            <div class="flex justify-between"><dt class="text-gray-600">DP {{ $rental->persen_dp }}%</dt><dd class="font-medium" x-text="hasil ? rp(hasil.dp_nominal) : ''"></dd></div>
+                            <div class="flex justify-between"><dt class="text-[var(--warna-teks-redup)]">DP {{ $rental->persen_dp }}%</dt><dd class="font-medium" x-text="hasil ? rp(hasil.dp_nominal) : ''"></dd></div>
                         @endif
-                        <div class="flex justify-between border-t border-teal-100 pt-2 text-base font-bold text-rentra-ink"><dt>Total</dt><dd x-text="hasil ? rp(hasil.total) : ''"></dd></div>
+                        <div class="flex justify-between border-t border-[var(--warna-tepi)] pt-2 text-base font-bold text-rentra-ink"><dt>Total</dt><dd x-text="hasil ? rp(hasil.total) : ''"></dd></div>
                     </dl>
                     <p x-show="hasil && ! hasil.tersedia" x-cloak class="mt-2 rounded-lg bg-red-50 border border-red-100 px-3 py-2 text-xs font-semibold text-red-700 dark:text-red-400">Jadwal ini baru saja diambil. Pilih waktu lain.</p>
                 </div>
             </section>
 
             <!-- Form pemesanan -->
-            <form method="POST" action="{{ route('publik.pemesanan.simpan', [$rental->slug, $unit->id]) }}" class="bg-white rounded-xl border border-teal-50 shadow-sm p-5">
+            <form method="POST" action="{{ route('publik.pemesanan.simpan', [$rental->slug, $unit->id]) }}" class="bg-[var(--warna-permukaan)] rounded-xl border border-[var(--warna-tepi)] shadow-sm p-5">
                 @csrf
                 <h2 class="font-semibold text-rentra-ink">Pesan unit ini</h2>
-                <p class="mt-0.5 text-xs text-gray-500">Pilih jadwal di atas, lalu isi data kamu. Unit ditahan {{ $rental->durasi_tahan_menit }} menit sampai DP masuk.</p>
+                <p class="mt-0.5 text-xs text-[var(--warna-teks-redup)]">Pilih jadwal di atas, lalu isi data kamu. Unit ditahan {{ $rental->durasi_tahan_menit }} menit sampai DP masuk.</p>
                 <input type="hidden" name="mulai" x-bind:value="mulai">
                 <input type="hidden" name="selesai" x-bind:value="selesai">
 
                 <div class="mt-3 grid gap-3">
-                    <label class="block text-xs font-semibold text-gray-600">
+                    <label class="block text-xs font-semibold text-[var(--warna-teks-redup)]">
                         Nama kamu
-                        <input type="text" name="nama_penyewa" value="{{ old('nama_penyewa') }}" placeholder="Nama lengkap" required maxlength="120" class="mt-1 block w-full rounded-xl border-gray-200 focus:border-rentra focus:ring-rentra text-sm">
+                        <input type="text" name="nama_penyewa" value="{{ old('nama_penyewa') }}" placeholder="Nama lengkap" required maxlength="120" class="mt-1 block w-full rounded-xl border-[var(--warna-tepi)] focus:border-rentra focus:ring-rentra text-sm">
                     </label>
-                    <label class="block text-xs font-semibold text-gray-600">
-                        Nomor WhatsApp (format 62)
-                        <input type="text" name="wa" value="{{ old('wa') }}" inputmode="numeric" placeholder="6281234567890" required class="mt-1 block w-full rounded-xl border-gray-200 focus:border-rentra focus:ring-rentra text-sm">
+                    <label class="block text-xs font-semibold text-[var(--warna-teks-redup)]">
+                        Nomor WhatsApp (08xx atau +62, tanda + boleh dihilangkan)
+                        <input type="text" name="wa" value="{{ old('wa') }}" inputmode="numeric" placeholder="6281234567890" required class="mt-1 block w-full rounded-xl border-[var(--warna-tepi)] focus:border-rentra focus:ring-rentra text-sm">
                     </label>
                     <label class="block text-xs font-semibold">
                         Kode promo (opsional)
@@ -265,14 +265,15 @@
                     </label>
                 </div>
 
-                <button type="submit" x-bind:disabled="! hasil || ! hasil.tersedia || loading" class="mt-4 w-full inline-flex items-center justify-center rounded-xl bg-rentra-accent px-5 py-3 text-sm font-bold text-rentra-ink hover:bg-amber-400 transition disabled:opacity-40 disabled:cursor-not-allowed">
+                <button type="submit" x-bind:disabled="! hasil || ! hasil.tersedia || loading" class="mt-4 w-full inline-flex items-center justify-center rounded-xl bg-rentra-accent px-5 py-3 text-sm font-bold text-[#0b1f24] hover:bg-amber-400 transition disabled:opacity-40 disabled:cursor-not-allowed">
                     Pesan sekarang
                 </button>
-                <p class="mt-2 text-[11px] text-gray-500 text-center">Harga dan ketersediaan final dikonfirmasi server saat pemesanan.</p>
+                <p class="mt-2 text-[11px] text-[var(--warna-teks-redup)] text-center">Harga dan ketersediaan final dikonfirmasi server saat pemesanan.</p>
             </form>
         </div>
     </div>
 </x-layouts.publik>
+
 
 
 

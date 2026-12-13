@@ -1,5 +1,5 @@
 <x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
+    <div class="mb-4 text-sm text-[var(--warna-teks-redup)]">
         {{ 'Terima kasih sudah mendaftar! Sebelum mulai, verifikasi alamat email kamu dengan mengklik tautan yang baru kami kirim. Kalau emailnya belum masuk, kami kirimkan lagi dengan senang hati.' }}
     </div>
 
@@ -23,12 +23,13 @@
         <form method="POST" action="{{ route('logout') }}">
             @csrf
 
-            <button type="submit" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+            <button type="submit" class="underline text-sm text-[var(--warna-teks-redup)] hover:text-[var(--warna-teks)] rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
                 {{ 'Keluar' }}
             </button>
         </form>
     </div>
 </x-guest-layout>
+
 
 
 

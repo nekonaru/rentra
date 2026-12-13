@@ -61,7 +61,7 @@
                         @endif
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
-                            <button type="submit" class="w-full text-start px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-gray-50 dark:hover:bg-slate-700 transition">{{ __('Keluar') }}</button>
+                            <button type="submit" class="w-full text-start px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-[var(--warna-latar)] dark:hover:bg-slate-700 transition">{{ __('Keluar') }}</button>
                         </form>
                     </x-slot>
                 </x-dropdown>
@@ -108,9 +108,10 @@
                 @endif
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button type="submit" class="w-full text-start ps-3 pe-4 py-2 border-l-4 border-transparent text-base font-medium text-red-600 dark:text-red-400 hover:bg-gray-50 dark:hover:bg-slate-700 transition">{{ __('Keluar') }}</button>
+                    <button type="submit" class="w-full text-start ps-3 pe-4 py-2 border-l-4 border-transparent text-base font-medium text-red-600 dark:text-red-400 hover:bg-[var(--warna-latar)] dark:hover:bg-slate-700 transition">{{ __('Keluar') }}</button>
                 </form>
             </div>
         </div>
     </div>
 </nav>
+

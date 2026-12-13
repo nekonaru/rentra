@@ -6,6 +6,16 @@
         <div class="mt-4 rounded-xl bg-teal-900/50 border border-teal-700 px-4 py-3 text-sm text-teal-200">{{ session('status') }}</div>
     @endif
 
+    @if ($errors->any())
+        <div class="mt-4 rounded-xl bg-red-900/50 border border-red-500 px-4 py-3" role="alert">
+            <ul class="text-sm text-red-200 list-disc list-inside space-y-1">
+                @foreach ($errors->all() as $message)
+                    <li>{{ $message }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <div class="grid gap-6 lg:grid-cols-2 mt-6">
         <form method="POST" action="{{ route('admin.pengumuman.store') }}" class="bg-white/5 border border-white/10 rounded-xl p-5 space-y-3">
             @csrf

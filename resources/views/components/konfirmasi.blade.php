@@ -3,7 +3,7 @@
     'method' => 'POST',
     'label' => 'Hapus',
     'pesan' => 'Tindakan ini tidak bisa dibatalkan. Lanjutkan?',
-    'kelas' => 'text-status-terlambat',
+    'kelas' => 'text-red-700 dark:text-red-400',
 ])
 
 @php($id = 'konfirmasi-'.substr(md5($action.$method.$label), 0, 10))

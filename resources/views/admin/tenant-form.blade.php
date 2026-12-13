@@ -1,6 +1,6 @@
 <x-layouts.admin>
     <h1 class="text-xl font-bold text-white">Tambah Tenant Baru</h1>
-    <p class="mt-1 text-sm text-white/60">Operator rental (Rentra) membuat akun untuk pemilik baru. Password dibuat otomatis.</p>
+    <p class="mt-1 text-sm text-white/60">Operator rental (Rentra) membuat akun untuk pemilik baru. Kata sandi dibuat otomatis.</p>
 
     @if ($errors->any())
         <div class="mt-4 rounded-xl bg-red-900/50 border border-red-500 px-4 py-3">
@@ -31,7 +31,7 @@
             <p class="mt-1 text-[11px] text-white/60">Slug ini jadi link publik: rentra.test/<span x-text="slug || 'slug'"></span></p>
         </div>
         <div>
-            <label for="tenant-wa" class="block text-xs font-semibold text-white/70">Nomor WhatsApp pemilik (format 62)</label>
+            <label for="tenant-wa" class="block text-xs font-semibold text-white/70">Nomor WhatsApp pemilik (08xx atau +62, tanda + boleh dihilangkan)</label>
             <input type="text" id="tenant-wa" name="no_wa" required inputmode="numeric" value="{{ old('no_wa') }}"
                    class="mt-1 block w-full rounded-xl border-white/10 bg-white/5 text-white placeholder-white/30 focus:border-teal-400 focus:ring-teal-400 text-sm"
                    placeholder="6281234567890">
@@ -55,5 +55,6 @@
         </div>
     </form>
 </x-layouts.admin>
+
 
 

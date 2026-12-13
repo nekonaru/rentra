@@ -1,5 +1,5 @@
 <x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
+    <div class="mb-4 text-sm text-[var(--warna-teks-redup)]">
         {{ 'Lupa password? Tidak masalah. Beri tahu email kamu dan kami kirimkan tautan untuk mengatur ulang password.' }}
     </div>
 
@@ -23,6 +23,7 @@
         </div>
     </form>
 </x-guest-layout>
+
 
 
 

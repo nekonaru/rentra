@@ -11,12 +11,21 @@
 
             <form method="POST" action="{{ route('unit.simpan-tarif-massal') }}" class="kartu p-6 space-y-4">
                 @csrf
+                @if ($errors->any())
+                    <div class="rounded-xl bg-red-50 border border-red-100 text-red-700 dark:text-red-400 text-sm px-4 py-3" role="alert">
+                        <ul class="list-disc list-inside space-y-1">
+                            @foreach ($errors->all() as $message)
+                                <li>{{ $message }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
                 <div>
                     <label class="block text-xs font-semibold">Pilih unit</label>
                     <div class="mt-2 grid sm:grid-cols-2 gap-2">
                         @foreach ($unit as $item)
                             <label class="flex items-center gap-2 text-sm">
-                                <input type="checkbox" name="ids[]" value="{{ $item->id }}" class="rounded border-gray-300 text-rentra focus:ring-rentra">
+                                <input type="checkbox" name="ids[]" value="{{ $item->id }}" class="rounded border-[var(--warna-tepi)] text-rentra focus:ring-rentra">
                                 {{ $item->nama }}
                                 <span class="text-xs text-[var(--warna-teks-redup)]">Rp {{ number_format((float) ($item->aturanTarif->tarif_per_hari ?? 0), 0, ',', '.') }}</span>
                             </label>
@@ -38,3 +47,4 @@
         </div>
     </div>
 </x-app-layout>
+

@@ -1,4 +1,4 @@
-@props(['align' => 'right', 'width' => '48', 'contentClasses' => 'py-1 bg-white'])
+@props(['align' => 'right', 'width' => '48', 'contentClasses' => 'py-1 bg-[var(--warna-permukaan)]'])
 
 @php
 $alignmentClasses = match ($align) {
@@ -33,5 +33,6 @@ $width = match ($width) {
         </div>
     </div>
 </div>
+
 
 

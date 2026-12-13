@@ -1,5 +1,24 @@
 # Catatan Rilis
 
+## v3.4.0 - Bahasa Indonesia penuh dan mode gelap benar
+
+### Fitur baru
+
+- **Pesan validasi Bahasa Indonesia.** Seluruh pesan error validasi kini berbahasa Indonesia lengkap dengan nama kolom yang manusiawi, misalnya "Nama rental wajib diisi". Sebelumnya tidak ada file bahasa sehingga pesan tampil sebagai kunci mentah.
+- **Nomor WhatsApp fleksibel.** Format 08xx, +62, 62, dan 8xx (dengan spasi atau strip) diterima di onboarding, pengaturan, booking publik, dan booking manual, lalu disimpan dalam format 62.
+- **Halaman error Bahasa Indonesia.** Halaman 403, 404, 419, 429, dan 500 kini memakai tampilan Rentra berbahasa Indonesia, bukan halaman bawaan Inggris.
+
+### Perbaikan bug
+
+- **Mode gelap diperbaiki menyeluruh.** Kartu yang sebelumnya tetap putih dengan teks terang (tidak terbaca), tombol utama teks putih di atas teal terang, navigasi atas yang gelap di atas gelap, dan latar panel admin yang ikut berbalik kini mengikuti token desain. Audit kontras mode gelap pada 18 halaman kini bersih.
+- **Error form tidak lagi hilang.** Kekeliruan reschedule, tarif massal, tarif musim, dan pengumuman kini tampil sebagai banner daftar error yang jelas.
+
+### Peningkatan
+
+- **Label Kata Sandi.** Sisa label "Password" di halaman masuk, daftar, atur ulang, profil, dan hapus akun diganti "Kata Sandi".
+- **Token desain konsisten.** Warna abu dan tepi kini memakai token `--warna-teks-redup`, `--warna-teks`, `--warna-latar`, dan `--warna-tepi` sehingga terang dan gelap selalu berpasangan benar. Cetak invoice dari mode gelap kini juga dipaksa terang.
+- **Jaminan kualitas.** 134 test lulus, audit kontras terang dan gelap bersih, dependensi runtime bersih dari advisory.
+
 ## v3.3.0 - Laporan fleksibel dan aksesibilitas
 
 ### Fitur baru

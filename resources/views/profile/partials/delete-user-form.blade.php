@@ -3,11 +3,11 @@
     tutupDialog() { this.$refs.dialogHapus.close(); },
 }" @if ($errors->userDeletion->isNotEmpty()) x-init="bukaDialog()" @endif>
     <header>
-        <h2 class="text-lg font-medium text-gray-900">
+        <h2 class="text-lg font-medium text-[var(--warna-teks)]">
             {{ 'Hapus Akun' }}
         </h2>
 
-        <p class="mt-1 text-sm text-gray-600">
+        <p class="mt-1 text-sm text-[var(--warna-teks-redup)]">
             {{ 'Setelah akun dihapus, semua resource dan datanya akan dihapus permanen. Sebelum menghapus, unduh data atau informasi yang ingin kamu simpan.' }}
         </p>
     </header>
@@ -19,23 +19,23 @@
             @csrf
             @method('delete')
 
-            <h2 id="judul-hapus-akun" class="text-lg font-medium text-gray-900">
+            <h2 id="judul-hapus-akun" class="text-lg font-medium text-[var(--warna-teks)]">
                 {{ 'Yakin ingin menghapus akun kamu?' }}
             </h2>
 
-            <p class="mt-1 text-sm text-gray-600">
+            <p class="mt-1 text-sm text-[var(--warna-teks-redup)]">
                 {{ 'Setelah akun dihapus, semua resource dan datanya akan dihapus permanen. Masukkan password untuk mengonfirmasi penghapusan permanen.' }}
             </p>
 
             <div class="mt-6">
-                <x-input-label for="password" value="{{ 'Password' }}" class="sr-only" />
+                <x-input-label for="password" value="{{ 'Kata Sandi' }}" class="sr-only" />
 
                 <x-text-input
                     id="password"
                     name="password"
                     type="password"
                     class="mt-1 block w-3/4"
-                    placeholder="{{ 'Password' }}"
+                    placeholder="{{ 'Kata Sandi' }}"
                     autofocus
                 />
 
@@ -54,3 +54,4 @@
         </form>
     </dialog>
 </section>
+

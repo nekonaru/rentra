@@ -1,5 +1,5 @@
 <x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
+    <div class="mb-4 text-sm text-[var(--warna-teks-redup)]">
         {{ 'Ini area aman aplikasi. Konfirmasi password kamu sebelum melanjutkan.' }}
     </div>
 
@@ -8,7 +8,7 @@
 
         <!-- Password -->
         <div>
-            <x-input-label for="password" :value="'Password'" />
+            <x-input-label for="password" :value="'Kata Sandi'" />
 
             <x-text-input id="password" class="block mt-1 w-full"
                             type="password"
@@ -25,6 +25,7 @@
         </div>
     </form>
 </x-guest-layout>
+
 
 
 

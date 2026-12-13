@@ -18,6 +18,7 @@
     --warna-permukaan: #ffffff;
     --warna-tepi: #e2e8f0;
     --warna-teks-redup: #64748b;
+    --warna-di-atas-utama: #ffffff;
     --radius-kartu: 12px;
     --radius-tombol: 10px;
     --bayangan-kartu: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
@@ -37,6 +38,7 @@
     --warna-permukaan: #111c2e;
     --warna-tepi: #1e293b;
     --warna-teks-redup: #94a3b8;
+    --warna-di-atas-utama: #04211d;
     --bayangan-kartu: 0 1px 3px rgba(0, 0, 0, 0.35);
     --bayangan-angkat: 0 10px 25px rgba(0, 0, 0, 0.5);
 }
@@ -69,7 +71,7 @@ body {
     top: 0;
     z-index: 100;
     background: var(--warna-utama);
-    color: #fff;
+    color: var(--warna-di-atas-utama);
     padding: 10px 16px;
     border-radius: 0 0 var(--radius-tombol) 0;
 }
@@ -89,8 +91,9 @@ body {
         @apply inline-flex items-center justify-center gap-2 rounded-tombol px-4 py-2.5 text-sm font-semibold transition duration-200;
     }
     .tombol-utama {
-        @apply tombol text-white;
+        @apply tombol;
         background-color: var(--warna-utama);
+        color: var(--warna-di-atas-utama);
     }
     .tombol-utama:hover { filter: brightness(0.92); transform: translateY(-1px); }
     .tombol-aksen {
@@ -162,7 +165,22 @@ dialog::backdrop {
 }
 
 /* Print */
+/* Teks di atas latar warna utama mengikuti mode (token di-atas-utama). */
+.dark .bg-rentra {
+    color: var(--warna-di-atas-utama);
+}
+
 @media print {
+    :root, .dark {
+        --warna-utama: #0f766e;
+        --warna-utama-50: #f0fdfa;
+        --warna-di-atas-utama: #ffffff;
+        --warna-teks: #0b1f24;
+        --warna-teks-redup: #475569;
+        --warna-latar: #ffffff;
+        --warna-permukaan: #ffffff;
+        --warna-tepi: #e2e8f0;
+    }
     nav, aside, footer, .no-print { display: none !important; }
     body { background: #fff !important; color: #000 !important; }
 }

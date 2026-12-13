@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Support\NomorWa;
 use Illuminate\Foundation\Http\FormRequest;
 
 class SimpanPemesananRequest extends FormRequest
@@ -9,6 +10,13 @@ class SimpanPemesananRequest extends FormRequest
     public function authorize(): bool
     {
         return true;
+    }
+
+    protected function prepareForValidation(): void
+    {
+        if ($this->has('wa')) {
+            $this->merge(['wa' => NomorWa::normalisasi($this->input('wa'))]);
+        }
     }
 
     /**
@@ -31,7 +39,7 @@ class SimpanPemesananRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'wa.regex' => 'Nomor WA harus format 62 diikuti angka, tanpa spasi atau tanda +.',
+            'wa.regex' => 'Nomor WhatsApp tidak valid. Isi dengan nomor HP Indonesia yang aktif.',
             'mulai.after' => 'Waktu mulai harus di masa depan.',
             'selesai.after' => 'Waktu selesai harus setelah waktu mulai.',
         ];

@@ -62,6 +62,7 @@
 | **Tahan dengan hitung mundur** | Unit ditahan selama durasi yang bisa diatur (default 60 menit) setelah pemesanan |
 | **Upload bukti DP** | Penyewa upload bukti JPG, PNG, atau PDF (maks 5 MB), disimpan secara privat |
 | **Meta Open Graph** | Tautan rental dan unit tampil dengan judul serta foto saat dibagikan ke WhatsApp atau media sosial |
+| **Nomor WhatsApp fleksibel** | Format 08xx, +62, atau 62 (dengan spasi/strip) diterima dan dinormalisasi otomatis |
 | **Cek jam terisi** | Kalender publik bisa menampilkan jam yang sudah dipesan pada tanggal tertentu |
 | **Tarif musim** | Tarif harian khusus untuk rentang tanggal, dipakai konsisten oleh preview dan server |
 | **Riwayat pemesanan** | Timeline status tampil di halaman status publik, lengkap dengan waktu dan keterangan |
@@ -103,6 +104,8 @@
 | **UI Bahasa Indonesia** | Dibangun untuk usaha kecil Indonesia, mobile first, nyaman di layar 360px |
 | **Setup ramah offline** | Tanpa layanan eksternal; jalan di XAMPP (Apache, MySQL/MariaDB) |
 | **Kesehatan tenant dan sistem** | Operator melihat skor kesehatan tenant, waktu terakhir aktif, log aksi admin, dan jumlah job antrean |
+| **Mode gelap penuh** | Seluruh halaman mengikuti tema terang/gelap dengan kontras terukur lolos WCAG AA di kedua mode |
+| **Bahasa Indonesia tuntas** | Pesan validasi, halaman error, dan seluruh antarmuka berbahasa Indonesia |
 | **Pengumuman terjadwal** | Atur kapan pengumuman mulai tampil dan kapan berhenti |
 | **Backup otomatis** | Perintah `rentra:backup` menyimpan database dan bukti DP, dijadwalkan harian pukul 02.00 |
 
@@ -330,7 +333,7 @@ rentra/
 ## Pengujian
 
 ```bash
-php artisan test                  # seluruh 129 test (feature dan unit, SQLite in-memory)
+php artisan test                  # seluruh 134 test (feature dan unit, SQLite in-memory)
 php artisan test --filter=KeamananTest   # 10 test keamanan khusus
 vendor/bin/pint --test            # cek gaya kode
 npm run build                     # build frontend tanpa error

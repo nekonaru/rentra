@@ -8,6 +8,7 @@ use App\Models\Pemesanan;
 use App\Services\KalkulatorHarga;
 use App\Services\LayananPemesanan;
 use App\Services\PencatatStatus;
+use App\Support\NomorWa;
 use Carbon\Carbon;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -65,6 +66,8 @@ class PemesananController extends Controller
     {
         $rental = $request->user()->rental()->firstOrFail();
 
+        $request->merge(['wa' => NomorWa::normalisasi($request->input('wa'))]);
+
         $tervalidasi = $request->validate([
             'unit_id' => ['required_without:unit_ids', 'integer'],
             'unit_ids' => ['nullable', 'array', 'min:1'],
@@ -74,7 +77,7 @@ class PemesananController extends Controller
             'mulai' => ['required', 'date'],
             'selesai' => ['required', 'date', 'after:mulai'],
         ], [
-            'wa.regex' => 'Nomor WA harus format 62 diikuti angka, tanpa spasi atau tanda +.',
+            'wa.regex' => 'Nomor WhatsApp tidak valid. Isi dengan nomor HP Indonesia yang aktif.',
         ]);
 
         $unitIds = $tervalidasi['unit_ids'] ?? [$tervalidasi['unit_id']];

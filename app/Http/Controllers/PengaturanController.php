@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\NomorWa;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -20,6 +21,8 @@ class PengaturanController extends Controller
     {
         $rental = $request->user()->rental()->firstOrFail();
 
+        $request->merge(['no_wa' => NomorWa::normalisasi($request->input('no_wa'))]);
+
         $tervalidasi = $request->validate([
             'nama' => ['required', 'string', 'max:120'],
             'no_wa' => ['required', 'regex:/^62[0-9]{8,14}$/'],
@@ -37,7 +40,7 @@ class PengaturanController extends Controller
             'warna_aksen' => ['nullable', 'regex:/^#[0-9A-Fa-f]{6}$/'],
             'logo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:1024'],
         ], [
-            'no_wa.regex' => 'Nomor WA harus format 62 diikuti angka, tanpa spasi atau tanda +.',
+            'no_wa.regex' => 'Nomor WhatsApp tidak valid. Isi dengan nomor HP Indonesia yang aktif.',
         ]);
 
         if ($request->hasFile('logo')) {

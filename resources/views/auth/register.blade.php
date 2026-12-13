@@ -18,7 +18,7 @@
 
         <!-- Password -->
         <div class="mt-4">
-            <x-input-label for="password" :value="'Password'" />
+            <x-input-label for="password" :value="'Kata Sandi'" />
 
             <x-text-input id="password" class="block mt-1 w-full"
                             type="password"
@@ -30,7 +30,7 @@
 
         <!-- Confirm Password -->
         <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="'Konfirmasi Password'" />
+            <x-input-label for="password_confirmation" :value="'Konfirmasi Kata Sandi'" />
 
             <x-text-input id="password_confirmation" class="block mt-1 w-full"
                             type="password"
@@ -40,7 +40,7 @@
         </div>
 
         <div class="flex items-center justify-end mt-4">
-            <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('login') }}">
+            <a class="underline text-sm text-[var(--warna-teks-redup)] hover:text-[var(--warna-teks)] rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('login') }}">
                 {{ 'Sudah terdaftar?' }}
             </a>
 
@@ -50,6 +50,7 @@
         </div>
     </form>
 </x-guest-layout>
+
 
 
 

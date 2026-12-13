@@ -36,7 +36,7 @@
         <x-input-error :messages="$errors->get('foto')" class="mt-2" />
         @if ($unit?->jalur_foto)
             <label class="mt-2 flex items-center gap-2 text-sm">
-                <input type="checkbox" name="hapus_foto" value="1" class="rounded border-gray-300 text-rentra focus:ring-rentra">
+                <input type="checkbox" name="hapus_foto" value="1" class="rounded border-[var(--warna-tepi)] text-rentra focus:ring-rentra">
                 Hapus foto utama
             </label>
         @endif
@@ -100,7 +100,8 @@
     </div>
 
     <div class="sm:col-span-2 flex items-center gap-2">
-        <input id="aktif" name="aktif" type="checkbox" value="1" class="rounded border-gray-300 text-rentra focus:ring-rentra" @checked(old('aktif', $unit?->aktif ?? true))>
+        <input id="aktif" name="aktif" type="checkbox" value="1" class="rounded border-[var(--warna-tepi)] text-rentra focus:ring-rentra" @checked(old('aktif', $unit?->aktif ?? true))>
         <x-input-label for="aktif" value="Unit aktif dan bisa dipesan" class="!mt-0" />
     </div>
 </div>
+

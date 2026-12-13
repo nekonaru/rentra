@@ -12,7 +12,7 @@
         </style>
     </head>
     <body class="font-sans antialiased bg-rentra-bg text-rentra-ink">
-        <div class="max-w-2xl mx-auto my-8 p-6 bg-white rounded-xl shadow-sm">
+        <div class="max-w-2xl mx-auto my-8 p-6 bg-[var(--warna-permukaan)] rounded-xl shadow-sm">
             <div class="no-print mb-4 flex justify-end gap-2">
                 <button type="button" data-print class="tombol tombol-utama text-xs">Cetak invoice</button>
             </div>
@@ -20,50 +20,50 @@
             <div class="flex items-start justify-between gap-4 border-b-2 border-rentra pb-4">
                 <div>
                     <div class="text-rentra font-bold text-xl tracking-tight">rentra</div>
-                    <div class="text-xs text-gray-500">{{ $pemesanan->rental->nama }}</div>
+                    <div class="text-xs text-[var(--warna-teks-redup)]">{{ $pemesanan->rental->nama }}</div>
                     @if ($pemesanan->rental->alamat)
-                        <div class="text-xs text-gray-500 mt-1">{{ $pemesanan->rental->alamat }}</div>
+                        <div class="text-xs text-[var(--warna-teks-redup)] mt-1">{{ $pemesanan->rental->alamat }}</div>
                     @endif
                 </div>
                 <div class="text-right">
-                    <div class="text-xs text-gray-500 uppercase tracking-wide">Invoice</div>
+                    <div class="text-xs text-[var(--warna-teks-redup)] uppercase tracking-wide">Invoice</div>
                     <div class="font-bold text-lg">{{ $pemesanan->nomor_invoice }}</div>
-                    <div class="text-xs text-gray-500">{{ $pemesanan->updated_at->translatedFormat('d F Y') }}</div>
+                    <div class="text-xs text-[var(--warna-teks-redup)]">{{ $pemesanan->updated_at->translatedFormat('d F Y') }}</div>
                 </div>
             </div>
 
             <div class="grid sm:grid-cols-2 gap-4 mt-5 text-sm">
                 <div>
-                    <div class="text-xs text-gray-500 uppercase">Ditagihkan</div>
+                    <div class="text-xs text-[var(--warna-teks-redup)] uppercase">Ditagihkan</div>
                     <div class="font-semibold">{{ $pemesanan->nama_penyewa }}</div>
-                    <div class="text-gray-600">{{ $pemesanan->wa }}</div>
+                    <div class="text-[var(--warna-teks-redup)]">{{ $pemesanan->wa }}</div>
                 </div>
                 <div>
-                    <div class="text-xs text-gray-500 uppercase">Kode pemesanan</div>
+                    <div class="text-xs text-[var(--warna-teks-redup)] uppercase">Kode pemesanan</div>
                     <div class="font-bold tracking-widest">{{ $pemesanan->kode }}</div>
                     @if ($pemesanan->kode_group)
-                        <div class="text-xs text-gray-500">Grup: {{ $pemesanan->kode_group }}</div>
+                        <div class="text-xs text-[var(--warna-teks-redup)]">Grup: {{ $pemesanan->kode_group }}</div>
                     @endif
                 </div>
             </div>
 
             <table class="w-full text-sm mt-6">
-                <thead><tr class="border-b border-gray-200 text-left"><th class="py-2">Keterangan</th><th class="py-2 text-right">Jumlah</th></tr></thead>
+                <thead><tr class="border-b border-[var(--warna-tepi)] text-left"><th class="py-2">Keterangan</th><th class="py-2 text-right">Jumlah</th></tr></thead>
                 <tbody>
-                    <tr class="border-b border-gray-100">
-                        <td class="py-2">Sewa {{ $pemesanan->unit->nama }}<div class="text-xs text-gray-500">{{ $pemesanan->mulai->translatedFormat('d M Y H:i') }} - {{ $pemesanan->selesai->translatedFormat('d M Y H:i') }} WIB</div></td>
+                    <tr class="border-b border-[var(--warna-tepi)]">
+                        <td class="py-2">Sewa {{ $pemesanan->unit->nama }}<div class="text-xs text-[var(--warna-teks-redup)]">{{ $pemesanan->mulai->translatedFormat('d M Y H:i') }} - {{ $pemesanan->selesai->translatedFormat('d M Y H:i') }} WIB</div></td>
                         <td class="py-2 text-right">Rp {{ number_format((float) $pemesanan->total + (float) $pemesanan->diskon_nominal, 0, ',', '.') }}</td>
                     </tr>
                     @if ((float) $pemesanan->diskon_nominal > 0)
-                        <tr class="border-b border-gray-100">
+                        <tr class="border-b border-[var(--warna-tepi)]">
                             <td class="py-2 text-green-700 dark:text-green-400">Diskon {{ $pemesanan->kode_promo }}</td>
                             <td class="py-2 text-right text-green-700 dark:text-green-400">- Rp {{ number_format((float) $pemesanan->diskon_nominal, 0, ',', '.') }}</td>
                         </tr>
                     @endif
                     @if ((float) $pemesanan->denda_nominal > 0)
                         <tr>
-                            <td class="py-2 text-status-terlambat">Denda keterlambatan {{ $pemesanan->denda_lunas ? '(lunas)' : '(belum lunas)' }}</td>
-                            <td class="py-2 text-right text-status-terlambat">Rp {{ number_format((float) $pemesanan->denda_nominal, 0, ',', '.') }}</td>
+                            <td class="py-2 text-red-700 dark:text-red-400">Denda keterlambatan {{ $pemesanan->denda_lunas ? '(lunas)' : '(belum lunas)' }}</td>
+                            <td class="py-2 text-right text-red-700 dark:text-red-400">Rp {{ number_format((float) $pemesanan->denda_nominal, 0, ',', '.') }}</td>
                         </tr>
                     @endif
                 </tbody>
@@ -74,16 +74,17 @@
             </table>
 
             @if ($pemesanan->rental->info_rekening)
-                <div class="mt-6 rounded-lg bg-teal-50 p-4 text-sm">
+                <div class="mt-6 rounded-lg bg-[var(--warna-utama-50)] p-4 text-sm">
                     <div class="font-semibold text-rentra">Pembayaran DP ke:</div>
                     <div class="whitespace-pre-line">{{ $pemesanan->rental->info_rekening }}</div>
                 </div>
             @endif
 
-            <div class="mt-6 pt-4 border-t border-gray-200 text-xs text-gray-500 text-center">
+            <div class="mt-6 pt-4 border-t border-[var(--warna-tepi)] text-xs text-[var(--warna-teks-redup)] text-center">
                 Dibuat dengan Rentra &middot; {{ $pemesanan->updated_at->translatedFormat('d F Y H:i') }} WIB
             </div>
         </div>
     </body>
 </html>
+
 
